@@ -1345,3 +1345,39 @@ body[data-page=contacto] #visitanos{margin-top:0;border-top:0;-webkit-mask:none;
 
 .pt-scroll span{padding:5px 12px;border-radius:99px;background:rgba(12,31,77,.82)}
 @media (max-width:819px) and (max-height:700px){.pt-art{aspect-ratio:1/.4}.pt-card.c1{width:46%}.pt-card.c3{width:42%}.pt-h{font-size:30px}.pt-eye{font-size:10px}.pt-sub{font-size:14px}}
+
+/* ===== Fotos de ambientes «Así queda en tu casa» (2026-11-28) ===== */
+.casa{position:relative;background:var(--cream);color:var(--ink);padding:clamp(64px,calc(110*var(--w)),130px) clamp(18px,calc(64*var(--w)),80px) clamp(70px,calc(110*var(--w)),130px)}
+.casa-hd{max-width:1180px;margin:0 auto clamp(26px,calc(44*var(--w)),52px);display:grid;grid-template-columns:1fr auto;gap:18px 40px;align-items:end}
+.casa-eye{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#1546c4;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.casa-eye:before{content:"";width:26px;height:4px;border-radius:4px;background:var(--yellow)}
+.casa-h{font-size:clamp(38px,calc(76*var(--w)),86px)}
+.casa-p{max-width:380px;font-size:max(15px,calc(17*var(--w)));line-height:1.45;color:rgba(12,31,77,.78)}
+.casa-g{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,calc(24*var(--w)),28px)}
+.casa-g.dos{grid-template-columns:repeat(2,1fr)}
+.casa-f{margin:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 rgba(12,31,77,.06),0 18px 40px -22px rgba(12,31,77,.35);display:flex;flex-direction:column}
+.casa-ph{position:relative;aspect-ratio:3/2;overflow:hidden;background:#e9e4da}
+.casa-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.casa-f:hover .casa-ph img{transform:scale(1.04)}
+.casa-f figcaption{display:flex;align-items:center;gap:12px;padding:14px 16px 16px}
+.casa-f figcaption i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.casa-f figcaption b{display:block;font-weight:700;font-size:16px;line-height:1.2}
+.casa-f figcaption span{display:block;font-size:13px;color:rgba(12,31,77,.65);line-height:1.35}
+.casa-f figcaption em{font-style:normal;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.casa-ft{max-width:1180px;margin:clamp(22px,calc(34*var(--w)),40px) auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.casa-ft small{font-size:12px;color:rgba(12,31,77,.55);margin-left:auto}
+.casa.oscuro{background:#0c1f4d;color:#f3efe8}
+.casa.oscuro .casa-eye{color:var(--yellow)}
+.casa.oscuro .casa-p{color:rgba(243,239,232,.78)}
+.casa.oscuro .casa-f{background:#13295e;box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}
+.casa.oscuro .casa-f figcaption span,.casa.oscuro .casa-ft small{color:rgba(243,239,232,.6)}
+@media (max-width:819px){
+  .casa{padding:56px 0 64px}
+  .casa-hd{grid-template-columns:1fr;padding:0 18px;gap:12px}
+  .casa-g,.casa-g.dos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 18px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .casa-g::-webkit-scrollbar{display:none}
+  .casa-f{flex:0 0 84%;scroll-snap-align:center}
+  .casa-ft{padding:0 18px}
+  .casa-ft small{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){.casa-ph img{transition:none}.casa-f:hover .casa-ph img{transform:none}}
