@@ -1517,3 +1517,49 @@ body[data-page=contacto] #visitanos{margin-top:0;border-top:0;-webkit-mask:none;
 @media (max-width:819px){.ph-chip em{font-size:9.5px}.ph-chip b{font-size:11.5px}}
 @media (max-width:819px){.ph-in{padding-bottom:calc(132px + env(safe-area-inset-bottom))}#portada .pt-cr{bottom:calc(108px + env(safe-area-inset-bottom))}}
 @media (max-width:819px){#portada .pt-cr{top:calc(66px + 18px + 60px);bottom:auto;left:0;right:0;text-align:center;font-size:10px}.ph-in{padding-bottom:calc(104px + env(safe-area-inset-bottom))}}
+
+/* ===== Portada · identidad Pinturas Montana (2026-11-28) ===== */
+/* cambio de foto como una pasada de rodillo con los colores de la marca */
+.ph-s{transition:none;opacity:1;visibility:hidden;z-index:1}
+.ph-s.on{visibility:visible;z-index:2}
+.ph-s.prev{visibility:visible;z-index:1}
+.ph-s.go{animation:phwipe 1.35s cubic-bezier(.77,0,.18,1) both}
+@keyframes phwipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.ph-sh{z-index:3}
+.ph-roll{position:absolute;z-index:4;top:0;bottom:0;left:0;width:clamp(26px,2.6vw,44px);transform:translateX(-100%);opacity:0;
+  background:linear-gradient(90deg,#0c1f4d 0 25%,#1546c4 25% 50%,#ffd21f 50% 75%,#c8262c 75% 100%);box-shadow:0 0 40px rgba(12,31,77,.45)}
+.ph-roll.go{animation:phroll 1.35s cubic-bezier(.77,0,.18,1) both}
+@keyframes phroll{0%{left:0;opacity:1;transform:translateX(-100%)}92%{opacity:1}100%{left:100%;opacity:0;transform:translateX(0)}}
+/* franja de marca al pie */
+.ph-band{position:absolute;z-index:4;left:0;right:0;bottom:0;height:6px;display:flex}
+.ph-band i{flex:1}.ph-band i:nth-child(1){background:#0c1f4d}.ph-band i:nth-child(2){background:#1546c4}.ph-band i:nth-child(3){background:#ffd21f}.ph-band i:nth-child(4){background:#c8262c}
+/* galón recomendado */
+.ph-side{display:flex;align-items:flex-end;gap:18px}
+.ph-gal{position:relative;width:clamp(110px,10vw,160px);aspect-ratio:439/520;flex:none;filter:drop-shadow(0 22px 26px rgba(0,0,0,.45));opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease) .7s,transform .9s var(--ease) .7s}
+.ph-gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(14px) rotate(-4deg) scale(.94);transition:opacity .7s ease,transform .9s var(--ease)}
+.ph-gal img.on{opacity:1;transform:none;transition-delay:.45s}
+.ph-rec{display:flex;flex-direction:column;gap:4px;color:#f3efe8;padding-bottom:8px;min-width:150px;opacity:0;transition:opacity .9s var(--ease) .8s}
+.ph-rec em{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--yellow)}
+.ph-rec b{font-weight:800;font-size:clamp(17px,1.4vw,21px);line-height:1.1;text-transform:uppercase;letter-spacing:-.01em}
+.ph-rec span{font-size:12px;opacity:.7}
+.ph-side .ph-meta{display:none}
+#portada.in .ph-gal{opacity:1;transform:none}
+#portada.in .ph-rec{opacity:1}
+.ph-chip i{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+@media (max-width:980px){.ph-foot{flex-direction:row;align-items:flex-end}}
+@media (max-width:819px){
+  .ph-foot{flex-direction:column;align-items:stretch}
+  .ph-side{gap:12px;margin-top:-4px}
+  .ph-gal{width:70px}
+  .ph-rec{padding-bottom:4px;min-width:0}
+  .ph-rec b{font-size:15px}
+  .ph-band{height:5px}
+}
+@media (prefers-reduced-motion:reduce){.ph-s.go,.ph-roll.go{animation:none!important}.ph-roll{display:none}.ph-gal,.ph-rec{opacity:1}}
+.ph-bg{z-index:0}
+.ph-cg{display:none}
+@media (max-width:819px){
+  .ph-side{display:none}
+  .ph-cg{display:block;width:34px;height:40px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));margin-left:-4px}
+  .ph-chip svg{display:none}
+}
