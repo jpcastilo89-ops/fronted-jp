@@ -1460,3 +1460,60 @@ body[data-page=contacto] #visitanos{margin-top:0;border-top:0;-webkit-mask:none;
 .vx-stage>.rv-z{position:absolute;inset:0}
 .fx-ph img{transform:translate3d(0,var(--py,0%),0)}
 .vx-n{mix-blend-mode:normal;background:var(--ink);color:var(--cream);padding:7px 9px;top:0;right:0}
+
+/* ===== Portada de Inicio · referencia Céragrès (2026-11-28) =====
+   Foto a pantalla completa que cambia de ambiente, titular enorme centrado, recuadro de color arriba y texto abajo a la izquierda */
+#portada{background:#0c1f4d}
+.ph-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ph-s{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.ph-s.on{opacity:1}
+.ph-s img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s ease}
+.ph-s.on img{transform:scale(1);transition:transform 8s cubic-bezier(.25,.6,.3,1)}
+.ph-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,31,77,.55) 0%,rgba(12,31,77,.18) 32%,rgba(12,31,77,.28) 58%,rgba(12,31,77,.86) 100%)}
+.ph-chip{position:absolute;z-index:3;left:50%;top:calc(78px + clamp(22px,5vh,52px));transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:8px 18px 8px 8px;border:1px solid rgba(243,239,232,.75);color:#f3efe8;text-decoration:none;background:rgba(12,31,77,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:background .3s,opacity .9s var(--ease) .6s}
+.ph-chip:hover{background:rgba(12,31,77,.45)}
+.ph-chip i{width:48px;height:48px;background:var(--pc,#A7B79A);transition:background 1.2s var(--ease)}
+.ph-chip em{display:block;font:600 10.5px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;font-style:normal;opacity:.8}
+.ph-chip b{display:block;font:600 13px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.ph-chip svg{width:40px;height:24px;transition:transform .35s var(--ease)}
+.ph-chip:hover svg{transform:translateX(4px)}
+.ph-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(78px + 120px) clamp(18px,3.4vw,52px) clamp(36px,6vh,64px);max-width:none}
+#portada .pt-eye{justify-content:center;color:#f3efe8;opacity:0;transform:translateY(14px);margin-bottom:clamp(10px,2vh,20px)}
+#portada .pt-h{font-size:clamp(44px,9.4vw,168px);line-height:.86;text-align:center;letter-spacing:-.03em;color:#fff;text-shadow:0 2px 40px rgba(12,31,77,.35)}
+#portada .pt-h .ln{display:block;overflow:hidden;padding-bottom:.05em}
+.ph-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-top:clamp(28px,6vh,64px)}
+.ph-tx{max-width:440px}
+#portada .pt-sub{margin-top:0;color:#e7ebf5;font-size:clamp(15px,1.15vw,17px)}
+.ph-meta{display:flex;gap:28px;font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,239,232,.85);opacity:0;transition:opacity .9s var(--ease) .8s}
+#portada .pt-cr{right:clamp(18px,3.4vw,52px);bottom:12px;z-index:3;color:rgba(243,239,232,.55)}
+#portada .pt-scroll{z-index:3}
+#portada.in .ph-chip{opacity:1}
+#portada.in .ph-meta{opacity:1}
+#portada.in .pt-eye{opacity:1;transform:none}
+@media (max-width:980px){
+  .ph-foot{flex-direction:column;align-items:flex-start}
+  .ph-meta{gap:18px}
+  #portada .pt-scroll{display:none}
+}
+@media (max-width:819px){
+  .ph-chip{top:calc(66px + 18px);gap:12px;padding:6px 14px 6px 6px}
+  .ph-chip i{width:38px;height:38px}
+  .ph-chip svg{width:30px}
+  .ph-in{padding:calc(66px + 110px) 18px calc(104px + env(safe-area-inset-bottom))}
+  #portada .pt-eye{font-size:10.5px}
+  #portada .pt-h{font-size:clamp(38px,12.4vw,64px)}
+  .ph-foot{margin-top:22px;gap:16px}
+  .ph-meta{font-size:10px}
+  #portada .pt-cr{left:18px;right:auto;bottom:calc(84px + env(safe-area-inset-bottom))}
+  .ph-sh{background:linear-gradient(180deg,rgba(12,31,77,.6) 0%,rgba(12,31,77,.2) 30%,rgba(12,31,77,.45) 55%,rgba(12,31,77,.92) 100%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .ph-s,.ph-s img,.ph-chip,.ph-meta{transition:none!important}
+  .ph-s img{transform:none!important}
+  .ph-chip,.ph-meta,#portada .pt-eye{opacity:1}
+}
+#portada .pt-h{text-shadow:none;font-weight:600;letter-spacing:-.035em}
+.ph-chip{white-space:nowrap}
+@media (max-width:819px){.ph-chip em{font-size:9.5px}.ph-chip b{font-size:11.5px}}
+@media (max-width:819px){.ph-in{padding-bottom:calc(132px + env(safe-area-inset-bottom))}#portada .pt-cr{bottom:calc(108px + env(safe-area-inset-bottom))}}
+@media (max-width:819px){#portada .pt-cr{top:calc(66px + 18px + 60px);bottom:auto;left:0;right:0;text-align:center;font-size:10px}.ph-in{padding-bottom:calc(104px + env(safe-area-inset-bottom))}}
