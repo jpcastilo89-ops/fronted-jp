@@ -6,9 +6,9 @@ window.MONTANA_CONFIG = {
   address: "",        /* dirección exacta, p. ej. "Av. Francisco de Miranda, local 3, Carora, Lara" */
   phone: "",          /* teléfono tal como quieras mostrarlo, p. ej. "0252-000 0000" */
   whatsapp: "584129939022",       /* solo números con código de país, p. ej. "584121234567" */
-  hours: "",          /* horario; usa \n para varias líneas, p. ej. "Lunes a viernes: 8:00 a 17:00\nSábados: 8:00 a 13:00" */
+  hours: "Lunes a viernes: 8:00 a.m. a 6:00 p.m.\nSábados: 8:00 a.m. a 12:00 m.\nDomingos: cerrado",          /* horario; usa \n para varias líneas, p. ej. "Lunes a viernes: 8:00 a 17:00\nSábados: 8:00 a 13:00" */
   instagram: "tiendasmontana.carora",      /* usuario (@tiendasmontana) o enlace completo del perfil */
-  mapsUrl: "https://maps.app.goo.gl/s71HtNyvrHgZjJDZA",   /* enlace «Cómo llegar» que envió Juanpo (2026-11-18) */
+  mapsUrl: "https://maps.app.goo.gl/PWR1sovcB9eJervj7",   /* ficha «Tiendas Montana» en Google Maps que envió Juanpo (2026-11-29); antes: https://maps.app.goo.gl/s71HtNyvrHgZjJDZA */
   mapsEmbedUrl: "https://www.google.com/maps?q=10.1685125,-70.0774844&z=17&output=embed",   /* enlace del mapa para incrustar: Google Maps > Compartir > Insertar un mapa > copia solo el src="..." */
   wazeUrl: "https://waze.com/ul?ll=10.1685125,-70.0774844&navigate=yes",   /* misma ubicación que mapsUrl (Plus Code 5W9F+C22 Carora) */
   fotoNosotros: "",   /* foto real de la tienda para «Sobre nosotros», p. ej. "fotos/tienda.jpg" */
