@@ -49,7 +49,7 @@
   /* Contacto */
   var ct=[];
   if(phone)ct.push('<a href="tel:'+phone.replace(/[^\d+]/g,"")+'">'+esc(phone)+'</a><small>Teléfono</small>');
-  if(wa)ct.push('<a href="'+waLink+'" target="_blank" rel="noopener">+'+wa+'</a><small>WhatsApp</small>');
+  if(wa){var m=wa.match(/^58(\d{3})(\d{7})$/),waTxt=m?"+58 "+m[1]+"-"+m[2]:"+"+wa;ct.push('<a href="'+waLink+'" target="_blank" rel="noopener">'+esc(waTxt)+'</a><small>WhatsApp</small>')}
   $("vtContact").innerHTML=ct.length?ct.join('<span style="display:block;height:8px"></span>'):SOON;
   link($("vtWaA"),waLink,"WhatsApp: próximamente");
   /* Instagram */
