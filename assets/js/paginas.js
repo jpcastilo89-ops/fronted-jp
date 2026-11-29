@@ -57,7 +57,7 @@
   link($("vtIgA"),igLink,"Instagram: próximamente");
   /* Botones */
   link($("vtGo"),maps,"Próximamente");
-  link($("vtWaze"),waze,"Próximamente");
+  if($("vtWaze"))link($("vtWaze"),waze,"Próximamente"); /* botón de Waze quitado a petición de Juanpo (2026-11-29) */
   link($("vWa"),waLink,"Próximamente");
   $("vWa").hidden=false;
   /* Mapa: solo se incrusta si hay un enlace de Google Maps configurado (nunca una ubicación inventada) */
