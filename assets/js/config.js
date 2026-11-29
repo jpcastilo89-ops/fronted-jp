@@ -3,7 +3,7 @@
    Deja "" (vacío) lo que todavía no tengas: se mostrará «Información próximamente».
 */
 window.MONTANA_CONFIG = {
-  address: "",        /* dirección exacta, p. ej. "Av. Francisco de Miranda, local 3, Carora, Lara" */
+  address: "Calle Lisboa con Avenida Francisco de Miranda y Calle Coromoto, Carora, estado Lara",        /* dirección exacta, p. ej. "Av. Francisco de Miranda, local 3, Carora, Lara" */
   phone: "",          /* teléfono tal como quieras mostrarlo, p. ej. "0252-000 0000" */
   whatsapp: "584129939022",       /* solo números con código de país, p. ej. "584121234567" */
   hours: "Lunes a viernes: 8:00 a.m. a 6:00 p.m.\nSábados: 8:00 a.m. a 12:00 m.\nDomingos: cerrado",          /* horario; usa \n para varias líneas, p. ej. "Lunes a viernes: 8:00 a 17:00\nSábados: 8:00 a 13:00" */
