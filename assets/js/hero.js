@@ -97,6 +97,36 @@
     progreso();
   }
 
+  /* Revelado al bajar: texto y fotos aparecen al entrar en pantalla */
+  var revelables = document.querySelectorAll(".revela, .foto-revela");
+  if ("IntersectionObserver" in window && !reducido) {
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visto"); obs.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
+    document.querySelectorAll(".cortes").forEach(function (lista) {
+      lista.querySelectorAll(".revela").forEach(function (li, i) { li.style.setProperty("--retraso", (i * 0.08) + "s"); });
+    });
+    revelables.forEach(function (el) { obs.observe(el); });
+  } else { revelables.forEach(function (el) { el.classList.add("visto"); }); }
+
+  /* Deriva: las fotos se mueven algo más despacio o más rápido que el texto (solo pantallas grandes) */
+  var derivas = document.querySelectorAll("[data-deriva]");
+  if (!reducido && derivas.length && window.matchMedia("(min-width: 901px)").matches) {
+    var pidiendo = false;
+    function derivar() {
+      pidiendo = false;
+      var vh = window.innerHeight;
+      derivas.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var centro = r.top + r.height / 2 - vh / 2;
+        el.style.setProperty("--d", (centro * parseFloat(el.getAttribute("data-deriva"))).toFixed(1) + "px");
+      });
+    }
+    window.addEventListener("scroll", function () { if (!pidiendo) { pidiendo = true; requestAnimationFrame(derivar); } }, { passive: true });
+    derivar();
+  }
+
   /* Entrada: se abre el telón y luego aparece el emblema */
   requestAnimationFrame(function () { requestAnimationFrame(function () {
     document.documentElement.classList.add("abierta");

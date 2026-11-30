@@ -127,7 +127,7 @@ a{color:inherit}
 .encendido .hero__acciones{transition-delay:.9s}
 .encendido .hero__pie{transition-delay:1.1s}
 
-.pendiente{min-height:40vh;display:grid;place-items:center;color:var(--grafito);background:var(--marfil)}
+.pendiente{display:none}
 
 /* Menú móvil */
 .menu-movil{position:fixed;inset:0;z-index:45;background:var(--marfil);color:var(--pizarra);display:flex;flex-direction:column;justify-content:center;gap:40px;padding:var(--barra-h) var(--margen) 40px}
@@ -203,4 +203,65 @@ a{color:inherit}
   .js .telon{display:none}
   .hero__deriva{transform:none}
   .encendido .hero__emblema{transform:none}
+}
+
+/* ── 01 · La brasa (editorial, fondo marfil) ── */
+.brasa{position:relative;max-width:var(--max);margin:0 auto;padding:clamp(96px,11vw,160px) var(--margen) clamp(96px,12vw,180px);
+  display:grid;grid-template-columns:5fr 1fr 6fr;grid-template-areas:"cabeza . fotoa" "fotob . carta";column-gap:var(--gutter);row-gap:clamp(48px,7vw,110px);align-items:start}
+.brasa__cabeza{grid-area:cabeza;align-self:center}
+.brasa__num{color:var(--grafito);margin:0 0 28px;display:flex;align-items:center;gap:18px}
+.brasa__num span{color:var(--vino)}
+.brasa__num::after{content:"";width:56px;height:1px;background:var(--plata)}
+.brasa__titulo{margin:0;font-family:var(--f-serif);font-weight:400;font-size:clamp(2.6rem,1.6rem + 4vw,5.4rem);line-height:1.02;letter-spacing:-.01em;color:var(--pizarra)}
+.brasa__titulo em{display:block;font-style:italic;color:var(--vino)}
+.brasa__intro{margin:34px 0 0;max-width:40ch;font-family:var(--f-serif);font-size:clamp(1.2rem,1.05rem + .5vw,1.5rem);line-height:1.5;color:var(--grafito)}
+.brasa__foto{margin:0;position:relative}
+.brasa__foto img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--lino)}
+.brasa__foto figcaption{margin-top:14px;color:var(--grafito);font-size:.7rem}
+.brasa__foto--a{grid-area:fotoa;width:78%;justify-self:end}
+.brasa__foto--b{grid-area:fotob;width:72%;position:sticky;top:calc(var(--barra-h) + 48px)}
+.brasa__carta{grid-area:carta;max-width:620px}
+.brasa__subt{margin:0 0 18px;color:var(--grafito);font-weight:400}
+.cortes{list-style:none;margin:0;padding:0;border-top:1px solid var(--plata)}
+.corte{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;column-gap:14px;padding:22px 0;border-bottom:1px solid rgba(189,184,177,.6)}
+.corte__nombre{font-family:var(--f-serif);font-size:clamp(1.35rem,1.2rem + .5vw,1.7rem);line-height:1.2;color:var(--pizarra)}
+.corte__nombre em{font-style:italic;color:var(--vino)}
+.corte__puntos{height:1px;border-bottom:1px dotted var(--plata);transform:translateY(-5px)}
+.corte__precio{font-family:var(--f-geo);font-size:.9rem;letter-spacing:.12em;color:var(--pizarra)}
+.corte__precio::before{content:"$ ";color:var(--grafito)}
+.corte__desc{grid-column:1/-1;margin-top:6px;font-size:.92rem;line-height:1.55;color:var(--grafito);max-width:52ch}
+.corte--destacado .corte__precio{color:var(--vino);font-weight:600}
+.brasa__nota{margin:22px 0 0;font-size:.82rem;color:var(--grafito)}
+.brasa__acciones{display:flex;align-items:center;gap:34px;margin-top:40px;flex-wrap:wrap}
+.brasa__acciones .enlace{color:var(--pizarra)}
+
+/* Revelado al bajar (Etxebarri / Central): texto que sube, fotos que se abren como cortina */
+.js .revela{opacity:0;transform:translate3d(0,26px,0)}
+.revela.visto{opacity:1;transform:none;transition:opacity 1s ease-out,transform 1.2s var(--ease);transition-delay:var(--retraso,0s)}
+.foto-revela{overflow:visible}
+.foto-revela img{transition:clip-path 1.5s var(--ease),transform 2s var(--ease)}
+.js .foto-revela img{clip-path:inset(100% 0 0 0);transform:scale(1.14)}
+.foto-revela.visto img{clip-path:inset(0 0 0 0);transform:scale(1)}
+.js .foto-revela figcaption{opacity:0}
+.foto-revela.visto figcaption{opacity:1;transition:opacity 1s ease-out .9s}
+[data-deriva]{transform:translate3d(0,var(--d,0px),0);will-change:transform}
+
+@media (max-width:900px){
+  .brasa{grid-template-columns:1fr 1fr;grid-template-areas:"cabeza cabeza" "fotoa fotob" "carta carta";row-gap:48px}
+  .brasa__foto--a,.brasa__foto--b{width:100%}
+  .brasa__foto--b{margin-top:22vw;position:relative;top:auto}
+  .brasa__carta{max-width:none}
+}
+@media (max-width:700px){
+  .brasa{padding-top:88px;padding-bottom:110px;column-gap:12px}
+  .brasa__titulo{font-size:2.8rem}
+  .corte{padding:18px 0}
+  .brasa__acciones{flex-direction:column;align-items:stretch;gap:20px;text-align:center}
+  .brasa__acciones .enlace{align-self:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .revela,.revela.visto{opacity:1;transform:none;transition:none}
+  .js .foto-revela img,.foto-revela.visto img{clip-path:none;transform:none;transition:none}
+  .js .foto-revela figcaption{opacity:1}
+  [data-deriva]{transform:none}
 }
