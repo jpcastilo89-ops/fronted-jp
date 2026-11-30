@@ -127,6 +127,27 @@
     derivar();
   }
 
+  /* Desde 1969: años calculados, y las cifras 19 | 69 se separan al bajar */
+  var anios = document.querySelector("[data-anios]");
+  if (anios) {
+    var desde = parseInt(D.fundacion, 10), hoy = new Date().getFullYear();
+    if (desde && hoy > desde) anios.textContent = hoy - desde;
+  }
+  var cifras = document.querySelectorAll("[data-desliza]");
+  if (cifras.length && !reducido) {
+    var seccionHist = document.getElementById("historia"), pend = false;
+    function deslizar() {
+      pend = false;
+      var r = seccionHist.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      var t = (vh - r.top) / (vh + r.height); // 0 → 1 mientras cruza la pantalla
+      var x = (0.5 - t) * Math.min(window.innerWidth, 1400) * 0.22;
+      cifras.forEach(function (c) { c.style.setProperty("--x", (x * -parseFloat(c.getAttribute("data-desliza"))).toFixed(1)); });
+    }
+    window.addEventListener("scroll", function () { if (!pend) { pend = true; requestAnimationFrame(deslizar); } }, { passive: true });
+    deslizar();
+  }
+
   /* Entrada: se abre el telón y luego aparece el emblema */
   requestAnimationFrame(function () { requestAnimationFrame(function () {
     document.documentElement.classList.add("abierta");
