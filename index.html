@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posada Madrevieja · Parrilla y cocina caroreña desde 1969 en Carora</title>
+  <meta name="description" content="Carnes a la brasa, Tostada Caroreña y recetas de familia en el jardín de Madrevieja, Carora. Reserva tu mesa o quédate a dormir en nuestra posada.">
+  <!-- Web de muestra: oculta a buscadores hasta que el negocio la acepte -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2A2A2E">
+  <meta property="og:title" content="Posada Madrevieja · Parrilla y cocina caroreña desde 1969">
+  <meta property="og:description" content="Hospitalidad caroreña desde 1969. Reserva tu mesa o quédate a dormir.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:image" content="assets/img/hero-dia.webp">
+  <link rel="preload" href="assets/fonts/josefin-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/js/vendor/lenis.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add("js");setTimeout(function(){var h=document.querySelector(".hero");h&&h.classList.add("encendido");document.documentElement.classList.add("abierta")},2500);</script>
+</head>
+<body>
+  <div class="telon" aria-hidden="true"></div>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra" id="barra">
+    <button class="barra__menu" type="button" aria-expanded="false" aria-controls="menu-movil"><span class="barra__hamb" aria-hidden="true"></span>Menú</button>
+    <nav class="barra__lado barra__lado--izq" aria-label="Restaurante">
+      <a href="#carta">La carta</a>
+      <a href="#parrilla">La brasa</a>
+      <a href="#celebra">Celebraciones</a>
+    </nav>
+    <a class="barra__logo" href="#inicio" aria-label="Posada Madrevieja, inicio">
+      <span class="wordmark wordmark--chico">Ma<span class="d">d</span>revieja</span>
+    </a>
+    <nav class="barra__lado barra__lado--der" aria-label="Posada y contacto">
+      <a href="#posada">La posada</a>
+      <a href="#visitanos">Visítanos</a>
+      <a class="barra__dormir" data-wa="habitacion" href="#">Dormir aquí</a>
+    </nav>
+    <a class="barra__reservar" data-wa="mesa" href="#">Reservar<span class="solo-grande">&nbsp;mesa</span></a>
+  </header>
+
+  <div class="menu-movil" id="menu-movil" hidden>
+    <nav aria-label="Menú">
+      <a href="#carta">La carta</a>
+      <a href="#parrilla">La brasa</a>
+      <a href="#celebra">Celebraciones</a>
+      <a href="#posada">La posada</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <a class="btn btn--pri" data-wa="habitacion" href="#">Reservar habitación</a>
+  </div>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" data-momento="mediodia" aria-labelledby="hero-titulo">
+      <div class="hero__fondo" aria-hidden="true"><div class="hero__deriva">
+        <img class="hero__img hero__img--dia" src="assets/img/hero-dia.webp" srcset="assets/img/hero-dia-960.webp 960w, assets/img/hero-dia.webp 1920w" sizes="100vw" alt="" width="1920" height="1440" fetchpriority="high">
+        <img class="hero__img hero__img--noche" src="assets/img/hero-noche.webp" srcset="assets/img/hero-noche-960.webp 960w, assets/img/hero-noche.webp 1920w" sizes="100vw" alt="" width="1920" height="1440">
+      </div></div>
+      <div class="hero__velo" aria-hidden="true"></div>
+      <div class="hero__grano" aria-hidden="true"></div>
+
+      <div class="hero__emblema">
+        <p class="hero__sobre rotulo">Posada &nbsp;·&nbsp; Restaurante &nbsp;·&nbsp; Carora</p>
+        <h1 class="hero__titulo" id="hero-titulo">
+          <span class="wordmark wordmark--grande">Ma<span class="d">d</span>revieja</span>
+          <span class="hero__sub">Parrilla y cocina caroreña<span class="oculto"> desde 1969</span></span>
+        </h1>
+        <div class="hero__linea" aria-hidden="true">
+          <span class="hero__ano">1969</span>
+          <span class="hero__firma">la casa de siempre</span>
+        </div>
+        <div class="hero__acciones">
+          <a class="btn btn--pri" data-wa="mesa" href="#">Reservar mesa</a>
+          <a class="enlace" href="#carta">Ver la carta</a>
+        </div>
+      </div>
+
+      <div class="hero__pie">
+        <div class="momentos" role="group" aria-label="La casa a esta hora">
+          <span class="rotulo momentos__titulo">La casa a esta hora</span>
+          <div class="momentos__botones">
+            <button type="button" data-ir="manana" aria-pressed="false">Mañana</button>
+            <button type="button" data-ir="mediodia" aria-pressed="true">Mediodía</button>
+            <button type="button" data-ir="noche" aria-pressed="false">Noche</button>
+          </div>
+        </div>
+        <a class="hero__bajar rotulo" href="#parrilla">Descubre la casa<i aria-hidden="true"></i></a>
+        <p class="hero__frase"><span class="rotulo">Ahora en Carora: <b data-ahora>mediodía</b></span><span data-frase>Almuerzo de familia: la Tostada Caroreña, la sopa de la abuela y la parrilla en su punto.</span></p>
+      </div>
+    </section>
+
+    <!-- Fase 07: el resto de secciones se construyen una a una tras aprobar el hero -->
+    <section id="parrilla" class="pendiente" aria-label="Próxima sección">
+      <p class="rotulo">Siguiente sección · Hospitalidad caroreña desde 1969</p>
+    </section>
+  </main>
+
+  <nav class="barra-movil" aria-label="Reservas rápidas">
+    <a class="btn btn--pri" data-wa="mesa" href="#">Reservar mesa</a>
+    <a class="btn btn--sec" data-wa="habitacion" href="#">Dormir aquí</a>
+    <a class="barra-movil__wa" data-wa="general" href="#" aria-label="Escribir por WhatsApp">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+    </a>
+  </nav>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/hero.js" defer></script>
+</body>
+</html>

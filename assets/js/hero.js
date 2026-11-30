@@ -1,0 +1,105 @@
+/* Hero «La casa a esta hora», barra, menú móvil y enlaces de WhatsApp. Sin librerías. */
+(function () {
+  var D = window.MADREVIEJA;
+  document.documentElement.classList.add("js");
+  var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* WhatsApp: todo botón con data-wa abre un mensaje ya escrito */
+  function enlaceWA(tipo) {
+    var txt = D.mensajes[tipo] || D.mensajes.general;
+    return "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(txt);
+  }
+  document.querySelectorAll("[data-wa]").forEach(function (a) {
+    a.href = enlaceWA(a.getAttribute("data-wa"));
+    a.target = "_blank"; a.rel = "noopener";
+  });
+
+  var hero = document.querySelector(".hero");
+  var barra = document.getElementById("barra");
+
+  /* Barra: transparente sobre el hero, marfil al bajar */
+  function fondoBarra() { barra.classList.toggle("con-fondo", window.scrollY > hero.offsetHeight - barra.offsetHeight - 10); }
+  window.addEventListener("scroll", fondoBarra, { passive: true });
+  window.addEventListener("resize", fondoBarra, { passive: true });
+  fondoBarra();
+
+  /* Menú móvil */
+  var btnMenu = document.querySelector(".barra__menu");
+  var menu = document.getElementById("menu-movil");
+  function cerrarMenu() { menu.hidden = true; btnMenu.setAttribute("aria-expanded", "false"); barra.classList.remove("menu-abierto"); fondoBarra(); }
+  btnMenu.addEventListener("click", function () {
+    var abrir = menu.hidden;
+    menu.hidden = !abrir; btnMenu.setAttribute("aria-expanded", String(abrir));
+    barra.classList.toggle("con-fondo", abrir || window.scrollY > 40);
+    if (abrir) menu.querySelector("a").focus();
+  });
+  menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", cerrarMenu); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { cerrarMenu(); btnMenu.focus(); } });
+
+  /* La casa a esta hora (hora real de Carora; nunca dice abierto/cerrado) */
+  var frase = hero.querySelector("[data-frase]");
+  var ahora = hero.querySelector("[data-ahora]");
+  var botones = hero.querySelectorAll("[data-ir]");
+  function horaCarora() {
+    try {
+      return parseInt(new Intl.DateTimeFormat("es-VE", { hour: "numeric", hourCycle: "h23", timeZone: D.zonaHoraria }).format(new Date()), 10);
+    } catch (e) { return (new Date().getUTCHours() + 20) % 24; } // Venezuela: UTC-4
+  }
+  function momentoDeHora(h) {
+    var m = D.momentos;
+    if (h >= m.manana.desde && h < m.manana.hasta) return "manana";
+    if (h >= m.mediodia.desde && h < m.mediodia.hasta) return "mediodia";
+    return "noche";
+  }
+  function pintar(clave, animar) {
+    hero.setAttribute("data-momento", clave);
+    botones.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-ir") === clave)); });
+    if (!animar || reducido) { frase.textContent = D.momentos[clave].frase; return; }
+    frase.style.opacity = "0";
+    setTimeout(function () { frase.textContent = D.momentos[clave].frase; frase.style.opacity = "1"; }, 500);
+  }
+  var actual = momentoDeHora(horaCarora());
+  ahora.textContent = D.momentos[actual].etiqueta.toLowerCase();
+  pintar(actual, false);
+  botones.forEach(function (b) { b.addEventListener("click", function () { pintar(b.getAttribute("data-ir"), true); }); });
+
+  /* Barra móvil: aparece cuando los botones del hero ya no se ven */
+  var barraMovil = document.querySelector(".barra-movil");
+  var acciones = hero.querySelector(".hero__acciones");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { barraMovil.classList.toggle("visible", !e[0].isIntersecting); }).observe(acciones);
+  } else { barraMovil.classList.add("visible"); }
+
+  /* Scroll suave (Lenis), desactivado si el usuario pide menos movimiento */
+  var lenis = null;
+  if (!reducido && window.Lenis) {
+    lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true });
+    (function bucle(t) { lenis.raf(t); requestAnimationFrame(bucle); })(performance.now());
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      var id = a.getAttribute("href");
+      if (id.length < 2) return;
+      a.addEventListener("click", function (e) {
+        var dest = document.querySelector(id); if (!dest) return;
+        e.preventDefault(); lenis.scrollTo(dest, { offset: id === "#inicio" ? 0 : -barra.offsetHeight, duration: 1.4 });
+      });
+    });
+  }
+
+  /* Hero ligado al scroll: --p va de 0 a 1 mientras el hero sale de pantalla */
+  if (!reducido) {
+    var pendiente = false;
+    function progreso() {
+      pendiente = false;
+      var p = Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight));
+      hero.style.setProperty("--p", p.toFixed(4));
+    }
+    window.addEventListener("scroll", function () { if (!pendiente) { pendiente = true; requestAnimationFrame(progreso); } }, { passive: true });
+    progreso();
+  }
+
+  /* Entrada: se abre el telón y luego aparece el emblema */
+  requestAnimationFrame(function () { requestAnimationFrame(function () {
+    document.documentElement.classList.add("abierta");
+    setTimeout(function () { hero.classList.add("encendido"); setTimeout(function () { hero.classList.add("listo"); }, 2800); }, reducido ? 0 : 350);
+  }); });
+})();
