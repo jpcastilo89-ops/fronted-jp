@@ -380,14 +380,16 @@ a{color:inherit}
 @media (max-width:900px){
   .carta__cuerpo{grid-template-columns:1fr}
   .pedido{position:fixed;inset:auto 0 0 0;z-index:70;top:auto;transform:translateY(105%);transition:transform .6s var(--ease);max-height:88vh;overflow:auto;box-shadow:0 -1px 0 var(--plata)}
-  .pedido.abierto{transform:none;box-shadow:0 0 0 100vmax rgba(20,18,18,.6)}
+  .pedido:not(.abierto){visibility:hidden;transition:transform .6s var(--ease),visibility 0s linear .6s}
+  .pedido.abierto{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgba(20,18,18,.6)}
   .pedido__caja{padding:22px var(--margen) calc(24px + env(safe-area-inset-bottom))}
   .pedido__cerrar{display:block;appearance:none;background:none;border:0;font-family:var(--f-geo);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--pizarra);cursor:pointer;padding:8px 0 8px 12px;text-decoration:underline}
   .pedido-flotante{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:41;display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:0 20px;border:0;cursor:pointer;
     background:var(--marfil);color:var(--pizarra);font-family:var(--f-geo);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
     transform:translateY(160%);transition:transform .5s var(--ease)}
   .pedido-flotante b{display:inline-grid;place-items:center;min-width:26px;height:26px;margin-left:8px;background:var(--vino);color:var(--blanco);font-size:.78rem;letter-spacing:0}
-  .carta.en-vista .pedido-flotante:not([hidden]){transform:none}
+  .pedido-flotante{pointer-events:none}
+  .carta.en-vista .pedido-flotante:not([hidden]){transform:none;pointer-events:auto}
   .pedido-flotante[hidden]{display:flex!important;visibility:hidden}
   .pedido-abierto .pedido-flotante{visibility:hidden}
 }
@@ -419,3 +421,78 @@ a{color:inherit}
   .historia__datos li{padding:26px 0}
 }
 @media (prefers-reduced-motion:reduce){ .historia__cifra{transform:none} }
+
+/* ── 05 · El jardín (banda de foto a sangre + collage) ── */
+.jardin{background:var(--marfil);position:relative}
+.jardin__banda{position:relative;height:clamp(320px,62vh,640px);overflow:hidden;background:var(--pizarra)}
+.jardin__banda::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,18,.15),rgba(20,18,18,.35))}
+.jardin__banda-img{position:absolute;left:0;right:0;top:-14%;width:100%;height:128%;object-fit:cover;object-position:50% 60%}
+.jardin__dentro{max-width:var(--max);margin:0 auto;padding:0 var(--margen) clamp(96px,11vw,170px);
+  display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gutter);position:relative}
+.jardin__cabeza{grid-column:1 / span 7;grid-row:1;background:var(--marfil);margin:clamp(-180px,-12vw,-80px) 0 0 calc(-1 * var(--margen));padding:clamp(40px,5vw,72px) clamp(24px,4vw,64px) 0 var(--margen);position:relative;z-index:2}
+.jardin__titulo{margin:0;font-family:var(--f-serif);font-weight:400;font-size:clamp(2.6rem,1.6rem + 3.6vw,5rem);line-height:1.02}
+.jardin__titulo em{display:block;font-style:italic;color:var(--vino)}
+.jardin__texto{margin:30px 0 0;max-width:40ch;font-family:var(--f-serif);font-size:clamp(1.15rem,1.05rem + .4vw,1.4rem);line-height:1.5;color:var(--grafito)}
+.jardin__foto{margin:0}
+.jardin__foto img{width:100%;object-fit:cover;background:var(--lino)}
+.jardin__foto--a{grid-column:8 / span 4;grid-row:1 / span 2;margin-top:clamp(56px,7vw,110px)}
+.jardin__foto--a img{aspect-ratio:3/4}
+.jardin__foto--b{grid-column:2 / span 5;grid-row:2;margin-top:clamp(56px,7vw,100px)}
+.jardin__foto--b img{aspect-ratio:4/3}
+.jardin__ocasiones{grid-column:1 / -1;grid-row:3;list-style:none;margin:clamp(64px,8vw,120px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--plata)}
+.jardin__ocasiones li{padding:28px clamp(16px,2vw,32px) 0 0;font-family:var(--f-serif);font-size:clamp(1.4rem,1.2rem + .7vw,2rem);line-height:1.2;display:flex;flex-direction:column;gap:14px}
+.jardin__ocasiones li + li{padding-left:clamp(16px,2vw,32px);border-left:1px solid rgba(189,184,177,.7)}
+.jardin__ocasiones em{font-style:italic;color:var(--vino)}
+@media (max-width:900px){
+  .jardin__cabeza{grid-column:1 / -1;padding-right:0}
+  .jardin__foto--a{grid-column:7 / -1;grid-row:2;margin-top:48px}
+  .jardin__foto--b{grid-column:1 / span 6;grid-row:2;margin-top:110px}
+}
+@media (max-width:700px){
+  .jardin__banda{height:300px}
+  .jardin__cabeza{margin-top:-60px;margin-right:calc(-1 * var(--margen));padding:32px var(--margen) 0}
+  .jardin__titulo{font-size:2.6rem}
+  .jardin__cabeza .brasa__acciones{flex-direction:column;align-items:stretch;gap:20px;text-align:center}
+  .jardin__cabeza .enlace{align-self:center}
+  .jardin__ocasiones{grid-template-columns:1fr}
+  .jardin__ocasiones li,.jardin__ocasiones li + li{padding:22px 0;border-left:0}
+  .jardin__ocasiones li + li{border-top:1px solid rgba(189,184,177,.7)}
+}
+
+/* ── 06 · La posada (fondo lino, habitaciones tipográficas con camas dibujadas) ── */
+.posada{background:var(--lino)}
+.posada__dentro{max-width:var(--max);margin:0 auto;padding:clamp(96px,11vw,170px) var(--margen) clamp(96px,10vw,150px)}
+.posada__cabeza{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);align-items:end}
+.posada__cabeza .brasa__num{grid-column:1 / -1}
+.posada__titulo{margin:0;font-family:var(--f-serif);font-weight:400;font-size:clamp(2.6rem,1.6rem + 3.6vw,5rem);line-height:1.02}
+.posada__titulo em{display:block;font-style:italic;color:var(--vino)}
+.posada__intro{margin:0;max-width:40ch;justify-self:end;font-family:var(--f-serif);font-size:clamp(1.15rem,1.05rem + .4vw,1.4rem);line-height:1.5;color:var(--grafito)}
+.habs{list-style:none;margin:clamp(56px,7vw,100px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+.hab{background:var(--marfil);padding:clamp(28px,3vw,44px);display:flex;flex-direction:column;align-items:flex-start;transition:transform var(--t-medio) var(--ease)}
+.hab:hover{transform:translateY(-4px)}
+.hab__camas{height:64px;width:auto;color:var(--grafito);margin-bottom:34px}
+.hab__nombre{margin:0;font-family:var(--f-serif);font-weight:400;font-size:clamp(2rem,1.6rem + 1.2vw,2.8rem);line-height:1}
+.hab__nombre em{font-style:italic;color:var(--vino)}
+.hab__camas-txt{margin:12px 0 0;font-size:.92rem;color:var(--grafito)}
+.hab__precio{margin:28px 0 0;padding-top:20px;border-top:1px solid var(--plata);width:100%;display:flex;align-items:baseline;gap:12px}
+.hab__precio b{font-family:var(--f-serif);font-weight:500;font-size:2.2rem;line-height:1}
+.hab__precio .rotulo{font-size:.66rem;color:var(--grafito)}
+.hab__btn{margin-top:24px;width:100%}
+.hab__btn:hover{background:var(--vino);border-color:var(--vino);color:var(--blanco)}
+.posada__incluye{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:220px 1fr;gap:var(--gutter);border-top:1px solid var(--plata);padding-top:28px}
+.posada__incluye h3{margin:0;color:var(--grafito);font-weight:400}
+.posada__incluye ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 0}
+.posada__incluye li{font-family:var(--f-serif);font-size:1.2rem;color:var(--pizarra)}
+.posada__incluye li:not(:last-child)::after{content:"·";margin:0 14px;color:var(--vino)}
+.posada__nota{grid-column:2;margin:8px 0 0;font-size:.82rem;color:var(--grafito)}
+@media (max-width:900px){
+  .posada__cabeza{grid-template-columns:1fr}
+  .posada__intro{justify-self:start}
+  .habs{grid-template-columns:1fr}
+  .posada__incluye{grid-template-columns:1fr}
+  .posada__nota{grid-column:1}
+}
+@media (max-width:700px){ .posada__titulo{font-size:2.6rem} }
+.habs > .hab{min-width:0}
+.hab__btn{white-space:normal;text-align:center;line-height:1.3;padding:12px 18px}
+@media (min-width:1181px) and (max-width:1380px){ .barra__lado{gap:20px;letter-spacing:.18em} .barra__lado--der{padding-right:20px} }

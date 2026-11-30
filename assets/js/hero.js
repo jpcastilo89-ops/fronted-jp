@@ -14,6 +14,14 @@
     a.target = "_blank"; a.rel = "noopener";
   });
 
+  /* Habitaciones: cada botón deja escrito el tipo de habitación */
+  var nombresHab = { "2": "para 2 personas", "3": "para 3 personas", "4": "para 4 personas" };
+  document.querySelectorAll("[data-hab]").forEach(function (a) {
+    var txt = "Hola Madrevieja, quiero reservar la habitación " + nombresHab[a.getAttribute("data-hab")] + ".\nLlegada: \nNoches: \nNombre: ";
+    a.href = "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(txt);
+    a.target = "_blank"; a.rel = "noopener";
+  });
+
   var hero = document.querySelector(".hero");
   var barra = document.getElementById("barra");
 

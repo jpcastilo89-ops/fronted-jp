@@ -17,6 +17,7 @@ window.MADREVIEJA = {
   mensajes: {
     mesa: "Hola Madrevieja, quiero reservar mesa.\nDía: \nHora: \nPersonas: \nOcasión: \nNombre: ",
     habitacion: "Hola Madrevieja, quiero reservar habitación.\nPersonas: \nLlegada: \nNoches: \nNombre: ",
+    celebracion: "Hola Madrevieja, quiero celebrar con ustedes.\nOcasión: \nDía: \nPersonas: \nNombre: ",
     general: "Hola Madrevieja, tengo una consulta."
   },
 
