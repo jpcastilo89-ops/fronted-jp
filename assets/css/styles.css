@@ -265,3 +265,50 @@ a{color:inherit}
   .js .foto-revela figcaption{opacity:1}
   [data-deriva]{transform:none}
 }
+
+/* ── 02 · Sabor caroreño (fondo lino, cambia el ritmo tras La brasa) ── */
+.sabor{background:var(--lino);position:relative}
+.sabor::before{content:"";position:absolute;left:var(--margen);right:var(--margen);top:0;height:1px;background:var(--plata);opacity:.6}
+.sabor__dentro{max-width:var(--max);margin:0 auto;padding:clamp(96px,11vw,170px) var(--margen) clamp(96px,11vw,160px)}
+.sabor__cabeza{text-align:center;margin-bottom:clamp(56px,7vw,110px)}
+.sabor__cabeza .brasa__num{justify-content:center}
+.sabor__cabeza .brasa__num::before{content:"";width:56px;height:1px;background:var(--plata)}
+.sabor__titulo{margin:0;font-family:var(--f-serif);font-weight:400;font-size:clamp(2.6rem,1.6rem + 4vw,5.4rem);line-height:1.02;letter-spacing:-.01em}
+.sabor__titulo em{font-style:italic;color:var(--vino)}
+.emblema{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5vw,88px);align-items:center}
+.emblema__foto{margin:0}
+.emblema__foto img{width:100%;aspect-ratio:744/536;object-fit:cover;background:var(--plata)}
+.emblema__sello{color:var(--vino);margin:0 0 18px}
+.emblema__nombre{margin:0;font-family:var(--f-serif);font-weight:400;font-size:clamp(2.4rem,1.6rem + 3vw,4.4rem);line-height:1}
+.emblema__nombre em{display:block;font-style:italic}
+.emblema__desc{margin:28px 0 0;font-family:var(--f-serif);font-size:clamp(1.15rem,1.05rem + .4vw,1.4rem);line-height:1.5;color:var(--grafito);max-width:38ch}
+.emblema__precio{margin:28px 0 0;display:flex;align-items:baseline;gap:16px;font-size:1rem;letter-spacing:.12em;color:var(--pizarra)}
+.emblema__precio .rotulo{font-size:.68rem;color:var(--grafito)}
+.familia{list-style:none;margin:clamp(72px,9vw,140px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--plata)}
+.receta{padding:34px clamp(16px,2vw,32px) 8px 0;display:flex;flex-direction:column}
+.receta + .receta{padding-left:clamp(16px,2vw,32px);border-left:1px solid rgba(189,184,177,.7)}
+.receta__num{font-family:var(--f-serif);font-style:italic;font-size:1.1rem;color:var(--vino);margin-bottom:22px}
+.receta__nombre{margin:0;font-family:var(--f-serif);font-weight:400;font-size:clamp(1.5rem,1.3rem + .6vw,1.9rem);line-height:1.15}
+.receta__nombre em{font-style:italic}
+.receta__desc{margin:16px 0 0;font-size:.92rem;line-height:1.6;color:var(--grafito);flex:1}
+.receta__precio{margin:18px 0 0;font-size:.9rem;letter-spacing:.12em}
+.sabor__pie{margin-top:clamp(56px,6vw,90px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid var(--plata);padding-top:32px}
+.sabor__nota{margin:0;font-size:.82rem;color:var(--grafito)}
+.sabor__pie .brasa__acciones{margin-top:0}
+@media (max-width:1100px){
+  .familia{grid-template-columns:1fr 1fr}
+  .receta:nth-child(3){padding-left:0;border-left:0}
+  .receta:nth-child(n+3){border-top:1px solid rgba(189,184,177,.7)}
+}
+@media (max-width:900px){
+  .emblema{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .sabor__titulo{font-size:2.8rem}
+  .familia{grid-template-columns:1fr}
+  .receta,.receta + .receta{padding:28px 0 4px;border-left:0}
+  .receta + .receta{border-top:1px solid rgba(189,184,177,.7)}
+  .sabor__pie{flex-direction:column;align-items:stretch;text-align:center}
+  .sabor__pie .brasa__acciones{flex-direction:column;align-items:stretch;gap:20px}
+  .sabor__pie .enlace{align-self:center}
+}
