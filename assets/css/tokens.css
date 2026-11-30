@@ -1,0 +1,23 @@
+@font-face{font-family:"Instrument Serif";src:url(../fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(../fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Manrope";src:url(../fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+
+:root{
+  --ivory-50:#FBF8F1;--ivory-100:#F4EEE2;--ivory-200:#E7DFCE;--white:#FFFDF8;
+  --navy-900:#0B1A2C;--navy-800:#122941;--navy-600:#2C4A6E;--ink-500:#596474;
+  --gold-400:#F7DA50;--gold-600:#B8961B;
+
+  --f-display:"Instrument Serif","Iowan Old Style","Times New Roman",serif;
+  --f-text:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  --fs-display:clamp(2.75rem,1.4rem + 4.6vw,6.25rem);
+  --fs-h2:clamp(2.25rem,1.5rem + 3vw,4.5rem);
+  --fs-h3:clamp(1.5rem,1.2rem + 1vw,2rem);
+  --fs-body:clamp(1rem,.95rem + .2vw,1.125rem);
+  --fs-small:.875rem;--fs-label:.75rem;
+
+  --gutter:clamp(20px,4vw,64px);--maxw:1320px;
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;
+  --radius:4px;--pill:999px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /
+
+# Al publicar en pgs-consulting.com cambiar a Allow: / y
+# Sitemap: https://pgs-consulting.onrender.com/sitemap.xml

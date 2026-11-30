@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seguros internacionales de salud, vida y viaje | PGS Consulting</title>
+<meta name="description" content="Desde 1988 comparamos BMI, Best Doctors, VUMI, BUPA y más para proteger a tu familia en más de 70 países. Cotiza gratis.">
+<meta name="robots" content="noindex"><!-- web de muestra: quitar al publicar en el dominio real -->
+<meta name="theme-color" content="#FBF8F1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seguros internacionales de salud, vida y viaje | PGS Consulting">
+<meta property="og:description" content="Desde 1988 comparamos BMI, Best Doctors, VUMI, BUPA y más para proteger a tu familia en más de 70 países. Cotiza gratis.">
+<meta property="og:image" content="https://pgs-consulting.onrender.com/assets/img/og-pgs.png">
+<link rel="canonical" href="https://pgs-consulting.onrender.com/">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/assets/img/logo-pgs.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/sections.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"InsuranceAgency","name":"PGS Consulting Group","url":"https://pgs-consulting.com/","email":"pgs@pgs-consulting.com","foundingDate":"1988","founder":{"@type":"Person","name":"Pablo González Suárez"}}</script>
+</head>
+<body class="page-index">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav">
+  <nav aria-label="Principal">
+    <ul class="nav__links">
+      <li><a href="/salud/">Salud</a></li>
+      <li><a href="/vida/">Vida</a></li>
+      <li><a href="/viajeros/">Viajeros</a></li>
+      <li><a href="/ahorro/">Ahorro</a></li>
+      <li><a href="/somos-pgs/">Somos PGS</a></li>
+    </ul>
+  </nav>
+  <a class="nav__logo" href="/" aria-label="PGS Consulting, inicio"><img src="/assets/img/logo-pgs.svg" alt="PGS Consulting" width="232" height="53"></a>
+  <div class="nav__actions">
+    <a class="btn btn--ghost" href="/blog/">Blog</a>
+    <a class="btn btn--primary" href="/agendar/">Agenda tu asesoría</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <svg width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 1h18M0 9h18" stroke="currentColor" stroke-width="1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <button class="menu__close" type="button" data-close aria-label="Cerrar menú">×</button>
+  <ul>
+    <li><a href="/salud/">Salud</a></li>
+    <li><a href="/vida/">Vida</a></li>
+    <li><a href="/viajeros/">Viajeros</a></li>
+    <li><a href="/ahorro/">Ahorro</a></li>
+    <li><a href="/somos-pgs/">Somos PGS</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>
+  </ul>
+  <a class="btn btn--primary" href="/agendar/">Agenda tu asesoría gratuita</a>
+</div>
+
+<main id="contenido">
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="hero__globe" data-globe aria-hidden="true"></canvas>
+
+    <div class="hero__copy" data-enter>
+      <p class="hero__eyebrow label fade">Agencia internacional de seguros · Desde 1988</p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="line reveal-line"><span>Tu familia, protegida</span></span>
+        <span class="line reveal-line"><span><em>en cualquier lugar del mundo</em></span></span>
+      </h1>
+      <p class="hero__lead fade">Comparamos BMI, Best Doctors, VUMI, BUPA y más para encontrar la póliza que se ajusta a tus necesidades y a tu presupuesto.</p>
+    </div>
+
+    <form class="quote fade" id="cotizador" data-enter novalidate aria-label="Cotizador de seguros">
+      <fieldset class="quote__tabs">
+        <legend class="sr-only">Tipo de seguro</legend>
+        <label><input type="radio" name="seguro" value="salud" checked><span>Salud</span></label>
+        <label><input type="radio" name="seguro" value="vida"><span>Vida</span></label>
+        <label><input type="radio" name="seguro" value="viajeros"><span>Viajeros</span></label>
+        <label><input type="radio" name="seguro" value="ahorro"><span>Ahorro</span></label>
+      </fieldset>
+      <div class="quote__bar">
+        <div class="field">
+          <label for="q-pais">País de residencia</label>
+          <select id="q-pais" name="pais" required data-paises><option value="">Elige tu país</option></select>
+        </div>
+        <div class="field">
+          <label for="q-edad">Tu edad</label>
+          <input id="q-edad" name="edad" type="number" inputmode="numeric" min="0" max="99" placeholder="Ej.: 42" required>
+        </div>
+        <div class="field">
+          <label for="q-quien">¿A quién proteges?</label>
+          <select id="q-quien" name="quien">
+            <option value="yo">Solo a mí</option>
+            <option value="pareja">A mí y a mi pareja</option>
+            <option value="familia">A toda mi familia</option>
+          </select>
+        </div>
+        <button class="btn btn--primary quote__submit" type="submit">Cotizar <svg class="arrow" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      </div>
+      <p class="quote__error" id="q-error" role="alert"></p>
+      <p class="quote__note">
+        <span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Gratis y sin compromiso</span>
+        <span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>+1.500 casos atendidos</span>
+        <span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>96 % de renovación anual</span>
+      </p>
+    </form>
+  </section>
+
+  <!-- 02 · Cómo trabajamos -->
+  <section class="steps section" id="como-trabajamos" aria-labelledby="steps-title">
+    <div class="wrap steps__grid">
+      <div class="steps__intro">
+        <p class="label eyebrow reveal">Cómo trabajamos</p>
+        <h2 class="h2 reveal" id="steps-title">Tres pasos, <em>una sola tranquilidad</em></h2>
+        <p class="lead reveal">No vendemos la póliza de una sola compañía. Te escuchamos, comparamos por ti y nos quedamos a tu lado cuando de verdad hace falta.</p>
+        <a class="btn btn--primary reveal" href="/agendar/">Agenda tu asesoría <svg class="arrow" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      </div>
+      <ol class="steps__list">
+        <li class="step reveal">
+          <span class="step__num">01</span>
+          <div><h3 class="h3">Nos cuentas</h3>
+          <p>Qué quieres proteger, dónde vives y cuál es tu presupuesto. En una asesoría online gratuita resolvemos tus dudas sobre preexistencias, deducibles y coberturas.</p></div>
+        </li>
+        <li class="step reveal">
+          <span class="step__num">02</span>
+          <div><h3 class="h3">Comparamos por ti</h3>
+          <p>Revisamos planes de BMI, Best Doctors, VUMI, BUPA, Redbridge y GBG y te explicamos tiempos, costos y formas de pago de cada uno.</p></div>
+        </li>
+        <li class="step reveal">
+          <span class="step__num">03</span>
+          <div><h3 class="h3">Te acompañamos</h3>
+          <p>En cada reclamo y en cada renovación. Por eso el 96 % de nuestra cartera renueva cada año.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 · Servicios -->
+  <section class="services section" id="seguros" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="services__head">
+        <p class="label eyebrow reveal">Nuestros seguros</p>
+        <h2 class="h2 reveal" id="services-title">Protección para cada <em>etapa de tu vida</em></h2>
+      </div>
+      <ul class="services__list">
+        <li class="service reveal"><a href="/salud/">
+          <span class="service__num">01</span>
+          <span class="service__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="17" stroke-dasharray="1 3"/><path d="M24 15v18M15 24h18"/></svg></span>
+          <span class="service__name">Salud</span>
+          <span class="service__text">¿Tienes idea del costo de una enfermedad? Pólizas internacionales con acceso a los mejores hospitales del mundo.</span>
+          <span class="service__cta">Cotizar salud <i aria-hidden="true">→</i></span>
+        </a></li>
+        <li class="service reveal"><a href="/vida/">
+          <span class="service__num">02</span>
+          <span class="service__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="17" stroke-dasharray="1 3"/><path d="M24 33s-9-5.5-9-11.2A4.8 4.8 0 0 1 24 19a4.8 4.8 0 0 1 9 2.8C33 27.5 24 33 24 33Z"/></svg></span>
+          <span class="service__name">Vida</span>
+          <span class="service__text">Planes temporal, universal e indexada desde $60 al mes. Calcula cuánto seguro necesita tu familia.</span>
+          <span class="service__cta">Calcular mi seguro <i aria-hidden="true">→</i></span>
+        </a></li>
+        <li class="service reveal"><a href="/viajeros/">
+          <span class="service__num">03</span>
+          <span class="service__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="17" stroke-dasharray="1 3"/><path d="M13 30c6-9 14-13 22-13M30 14l5 3-3 5"/></svg></span>
+          <span class="service__name">Viajeros</span>
+          <span class="service__text">Disfruta tus viajes con una póliza que te cubre lejos de casa, para ti y para quienes viajan contigo.</span>
+          <span class="service__cta">Cotizar viaje <i aria-hidden="true">→</i></span>
+        </a></li>
+        <li class="service reveal"><a href="/ahorro/">
+          <span class="service__num">04</span>
+          <span class="service__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="17" stroke-dasharray="1 3"/><path d="M16 32h16M18 32v-5M24 32v-9M30 32v-13"/></svg></span>
+          <span class="service__name">Ahorro</span>
+          <span class="service__text">Planifica tu jubilación y la educación de tus hijos a 10, 15 o 20 años.</span>
+          <span class="service__cta">Calcular mi jubilación <i aria-hidden="true">→</i></span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 · Aseguradoras -->
+  <section class="insurers" aria-label="Aseguradoras con las que trabajamos">
+    <p class="label insurers__label">Comparamos las aseguradoras líderes</p>
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" data-insurers></div></div>
+    <p class="sr-only">BMI, Best Doctors, VUMI, BUPA, Redbridge y GBG.</p>
+  </section>
+
+  <!-- 05 · Tipos de planes -->
+  <section class="plans section section--dark" id="planes" aria-labelledby="plans-title">
+    <div class="wrap">
+      <div class="plans__head">
+        <div>
+          <p class="label eyebrow reveal">Tipos de planes de salud</p>
+          <h2 class="h2 reveal" id="plans-title">Un plan para cada <em>forma de cuidarte</em></h2>
+        </div>
+        <p class="lead reveal">Lo importante no es solo el costo de la prima, sino el alcance de la póliza comparado con el costo de una enfermedad que no se planifica.</p>
+      </div>
+      <ul class="plans__grid">
+        <li class="plan reveal"><span class="plan__idx">Plan 01</span><span class="plan__tag">Límites muy altos</span><p class="plan__text">Planes con límites de beneficios muy altos.</p><button class="plan__cta" type="button" data-quote="salud">Cotizar este plan →</button></li>
+        <li class="plan reveal"><span class="plan__idx">Plan 02</span><span class="plan__tag">Cobertura mundial</span><p class="plan__text">La cobertura médica más completa en cualquier parte del mundo.</p><button class="plan__cta" type="button" data-quote="salud">Cotizar este plan →</button></li>
+        <li class="plan reveal"><span class="plan__idx">Plan 03</span><span class="plan__tag">Mejores hospitales</span><p class="plan__text">Excelentes beneficios con acceso a los mejores hospitales del mundo.</p><button class="plan__cta" type="button" data-quote="salud">Cotizar este plan →</button></li>
+        <li class="plan reveal"><span class="plan__idx">Plan 04</span><span class="plan__tag">Exclusivo</span><p class="plan__text">Acceso a hospitales exclusivos y trasplante de órganos.</p><button class="plan__cta" type="button" data-quote="salud">Cotizar este plan →</button></li>
+        <li class="plan reveal"><span class="plan__idx">Plan 05</span><span class="plan__tag">Esencial</span><p class="plan__text">Cobertura limitada de enfermedades con menores beneficios.</p><button class="plan__cta" type="button" data-quote="salud">Cotizar este plan →</button></li>
+        <li class="plan reveal"><span class="plan__idx">Plan 06</span><span class="plan__tag">La Específica</span><p class="plan__text">Cobertura de enfermedades específicas: protección para 8 enfermedades crónicas.</p><button class="plan__cta" type="button" data-quote="salud">Cotizar este plan →</button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 06 · Países -->
+  <section class="countries section" id="paises" aria-labelledby="countries-title">
+    <div class="wrap countries__grid">
+      <div class="countries__big reveal" aria-hidden="true"><span data-count-countries>74</span><em>países</em></div>
+      <div>
+        <p class="label eyebrow reveal">Cobertura internacional</p>
+        <h2 class="h2 reveal" id="countries-title">¿Cotizamos <em>en tu país?</em></h2>
+        <div class="search reveal">
+          <label class="sr-only" for="c-search">Busca tu país</label>
+          <input id="c-search" type="search" placeholder="Escribe tu país, por ejemplo Panamá" autocomplete="off">
+          <p class="search__result" id="c-result" aria-live="polite"></p>
+        </div>
+        <div class="regions reveal" data-regions></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · Desde 1988 -->
+  <section class="legacy section" id="trayectoria" aria-labelledby="legacy-title">
+    <div class="wrap">
+      <p class="label eyebrow reveal">Más de 30 años salvando vidas</p>
+      <h2 class="legacy__year reveal" id="legacy-title"><span class="sr-only">Desde </span>1988</h2>
+      <blockquote class="legacy__quote reveal">«Hoy nuestros asegurados son <em>los nietos de nuestros primeros clientes</em>.»</blockquote>
+      <dl class="stats">
+        <div class="stat reveal"><dt>Agentes de seguros capacitados</dt><dd>+<span data-counter="280">280</span></dd></div>
+        <div class="stat reveal"><dt>Casos atendidos</dt><dd>+<span data-counter="1500" data-format="es">1.500</span></dd></div>
+        <div class="stat reveal"><dt>Renovación anual de la cartera</dt><dd><span data-counter="96">96</span> %</dd></div>
+      </dl>
+      <a class="btn btn--ghost reveal" href="/somos-pgs/">Conoce PGS <svg class="arrow" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    </div>
+  </section>
+
+  <!-- 08 · Blog, podcast e Instagram -->
+  <section class="journal section" id="blog" aria-labelledby="journal-title">
+    <div class="wrap">
+      <div class="journal__head">
+        <div>
+          <p class="label eyebrow reveal">Blog · Podcast · Instagram</p>
+          <h2 class="h2 reveal" id="journal-title">Lo que sabemos <em>lo compartimos contigo</em></h2>
+        </div>
+        <nav class="cats reveal" aria-label="Categorías del blog">
+          <a href="/blog/?categoria=salud">Salud</a><a href="/blog/?categoria=vida">Vida</a><a href="/blog/?categoria=viajeros">Viajeros</a><a href="/blog/?categoria=ahorro">Ahorro</a><a href="/blog/?categoria=emprende">Emprende</a>
+        </nav>
+      </div>
+      <div class="journal__grid">
+        <a class="post post--big reveal" href="/blog/">
+          <img src="/assets/img/blog/segunda-opinion.webp" alt="Médicos conversando en una consulta" width="720" height="720" loading="lazy">
+          <span class="post__cat">Salud</span>
+          <span class="post__title">Una segunda opinión médica podría salvarte la vida</span>
+        </a>
+        <a class="post reveal" href="/blog/">
+          <img src="/assets/img/blog/vida-indexada.webp" alt="Pareja mayor sonriendo durante un viaje" width="720" height="720" loading="lazy">
+          <span class="post__cat">Vida</span>
+          <span class="post__title">Pólizas de vida indexadas: jubilación inteligente y rentable</span>
+        </a>
+        <a class="post reveal" href="/blog/">
+          <img src="/assets/img/blog/poliza-viaje.webp" alt="Viajero con maleta y pasaporte" width="720" height="720" loading="lazy">
+          <span class="post__cat">Viajeros</span>
+          <span class="post__title">Disfruta tus vacaciones con una póliza de viaje</span>
+        </a>
+        <div class="podcast reveal">
+          <span class="label">Podcast</span>
+          <p class="podcast__name">No Comas <em>Mitos</em></p>
+          <p>Conversaciones sobre seguros, salud y finanzas sin letra pequeña.</p>
+          <a class="btn btn--light" data-link="podcast" target="_blank" rel="noopener" hidden>Escuchar en Apple Podcasts</a>
+          <p class="soon" data-soon="podcast">Enlace próximamente</p>
+        </div>
+        <div class="insta reveal">
+          <span class="label">Instagram</span>
+          <p>Consejos breves y novedades de PGS cada semana.</p>
+          <a class="btn btn--ghost" data-link="instagram" target="_blank" rel="noopener" hidden>Síguenos en Instagram</a>
+          <p class="soon" data-soon="instagram">Enlace próximamente</p>
+        </div>
+      </div>
+      <a class="btn btn--ghost journal__all reveal" href="/blog/">Ver todos los artículos <svg class="arrow" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    </div>
+  </section>
+
+  <!-- 09 · Agenda tu asesoría -->
+  <section class="cta section section--dark" id="asesoria" aria-labelledby="cta-title">
+    <div class="cta__rings" aria-hidden="true"></div>
+    <div class="wrap cta__grid">
+      <div>
+        <p class="label eyebrow reveal">Asesoría online gratuita</p>
+        <h2 class="h2 reveal" id="cta-title">Agenda tu asesoría <em>gratuita</em></h2>
+        <div class="cta__actions reveal">
+          <a class="btn btn--gold" href="/agendar/">Elegir día y hora <svg class="arrow" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+          <a class="btn btn--light-ghost" data-link="whatsapp" target="_blank" rel="noopener" hidden>Escríbenos por WhatsApp</a>
+          <a class="btn btn--light-ghost" href="mailto:pgs@pgs-consulting.com">pgs@pgs-consulting.com</a>
+        </div>
+      </div>
+      <ol class="cta__list">
+        <li class="reveal">Resolver todas tus dudas sobre los beneficios de un producto de protección.</li>
+        <li class="reveal">Descubrir los tiempos, costos y formas de pago del plan ajustado a tus objetivos.</li>
+        <li class="reveal">Conocer cada plan y cómo te ayudará a resolver tus necesidades.</li>
+        <li class="reveal">Acercarte a nuestro equipo y al servicio que te daremos una vez contrates.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <form class="news" id="boletin" novalidate>
+        <h2 class="news__title">Recibe nuestros artículos <em>en tu correo</em></h2>
+        <div class="news__row">
+          <label class="sr-only" for="n-email">Tu correo electrónico</label>
+          <input id="n-email" name="email" type="email" placeholder="Tu correo electrónico" autocomplete="email" required>
+          <button class="btn btn--gold" type="submit">Suscribirme</button>
+        </div>
+        <label class="news__consent"><input type="checkbox" name="consent" required><span>Acepto la <a href="/privacidad/">política de privacidad</a> y recibir comunicaciones de PGS Consulting.</span></label>
+        <p class="news__msg" id="n-msg" role="status"></p>
+      </form>
+      <div class="footer__cols">
+        <div><p class="label">Seguros</p><ul><li><a href="/salud/">Salud</a></li><li><a href="/vida/">Vida</a></li><li><a href="/viajeros/">Viajeros</a></li><li><a href="/ahorro/">Ahorro</a></li></ul></div>
+        <div><p class="label">Herramientas</p><ul><li><a href="/salud/#cotizador-salud">Cotizador de salud</a></li><li><a href="/vida/#calculadora">Calculadora de vida</a></li><li><a href="/ahorro/#calculadora">Calculadora de jubilación</a></li><li><a href="/agendar/">Agendar cita</a></li></ul></div>
+        <div><p class="label">PGS</p><ul><li><a href="/somos-pgs/">Somos PGS</a></li><li><a href="/blog/">Blog</a></li><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a href="mailto:pgs@pgs-consulting.com">pgs@pgs-consulting.com</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <img src="/assets/img/logo-pgs.svg" alt="PGS Consulting" width="232" height="53" loading="lazy">
+      <p>© <span data-year>2026</span> PGS Consulting Group · Desde 1988</p>
+      <p><a href="/privacidad/">Política de privacidad</a> · <a href="/terminos/">Términos y condiciones</a></p>
+    </div>
+  </div>
+</footer>
+
+
+<dialog class="result" id="resultado" aria-labelledby="r-title">
+  <div class="result__card">
+    <button class="result__close" type="button" data-close aria-label="Cerrar">×</button>
+    <p class="label" style="color:var(--navy-600)">Tu solicitud</p>
+    <h2 id="r-title">Comparamos por ti <em>y te respondemos</em></h2>
+    <p data-r="texto"></p>
+    <dl></dl>
+    <div class="result__actions">
+      <a class="btn btn--primary" data-r="wa" target="_blank" rel="noopener" hidden>Enviar por WhatsApp</a>
+      <a class="btn btn--primary" data-r="agendar" href="/agendar/">Agenda tu asesoría gratuita <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" data-r="mail" href="mailto:pgs@pgs-consulting.com">Enviar por correo</a>
+    </div>
+  </div>
+</dialog>
+
+<a class="wa" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" hidden>
+  <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/data/land-dots.js" defer></script>
+<script src="/assets/js/globe.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/sections.js" defer></script>
+<script src="/assets/js/pages.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda tu asesoría gratuita | PGS Consulting</title>
+<meta name="description" content="Elige día y hora para una asesoría online gratuita sobre seguros de salud, vida, viaje y ahorro.">
+<meta name="robots" content="noindex"><!-- web de muestra: quitar al publicar en el dominio real -->
+<meta name="theme-color" content="#FBF8F1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agenda tu asesoría gratuita | PGS Consulting">
+<meta property="og:description" content="Elige día y hora para una asesoría online gratuita sobre seguros de salud, vida, viaje y ahorro.">
+<meta property="og:image" content="https://pgs-consulting.onrender.com/assets/img/og-pgs.png">
+<link rel="canonical" href="https://pgs-consulting.onrender.com/agendar/">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/assets/img/logo-pgs.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/sections.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"InsuranceAgency","name":"PGS Consulting Group","url":"https://pgs-consulting.com/","email":"pgs@pgs-consulting.com","foundingDate":"1988","founder":{"@type":"Person","name":"Pablo González Suárez"}}</script>
+</head>
+<body class="page-agendar">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav">
+  <nav aria-label="Principal">
+    <ul class="nav__links">
+      <li><a href="/salud/">Salud</a></li>
+      <li><a href="/vida/">Vida</a></li>
+      <li><a href="/viajeros/">Viajeros</a></li>
+      <li><a href="/ahorro/">Ahorro</a></li>
+      <li><a href="/somos-pgs/">Somos PGS</a></li>
+    </ul>
+  </nav>
+  <a class="nav__logo" href="/" aria-label="PGS Consulting, inicio"><img src="/assets/img/logo-pgs.svg" alt="PGS Consulting" width="232" height="53"></a>
+  <div class="nav__actions">
+    <a class="btn btn--ghost" href="/blog/">Blog</a>
+    <a class="btn btn--primary" href="/agendar/">Agenda tu asesoría</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <svg width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 1h18M0 9h18" stroke="currentColor" stroke-width="1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <button class="menu__close" type="button" data-close aria-label="Cerrar menú">×</button>
+  <ul>
+    <li><a href="/salud/">Salud</a></li>
+    <li><a href="/vida/">Vida</a></li>
+    <li><a href="/viajeros/">Viajeros</a></li>
+    <li><a href="/ahorro/">Ahorro</a></li>
+    <li><a href="/somos-pgs/">Somos PGS</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>
+  </ul>
+  <a class="btn btn--primary" href="/agendar/">Agenda tu asesoría gratuita</a>
+</div>
+
+<main id="contenido">
+  <section class="phero" aria-labelledby="ph-title">
+    <div class="wrap phero__grid">
+      <div data-enter>
+        <p class="label eyebrow fade">Asesoría online gratuita</p>
+        <h1 class="phero__title" id="ph-title"><span class="line reveal-line"><span>Agenda tu</span></span><span class="line reveal-line"><span><em>asesoría gratuita</em></span></span></h1>
+        <p class="lead fade">Cuando agendas una cita con nosotros das el primer paso para identificar la mejor solución financiera, de acuerdo a tus necesidades, para proteger tu futuro y el de tus seres queridos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tool" aria-label="Elegir día y hora">
+    <div class="wrap book">
+      <div class="book__cal reveal">
+        <div class="cal" data-cal>
+          <div class="cal__head">
+            <button type="button" class="cal__nav" data-prev aria-label="Mes anterior">‹</button>
+            <p class="cal__month" data-month aria-live="polite"></p>
+            <button type="button" class="cal__nav" data-next aria-label="Mes siguiente">›</button>
+          </div>
+          <div class="cal__dow" aria-hidden="true"><span>lu</span><span>ma</span><span>mi</span><span>ju</span><span>vi</span><span>sá</span><span>do</span></div>
+          <div class="cal__grid" data-days role="grid" aria-label="Días disponibles"></div>
+        </div>
+        <div class="slots">
+          <p class="label">Selecciona una hora <small data-tz></small></p>
+          <div class="slots__grid" data-slots><p class="soon">Primero elige un día.</p></div>
+        </div>
+      </div>
+      <form class="card-form reveal" id="form-cita" novalidate>
+        <p class="family__title">Tus datos</p>
+        <div class="ff"><label for="c-nombre">Nombre y apellido</label><input id="c-nombre" name="nombre" autocomplete="name" required></div>
+        <div class="ff"><label for="c-email">Correo electrónico</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="ff"><label for="c-tel">Teléfono con código de país</label><input id="c-tel" name="tel" type="tel" autocomplete="tel" placeholder="+58 …"></div>
+        <div class="ff"><label for="c-tema">Me interesa</label>
+          <select id="c-tema" name="tema"><option>Salud</option><option>Vida</option><option>Viajeros</option><option>Ahorro</option><option>Ser agente de PGS</option></select></div>
+        <div class="ff"><label for="c-nota">Comentario (opcional)</label><textarea id="c-nota" name="nota" rows="3"></textarea></div>
+        <div class="book__pick" data-pick>Sin día ni hora elegidos todavía.</div>
+        <p class="form-error" role="alert" data-error></p>
+        <button class="btn btn--primary btn--block" type="submit">Reservar</button>
+        <p class="form-note">Al reservar se abre tu correo con la solicitud ya escrita para pgs@pgs-consulting.com, y un asesor te confirma la cita.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="ag-title">
+    <div class="wrap cta__grid">
+      <h2 class="h2" id="ag-title">En tu asesoría <em>vas a poder</em></h2>
+      <ol class="cta__list">
+        <li>Resolver todas tus dudas acerca de los beneficios que se obtienen al adquirir un producto de protección.</li>
+        <li>Descubrir los tiempos, costos y formas de pago del plan ajustado a tus objetivos financieros.</li>
+        <li>Conocer cada plan y la manera como te ayudará a resolver tus necesidades.</li>
+        <li>Acercarte a nuestro equipo y conocer el servicio que te prestaremos una vez contrates la póliza o el producto de inversión.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <form class="news" id="boletin" novalidate>
+        <h2 class="news__title">Recibe nuestros artículos <em>en tu correo</em></h2>
+        <div class="news__row">
+          <label class="sr-only" for="n-email">Tu correo electrónico</label>
+          <input id="n-email" name="email" type="email" placeholder="Tu correo electrónico" autocomplete="email" required>
+          <button class="btn btn--gold" type="submit">Suscribirme</button>
+        </div>
+        <label class="news__consent"><input type="checkbox" name="consent" required><span>Acepto la <a href="/privacidad/">política de privacidad</a> y recibir comunicaciones de PGS Consulting.</span></label>
+        <p class="news__msg" id="n-msg" role="status"></p>
+      </form>
+      <div class="footer__cols">
+        <div><p class="label">Seguros</p><ul><li><a href="/salud/">Salud</a></li><li><a href="/vida/">Vida</a></li><li><a href="/viajeros/">Viajeros</a></li><li><a href="/ahorro/">Ahorro</a></li></ul></div>
+        <div><p class="label">Herramientas</p><ul><li><a href="/salud/#cotizador-salud">Cotizador de salud</a></li><li><a href="/vida/#calculadora">Calculadora de vida</a></li><li><a href="/ahorro/#calculadora">Calculadora de jubilación</a></li><li><a href="/agendar/">Agendar cita</a></li></ul></div>
+        <div><p class="label">PGS</p><ul><li><a href="/somos-pgs/">Somos PGS</a></li><li><a href="/blog/">Blog</a></li><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a href="mailto:pgs@pgs-consulting.com">pgs@pgs-consulting.com</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <img src="/assets/img/logo-pgs.svg" alt="PGS Consulting" width="232" height="53" loading="lazy">
+      <p>© <span data-year>2026</span> PGS Consulting Group · Desde 1988</p>
+      <p><a href="/privacidad/">Política de privacidad</a> · <a href="/terminos/">Términos y condiciones</a></p>
+    </div>
+  </div>
+</footer>
+
+
+<dialog class="result" id="resultado" aria-labelledby="r-title">
+  <div class="result__card">
+    <button class="result__close" type="button" data-close aria-label="Cerrar">×</button>
+    <p class="label" style="color:var(--navy-600)">Tu solicitud</p>
+    <h2 id="r-title">Comparamos por ti <em>y te respondemos</em></h2>
+    <p data-r="texto"></p>
+    <dl></dl>
+    <div class="result__actions">
+      <a class="btn btn--primary" data-r="wa" target="_blank" rel="noopener" hidden>Enviar por WhatsApp</a>
+      <a class="btn btn--primary" data-r="agendar" href="/agendar/">Agenda tu asesoría gratuita <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" data-r="mail" href="mailto:pgs@pgs-consulting.com">Enviar por correo</a>
+    </div>
+  </div>
+</dialog>
+
+<a class="wa" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" hidden>
+  <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/sections.js" defer></script>
+<script src="/assets/js/pages.js" defer></script>
+</body>
+</html>
