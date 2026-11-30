@@ -312,7 +312,110 @@
         </div>
       </div>
     </section>
+
+    <!-- 07 · Arma tu visita (función única) -->
+    <section class="visita" id="visita" aria-labelledby="visita-titulo">
+      <div class="visita__dentro">
+        <header class="visita__cabeza">
+          <p class="rotulo brasa__num revela"><span>07</span> Arma tu visita</p>
+          <h2 class="visita__titulo revela" id="visita-titulo">Tres preguntas <em>y la casa se prepara</em></h2>
+          <p class="visita__intro revela">Cuéntanos cómo vienes. Te sugerimos mesa, platos y habitación, y nos lo mandas por WhatsApp en un toque.</p>
+        </header>
+        <div class="visita__cuerpo" data-visita>
+          <form class="visita__preguntas" onsubmit="return false">
+            <fieldset class="pregunta revela">
+              <legend><span class="pregunta__num">1</span>¿Cómo vienes?</legend>
+              <div class="opciones">
+                <label><input type="radio" name="como" value="paso" checked><span>De paso</span></label>
+                <label><input type="radio" name="como" value="familia"><span>En familia</span></label>
+                <label><input type="radio" name="como" value="celebra"><span>A celebrar</span></label>
+                <label><input type="radio" name="como" value="escapada"><span>Escapada de fin de semana</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="pregunta revela">
+              <legend><span class="pregunta__num">2</span>¿Cuántos son?</legend>
+              <div class="contador">
+                <button type="button" data-v-menos aria-label="Una persona menos">−</button>
+                <output data-personas aria-live="polite">2</output>
+                <button type="button" data-v-mas aria-label="Una persona más">+</button>
+                <span class="contador__txt" data-personas-txt>personas</span>
+              </div>
+            </fieldset>
+            <fieldset class="pregunta revela">
+              <legend><span class="pregunta__num">3</span>¿Qué quieres?</legend>
+              <div class="opciones">
+                <label><input type="radio" name="que" value="comer" checked><span>Comer</span></label>
+                <label><input type="radio" name="que" value="dormir"><span>Dormir</span></label>
+                <label><input type="radio" name="que" value="ambas"><span>Las dos</span></label>
+              </div>
+            </fieldset>
+          </form>
+          <aside class="plan revela" aria-live="polite">
+            <p class="rotulo plan__rotulo">Tu visita</p>
+            <p class="plan__frase" data-plan-frase></p>
+            <div class="plan__bloque" data-plan-mesa>
+              <h3 class="rotulo">La mesa</h3>
+              <p data-mesa-txt></p>
+            </div>
+            <div class="plan__bloque" data-plan-platos>
+              <h3 class="rotulo">Para empezar a antojarse</h3>
+              <ul data-platos></ul>
+            </div>
+            <div class="plan__bloque" data-plan-hab>
+              <h3 class="rotulo">Para dormir</h3>
+              <ul data-habs></ul>
+            </div>
+            <a class="btn btn--pri plan__enviar" data-plan-enviar href="#" target="_blank" rel="noopener">Enviar mi plan por WhatsApp</a>
+            <p class="plan__nota">Es una sugerencia. La casa te confirma disponibilidad y precios por WhatsApp.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · Visítanos -->
+    <section class="visitanos" id="visitanos" aria-labelledby="visitanos-titulo">
+      <div class="visitanos__dentro">
+        <header class="visitanos__cabeza">
+          <p class="rotulo brasa__num revela"><span>08</span> Visítanos</p>
+          <h2 class="visitanos__titulo revela" id="visitanos-titulo">Te esperamos <em>en Carora</em></h2>
+        </header>
+        <dl class="datos">
+          <div class="dato revela">
+            <dt class="rotulo">Dónde</dt>
+            <dd><span data-dato="direccion"></span><a class="enlace" data-enlace="maps" href="#" target="_blank" rel="noopener">Cómo llegar</a></dd>
+          </div>
+          <div class="dato revela">
+            <dt class="rotulo">Horario</dt>
+            <dd><span data-dato="horario"></span></dd>
+          </div>
+          <div class="dato revela">
+            <dt class="rotulo">Reservas</dt>
+            <dd><span data-dato="telefonoVisible"></span><a class="enlace" data-wa="general" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a></dd>
+          </div>
+          <div class="dato revela">
+            <dt class="rotulo">Síguenos</dt>
+            <dd class="dato__redes"><a data-enlace="instagram" href="#" target="_blank" rel="noopener">Instagram</a><a data-enlace="tiktok" href="#" target="_blank" rel="noopener">TikTok</a></dd>
+          </div>
+        </dl>
+        <div class="visitanos__acciones revela">
+          <a class="btn btn--pri" data-wa="mesa" href="#">Reservar mesa</a>
+          <a class="btn btn--sec" data-wa="habitacion" href="#">Reservar habitación</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="pie">
+    <div class="pie__dentro">
+      <a class="pie__marca" href="#inicio" aria-label="Volver al inicio"><span class="wordmark wordmark--grande">Ma<span class="d">d</span>revieja</span></a>
+      <p class="pie__lema">Restaurante y posada · Carora, Lara</p>
+      <nav class="pie__nav" aria-label="Pie de página">
+        <a href="#carta">La carta</a><a href="#parrilla">La brasa</a><a href="#celebra">Celebraciones</a><a href="#posada">La posada</a><a href="#visita">Arma tu visita</a><a href="#visitanos">Visítanos</a>
+      </nav>
+      <p class="pie__legal">Web de muestra preparada para Posada Madrevieja. Precios y datos de referencia, por confirmar con la casa.</p>
+    </div>
+  </footer>
+
 
   <nav class="barra-movil" aria-label="Reservas rápidas">
     <a class="btn btn--pri" data-wa="mesa" href="#">Reservar mesa</a>
@@ -327,5 +430,6 @@
   <script src="assets/js/hero.js" defer></script>
   <script src="assets/js/carta.js" defer></script>
   <script src="assets/js/pedido.js" defer></script>
+  <script src="assets/js/visita.js" defer></script>
 </body>
 </html>
