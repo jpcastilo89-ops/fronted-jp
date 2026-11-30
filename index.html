@@ -182,6 +182,49 @@
         </div>
       </div>
     </section>
+
+    <!-- 03 · La carta (pedido por WhatsApp) -->
+    <section class="carta" id="carta" aria-labelledby="carta-titulo">
+      <div class="carta__dentro">
+        <header class="carta__cabeza">
+          <p class="rotulo brasa__num revela"><span>03</span> La carta</p>
+          <h2 class="carta__titulo revela" id="carta-titulo">Elige, suma <em>y pide</em></h2>
+          <p class="carta__intro revela">Toda la carta de la casa. Añade lo que te apetezca y te dejamos el pedido escrito para enviarlo por WhatsApp.</p>
+        </header>
+
+        <nav class="carta__cats" aria-label="Categorías de la carta"><div class="carta__cats-pista" data-cats></div></nav>
+
+        <div class="carta__cuerpo">
+          <div class="carta__lista" data-lista aria-live="polite"></div>
+
+          <aside class="pedido" id="pedido" aria-labelledby="pedido-titulo" data-pedido>
+            <div class="pedido__caja">
+              <div class="pedido__cabeza">
+                <h3 class="rotulo pedido__titulo" id="pedido-titulo">Tu pedido</h3>
+                <button class="pedido__cerrar" type="button" data-cerrar-pedido aria-label="Cerrar pedido">Cerrar</button>
+              </div>
+              <p class="pedido__vacio" data-vacio>Aún no has añadido nada. Toca <span aria-hidden="true">+</span> en cualquier plato.</p>
+              <ul class="pedido__lineas" data-lineas></ul>
+              <div class="pedido__pie" data-pie hidden>
+                <p class="pedido__total"><span class="rotulo">Total de referencia</span> <b data-total>$ 0,00</b></p>
+                <fieldset class="pedido__modo">
+                  <legend class="rotulo">¿Cómo lo quieres?</legend>
+                  <label><input type="radio" name="modo" value="Para comer en el restaurante" checked> Comer aquí</label>
+                  <label><input type="radio" name="modo" value="Para llevar"> Para llevar</label>
+                </fieldset>
+                <a class="btn btn--pri pedido__enviar" data-enviar href="#" target="_blank" rel="noopener">Enviar mi pedido por WhatsApp</a>
+                <button class="pedido__vaciar" type="button" data-vaciar>Vaciar pedido</button>
+              </div>
+              <p class="pedido__nota">Precios en dólares de referencia, de su carta digital. Confírmalos al pedir.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <button class="pedido-flotante" type="button" data-abrir-pedido aria-controls="pedido" hidden>
+        <span>Ver pedido <b data-cuenta>0</b></span><span data-total-flot>$ 0,00</span>
+      </button>
+    </section>
   </main>
 
   <nav class="barra-movil" aria-label="Reservas rápidas">
@@ -195,5 +238,7 @@
   <script src="assets/js/config.js"></script>
   <script src="assets/js/vendor/lenis.min.js" defer></script>
   <script src="assets/js/hero.js" defer></script>
+  <script src="assets/js/carta.js" defer></script>
+  <script src="assets/js/pedido.js" defer></script>
 </body>
 </html>
