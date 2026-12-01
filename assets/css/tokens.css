@@ -1,0 +1,50 @@
+/* Club Torres · Casa Abierta · Design tokens (fase 04) */
+:root{
+  /* Color · sale de la casona y del monograma */
+  --amarillo:#F5C74D;      /* fachada / monograma */
+  --amarillo-claro:#FBE7AE;
+  --cal:#F7F2E7;           /* fondo principal */
+  --arena:#EADFC8;         /* superficies, tarjetas */
+  --almagre:#9E2B25;       /* acento, CTA, zócalo */
+  --almagre-osc:#7E1F1A;   /* hover CTA */
+  --teja:#B5562F;          /* decorativo / texto ≥24px */
+  --teja-osc:#94431F;      /* teja para texto pequeño (AA) */
+  --madera:#3D2A2C;        /* texto, fondos oscuros */
+  --tierra:#6B5A4E;        /* texto secundario */
+  --linea:rgba(61,42,44,.18);
+  --foco:#9E2B25;
+
+  /* Tipografía */
+  --f-display:"Cormorant", "Cormorant Garamond", Georgia, serif;
+  --f-texto:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --t-mega:clamp(3.25rem, 1.6rem + 7.2vw, 8.5rem);   /* hero */
+  --t-h1:clamp(2.6rem, 1.7rem + 4vw, 5.5rem);
+  --t-h2:clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+  --t-h3:clamp(1.4rem, 1.15rem + 1vw, 2rem);
+  --t-cita:clamp(1.9rem, 1.2rem + 3vw, 4rem);
+  --t-cifra:clamp(3rem, 2rem + 4.5vw, 6rem);
+  --t-base:clamp(1rem, .96rem + .2vw, 1.125rem);
+  --t-small:.875rem;
+  --t-eyebrow:.75rem;      /* mayúsculas espaciadas */
+  --lh-titulo:.95; --lh-texto:1.65;
+  --track-inscripcion:.04em; --track-eyebrow:.22em;
+
+  /* Espacio (base 4) */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem; --s-6:2rem;
+  --s-7:3rem; --s-8:4rem; --s-9:6rem; --s-10:8rem;
+  --seccion:clamp(4.5rem, 3rem + 7vw, 10rem);   /* padding vertical de sección */
+  --gutter:clamp(1rem, .5rem + 2.5vw, 3rem);     /* margen lateral */
+
+  /* Grid */
+  --max:1320px; --max-texto:64ch; --cols:12; --gap:clamp(1rem, .6rem + 1.5vw, 2rem);
+
+  /* Formas */
+  --zocalo:10px;           /* franja almagre al pie de secciones */
+  --radio:2px;             /* casi recto, como la cal */
+  --arco:999px 999px 0 0;  /* marco de foto en arco */
+
+  /* Movimiento */
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --dur-1:.2s; --dur-2:.6s; --dur-3:1.2s;
+}
+@media (prefers-reduced-motion:reduce){:root{--dur-1:0s;--dur-2:0s;--dur-3:0s}}
