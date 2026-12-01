@@ -79,3 +79,8 @@
 })();
 /* Velocidad (25/11/2026): guarda en el teléfono los archivos fijos de la web (ver /sw.js) */
 try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}catch(e){}
+/* Velocidad (2026-12-01): el 3D de Productos se adelanta en segundo plano, pero solo cuando esta página ya terminó de cargar */
+(function(){var m=document.querySelector('meta[name="mt-prefetch"]');if(!m)return;
+function pf(){var l=document.createElement("link");l.rel="prefetch";l.href=m.content;document.head.appendChild(l)}
+function later(){setTimeout(function(){("requestIdleCallback" in window)?requestIdleCallback(pf,{timeout:4000}):pf()},2000)}
+if(document.readyState==="complete")later();else addEventListener("load",later)})();

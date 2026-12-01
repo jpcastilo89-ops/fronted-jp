@@ -1,4 +1,4 @@
-/* Movimiento (2026-12-01): botones magnéticos (solo ordenador con ratón) y barra de progreso con los colores de la marca.
+/* Movimiento (2026-12-01): botones magnéticos (solo ordenador con ratón), barra de progreso y pasada de rodillo entre páginas, con los colores de la marca.
    El cursor propio se quitó a petición de Juanpo. Respeta «reducir movimiento». */
 (function(){
   var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -12,6 +12,13 @@
   function prog(){pend=false;var m=root.scrollHeight-innerHeight;bar.style.transform="scaleX("+(m>4?Math.min(1,scrollY/m):0)+")"}
   addEventListener("scroll",function(){if(!pend){pend=true;requestAnimationFrame(prog)}},{passive:true});
   addEventListener("resize",prog);prog();
+
+  /* Pasada de rodillo al llegar desde otra página de la web (no al abrir el enlace por primera vez) */
+  (function(){if(RM)return;var r;try{r=new URL(document.referrer)}catch(e){return}
+    if(r.origin!==location.origin||r.pathname===location.pathname)return;
+    try{var nv=performance.getEntriesByType("navigation")[0];if(nv&&nv.type==="reload")return}catch(e){}
+    var el=document.createElement("div");el.className="mv-roll"+(root.classList.contains("dir-prev")?" rev":"");el.setAttribute("aria-hidden","true");
+    el.innerHTML="<i></i><i></i><i></i><i></i>";document.body.appendChild(el);setTimeout(function(){el.remove()},1300)})();
 
   if(RM||!FINE)return;
 
