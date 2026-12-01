@@ -142,13 +142,10 @@
       const v = entrada.querySelector('.entrada__ventana'), fi = f && f.querySelector('img');
       if (v && fi) v.style.backgroundImage = `url("${fi.currentSrc || fi.src}")`;
       if (f) { const r = f.getBoundingClientRect(); entrada.style.setProperty('--vt', `${r.top}px`); entrada.style.setProperty('--vh', `${r.height}px`); }
-      entrada.classList.add('is-asoma');                       // se asoma el arco
-      setTimeout(() => entrada.classList.add('is-abre'), 750); // el arco se abre a toda la pantalla
-      setTimeout(() => {                                        // aparece la web real, con la misma foto debajo
-        document.documentElement.classList.remove('entrando');
-        entrada.classList.add('is-fin');
-      }, 2050);
-      setTimeout(() => entrada.remove(), 2900);
+      requestAnimationFrame(() => entrada.classList.add('is-abre')); // un solo movimiento: el nombre se desvanece y la foto crece
+      setTimeout(() => document.documentElement.classList.remove('entrando'), 1500); // el titular empieza a entrar antes de que acabe
+      setTimeout(() => entrada.classList.add('is-fin'), 1900);                          // la capa se funde sobre la portada real
+      setTimeout(() => entrada.remove(), 3100);
     };
     let visto = false;
     try { visto = sessionStorage.getItem('ct-visto'); } catch (e) {}
@@ -158,7 +155,7 @@
       // Espera solo a la foto de portada (no a toda la página) y deja leer el nombre ~1 s
       const t0 = performance.now();
       const portada = document.querySelector('.hero__foto img');
-      const listo = () => setTimeout(fuera, Math.max(0, 1100 - (performance.now() - t0)));
+      const listo = () => setTimeout(fuera, Math.max(0, 1300 - (performance.now() - t0)));
       if (!portada || portada.complete) listo(); else { portada.addEventListener('load', listo, { once: true }); portada.addEventListener('error', listo, { once: true }); }
       setTimeout(fuera, 3000); // nunca esperar más de 3 s
     }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Club Torres · Casona colonial y salones para eventos en Carora desde 1898</title>
-<meta name="description" content="Club social histórico de Carora fundado en 1898, en una casona colonial del siglo XVIII. Celebra bodas, 15 años y reuniones en el patio, el corredor y la piscina. Consulta fechas por WhatsApp.">
+<meta name="description" content="Club social histórico de Carora fundado en 1898, en una casona colonial del siglo XVIII. Celebra bodas, 15 años y reuniones en el patio, el corredor y la piscina.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#3D2A2C">
 <meta property="og:title" content="Club Torres · La casa de Carora desde 1898">
@@ -84,7 +84,7 @@
     <span class="nav__nombre">Club Torres<small>Carora · Desde 1898</small></span>
   </a>
   <nav class="nav__links" id="menu" aria-label="Principal">
-    <a href="#historia">Historia</a><a href="#casa">La casa</a><a href="#espacios">Espacios</a><a href="#eventos">Eventos</a><a href="#visitanos">Visítanos</a>
+    <a href="#historia">Historia</a><a href="#casa">La casa</a><a href="#eventos">Eventos</a><a href="#visitanos">Visítanos</a>
     <a class="nav__reservar js-wa" href="#" data-msg="general">Reservar evento</a>
   </nav>
   <button class="nav__boton" id="menu-boton" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menú</span></button>
@@ -100,7 +100,6 @@
     <h1 id="h-hero" class="hero__titulo"><span class="hero__eyebrow">Club Torres · Carora, Lara</span>La casa <i>de</i> Carora <span class="l2"><i>desde</i> 1898</span></h1>
     <p class="hero__lead">Club social histórico en una casona colonial del siglo XVIII. Bodas, 15 años, aniversarios y reuniones en el patio, el corredor y la piscina.</p>
     <div class="hero__ctas">
-      <a class="btn btn--almagre js-wa" href="#" data-msg="general"><span class="ico-wa" aria-hidden="true"></span>Consultar fecha por WhatsApp</a>
       <a class="btn-enlace" href="#historia">Conoce la historia <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -186,93 +185,6 @@
   </blockquote>
 </section>
 
-<!-- Espacios: plano interactivo de la casa -->
-<section class="espacios" id="espacios" data-lugar="Las estancias" aria-labelledby="h-espacios">
-  <div class="contenedor espacios__cabeza" data-revela>
-    <p class="eyebrow">Las estancias</p>
-    <h2 id="h-espacios" class="h2">Elige <i>tu</i> rincón <i>de la</i> casa</h2>
-    <p>Recorre el plano de la casona y toca un espacio para verlo y consultar fecha.</p>
-  </div>
-  <div class="contenedor plano">
-    <figure class="plano__mapa" data-revela>
-      <svg viewBox="0 0 640 560" role="img" aria-labelledby="plano-t">
-        <title id="plano-t">Plano ilustrativo de la casona del Club Torres</title>
-        <defs>
-          <pattern id="ladrillo" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0 8h16M0 0v8M8 0v-8" fill="none" stroke="currentColor" stroke-opacity=".12"/><path d="M8 0v8" stroke="currentColor" stroke-opacity=".12" transform="translate(0 0)"/></pattern>
-          <pattern id="trama" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v10" stroke="currentColor" stroke-opacity=".1" stroke-width="2"/></pattern>
-          <pattern id="agua" width="24" height="10" patternUnits="userSpaceOnUse"><path d="M0 5q6-4 12 0t12 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/></pattern>
-        </defs>
-        <!-- muro exterior -->
-        <rect x="40" y="130" width="560" height="270" fill="url(#trama)"/>
-        <rect class="plano__muro" x="40" y="20" width="560" height="470"/>
-        <!-- piscina (fondo de la casa) -->
-        <g class="plano__zona" data-zona="piscina" tabindex="-1">
-          <rect class="plano__suelo" x="40" y="20" width="560" height="110"/>
-          <rect class="plano__agua" x="150" y="44" width="340" height="62" rx="2"/>
-          <rect x="150" y="44" width="340" height="62" fill="url(#agua)"/>
-          <text x="320" y="82" class="plano__nombre plano__nombre--claro">La Piscina</text>
-        </g>
-        <!-- corredor en U alrededor del patio -->
-        <g class="plano__zona" data-zona="corredor" tabindex="-1">
-          <path class="plano__suelo" d="M110 150H530V380H470V200H170V380H110Z"/>
-          <text x="140" y="300" class="plano__nombre plano__nombre--v" transform="rotate(-90 140 300)">El Corredor</text>
-        </g>
-        <!-- patio central -->
-        <g class="plano__zona" data-zona="patio" tabindex="-1">
-          <rect class="plano__suelo" x="170" y="200" width="300" height="180"/>
-          <rect x="170" y="200" width="300" height="180" fill="url(#ladrillo)"/>
-          <polygon class="plano__fuente" points="306,268 334,268 348,282 348,306 334,320 306,320 292,306 292,282"/>
-          <circle class="plano__arbol" cx="320" cy="294" r="9"/>
-          <text x="320" y="358" class="plano__nombre">El Patio</text>
-        </g>
-        <!-- columnas del patio -->
-        <g class="plano__columnas" aria-hidden="true">
-          <circle cx="170" cy="200" r="5"/><circle cx="245" cy="200" r="5"/><circle cx="320" cy="200" r="5"/><circle cx="395" cy="200" r="5"/><circle cx="470" cy="200" r="5"/>
-          <circle cx="170" cy="290" r="5"/><circle cx="470" cy="290" r="5"/>
-          <circle cx="170" cy="380" r="5"/><circle cx="470" cy="380" r="5"/>
-        </g>
-        <!-- salón y bar, al frente -->
-        <g class="plano__zona" data-zona="salon" tabindex="-1">
-          <rect class="plano__suelo" x="40" y="400" width="250" height="90"/>
-          <text x="165" y="451" class="plano__nombre">El Salón</text>
-        </g>
-        <g class="plano__zona" data-zona="bar" tabindex="-1">
-          <rect class="plano__suelo" x="350" y="400" width="250" height="90"/>
-          <text x="475" y="451" class="plano__nombre">El Bar</text>
-        </g>
-        <!-- zaguán y portón -->
-        <rect class="plano__zaguan" x="290" y="400" width="60" height="90"/>
-        <path class="plano__porton" d="M300 490a20 20 0 0 1 20-20 20 20 0 0 1 20 20"/>
-        <text x="320" y="440" class="plano__mini" transform="rotate(-90 320 440)">zaguán</text>
-        <!-- calle -->
-        <line class="plano__calle" x1="0" y1="520" x2="640" y2="520"/>
-        <text x="320" y="546" class="plano__mini">Calle · Zona Colonial de Carora</text>
-        <!-- norte -->
-        <g class="plano__rosa" transform="translate(612 52)" aria-hidden="true"><path d="M0-18 6 6 0 1-6 6Z"/><text y="22" class="plano__mini">N</text></g>
-      </svg>
-      <figcaption>Plano ilustrativo, no a escala. La distribución real se confirmará con el club.</figcaption>
-    </figure>
-
-    <div class="plano__panel" aria-live="polite">
-      <div class="plano__lista" role="tablist" aria-label="Espacios de la casa">
-        <button role="tab" data-zona="patio" aria-selected="true">El Patio</button>
-        <button role="tab" data-zona="corredor" aria-selected="false">El Corredor</button>
-        <button role="tab" data-zona="piscina" aria-selected="false">La Piscina</button>
-        <button role="tab" data-zona="salon" aria-selected="false">El Salón</button>
-        <button role="tab" data-zona="bar" aria-selected="false">El Bar</button>
-      </div>
-      <div class="ficha" role="tabpanel" aria-label="Espacio elegido">
-        <div class="ficha__foto"><img src="assets/img/patio-columnas.webp" width="1000" height="748" alt="" loading="lazy"><span class="ficha__vacia"><svg><use href="#mono"/></svg><em>Fotos próximamente</em></span></div>
-        <p class="ficha__num">01 / 05</p>
-        <h3 class="ficha__nombre">El Patio</h3>
-        <p class="ficha__texto">Bajo el árbol, entre columnas blancas y almagre.</p>
-        <dl class="ficha__datos"><div><dt>Ideal para</dt><dd class="ficha__ideal">Bodas y cenas</dd></div><div><dt>Capacidad</dt><dd>Por confirmar</dd></div></dl>
-        <a class="btn btn--almagre ficha__cta js-wa-espacio" href="#" target="_blank" rel="noopener"><span class="ico-wa" aria-hidden="true"></span><span class="ficha__cta-txt">Consultar fecha en El Patio</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- Eventos + barra de reserva -->
 <section class="eventos" id="eventos" data-lugar="Celebrar" aria-labelledby="h-eventos">
   <div class="contenedor">
@@ -328,13 +240,13 @@
     </div>
     <div>
       <p class="pie__titulo">El club</p>
-      <p><a href="#historia">Historia</a><br><a href="#espacios">Espacios</a><br><a href="#eventos">Eventos</a><br><a href="https://www.instagram.com/clubtorres/" rel="noopener">Instagram</a><br><a href="https://app.club-torres.com" rel="noopener">Acceso socios</a></p>
+      <p><a href="#historia">Historia</a><br><a href="#eventos">Eventos</a><br><a href="https://www.instagram.com/clubtorres/" rel="noopener">Instagram</a><br><a href="https://app.club-torres.com" rel="noopener">Acceso socios</a></p>
     </div>
   </div>
   <p class="contenedor pie__legal">© Club Torres · Carora, Lara · Web de muestra</p>
 </footer>
 
-<a class="brujula" href="#espacios" title="Ver el plano de la casa">
+<a class="brujula" href="#eventos" title="Ir a celebrar">
   <span class="brujula__sello" aria-hidden="true"><svg><use href="#mono"/></svg></span>
   <span class="brujula__txt"><small>Estás en</small><span class="brujula__lugar">La entrada</span></span>
 </a>
