@@ -9,6 +9,7 @@ window.MONTANA_CONFIG = {
   hours: "Lunes a viernes: 8:00 a.m. a 6:00 p.m.\nSábados: 8:00 a.m. a 12:00 m.\nDomingos: cerrado",          /* horario; usa \n para varias líneas, p. ej. "Lunes a viernes: 8:00 a 17:00\nSábados: 8:00 a 13:00" */
   instagram: "tiendasmontana.carora",      /* usuario (@tiendasmontana) o enlace completo del perfil */
   mapsUrl: "https://maps.app.goo.gl/PWR1sovcB9eJervj7",   /* ficha «Tiendas Montana» en Google Maps que envió Juanpo (2026-11-29); antes: https://maps.app.goo.gl/s71HtNyvrHgZjJDZA */
+  reviewUrl: "",   /* enlace para escribir una reseña en Google (Perfil de Empresa > «Pedir reseñas»); vacío = se usa la ficha de mapsUrl */
   mapsEmbedUrl: "https://www.google.com/maps?q=10.1685125,-70.0774844&z=17&output=embed",   /* enlace del mapa para incrustar: Google Maps > Compartir > Insertar un mapa > copia solo el src="..." */
   wazeUrl: "https://waze.com/ul?ll=10.1685125,-70.0774844&navigate=yes",   /* misma ubicación que mapsUrl (Plus Code 5W9F+C22 Carora) */
   fotoNosotros: "",   /* foto real de la tienda para «Sobre nosotros», p. ej. "fotos/tienda.jpg" */

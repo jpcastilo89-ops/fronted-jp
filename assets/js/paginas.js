@@ -150,3 +150,8 @@ else{a.removeAttribute("target");a.href="#visitanos";a.lastChild.textContent="Vi
     wake(S[(i+1)%S.length].querySelector("img"))},5500);
   setTimeout(function(){wake(S[1].querySelector("img"))},2500);
 })();
+
+/* Reseñas (2026-12-01): botón «Déjanos tu reseña» en Contacto, abre la ficha de Google Maps */
+(function(){var a=document.getElementById("vRev");if(!a)return;var C=window.MONTANA_CONFIG||{};
+var u=String(C.reviewUrl||C.mapsUrl||"").trim();if(!/^https:\/\/(maps\.app\.goo\.gl|g\.page|(www\.)?google\.[a-z.]+|search\.google\.com)\//i.test(u))return;
+a.href=u;a.hidden=false})();

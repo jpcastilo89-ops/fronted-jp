@@ -1605,3 +1605,4 @@ body[data-page=contacto] #visitanos{margin-top:0;border-top:0;-webkit-mask:none;
 #portada .pt-sub{max-width:none;font-size:clamp(16px,1.3vw,19px)}
 #portada .pt-b{justify-content:center}
 @media (max-width:819px){#portada .pt-h{font-size:clamp(36px,11vw,56px)}#portada .pt-cr{top:calc(66px + 16px)}}
+.vt-b[hidden]{display:none}

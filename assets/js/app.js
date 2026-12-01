@@ -219,9 +219,12 @@ function arcState(k,j,t,top){
 }
 
 /* ---------- Medidas ---------- */
+/* Modo ligero (2026-12-01): en teléfonos modestos, o si el 3D va a menos de ~33 imágenes por segundo, se dibuja a menor resolución. Se ve casi igual y va mucho más suave. */
+let LITE=(()=>{try{const n=navigator;return !!((n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.connection&&n.connection.saveData))}catch(e){return false}})();
+const FS={n:0,t:0,w:0};
 function layout(){
   vw=innerWidth;vh=innerHeight;
-  const pr=Math.min(devicePixelRatio||1,phone()?1.75:2);
+  const pr=LITE?1:Math.min(devicePixelRatio||1,phone()?1.75:2);
   renderer.setPixelRatio(pr);renderer.setSize(vw,vh,false);cv.style.height=vh+"px";
   const D=clamp(1500*Math.min(vw/1440,vh/900),1000,2200);
   camera.position.set(0,0,D);camera.fov=2*Math.atan(vh/2/D)*180/Math.PI;camera.aspect=vw/vh;camera.near=10;camera.far=4*D;camera.updateProjectionMatrix();
@@ -792,6 +795,7 @@ function frame(now){
   /* fluidez: si no se ve ningún galón (p. ej. leyendo las fichas), no se vuelve a dibujar el 3D cada fotograma */
   const vis3d=(hr&&hr.bottom>0&&hr.top<vh)||(sr&&sr.bottom>0&&sr.top<vh)||(shr&&p3>0&&shr.top<vh&&shr.bottom>0)||slide||drag;
   if(vis3d||!idle3d){renderer.render(scene,camera);idle3d=!vis3d}
+  if(vis3d&&!LITE&&!document.hidden){if(FS.w<1000)FS.w+=dt;else{FS.n++;FS.t+=dt;if(FS.t>=2000){if(FS.t/FS.n>30){LITE=true;layout();document.documentElement.classList.add("lite3d")}FS.n=0;FS.t=0}}}
   requestAnimationFrame(frame);
 }
 function mix(A,B,t){const o={};for(const k of["x","y","h","rz","ry","rx","z","op","shadow"])o[k]=lerp(A[k]??0,B[k]??0,t);o.sx=1;o.sy=1;return o}
