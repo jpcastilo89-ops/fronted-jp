@@ -192,7 +192,7 @@ img{display:block}
 .card h3{position:absolute;left:0;right:0;top:calc(26*var(--w));text-align:center;font-size:calc(30.5*var(--w));color:#fbf7f2;transform:translateZ(20px)}
 .pk{position:absolute;left:50%;top:calc(104*var(--w));height:calc(224*var(--w));aspect-ratio:var(--ga);transform:translateX(-50%) translateZ(30px);filter:drop-shadow(0 calc(10*var(--w)) calc(12*var(--w)) rgba(0,0,0,.28))}
 .pk img{width:100%;height:100%}
-.gl .card.live .pk{visibility:hidden}
+.gl .cards:not(.flat) .card.live .pk{visibility:hidden}
 .add{position:absolute;right:calc(20*var(--w));bottom:calc(18*var(--w));width:max(34px,calc(44*var(--w)));height:max(34px,calc(44*var(--w)));border-radius:50%;background:var(--ink);color:#fff;box-shadow:0 0 0 2px #fff;display:grid;place-items:center;transform:translateZ(24px);transition:scale .2s var(--ease)}
 .add:hover{scale:1.1}
 .add svg{width:42%;height:42%}
@@ -1594,3 +1594,14 @@ body[data-page=contacto] #visitanos{margin-top:0;border-top:0;-webkit-mask:none;
 @keyframes mvRoll{to{transform:translateX(calc(100vw + 40vw))}}
 @keyframes mvRollR{to{transform:translateX(calc(-100vw - 40vw))}}
 @media (prefers-reduced-motion:reduce){.mv-roll{display:none}}
+/* Inicio más limpio (2026-12-01, Juanpo: «muy cargada»): solo foto, titular, una frase y dos botones.
+   Los elementos quitados siguen en el HTML (ocultos) para no romper el JS. Para volver: borrar este bloque. */
+#portada .ph-chip,#portada .pt-eye,#portada .ph-side,#portada .pt-scroll{display:none!important}
+#portada .pt-h{font-size:clamp(40px,7.2vw,124px);line-height:.9;letter-spacing:-.025em}
+#portada .pt-h .c svg{opacity:.85}
+#portada .ph-in{justify-content:center}
+#portada .ph-foot{justify-content:center;text-align:center}
+#portada .ph-tx{margin:0 auto;display:flex;flex-direction:column;align-items:center}
+#portada .pt-sub{max-width:none;font-size:clamp(16px,1.3vw,19px)}
+#portada .pt-b{justify-content:center}
+@media (max-width:819px){#portada .pt-h{font-size:clamp(36px,11vw,56px)}#portada .pt-cr{top:calc(66px + 16px)}}

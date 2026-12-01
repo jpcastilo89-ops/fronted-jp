@@ -58,7 +58,9 @@ let KIT_SYNC=null;
 const hero=$("#productos"),inside=$("#aplicar"),shop=$("#catalogo"),kit=$("#kit"),visit=$("#visitanos");
 /* Web multipágina (18/11/2026): cada página trae solo sus secciones; este código se adapta a lo que hay */
 const PAGE=document.body.dataset.page||"inicio";
-const HAS_GL=!!(hero||inside||shop);
+/* 2026-12-01 (Juanpo): en el Catálogo los 9 galones se ven iguales (imagen plana), sin el galón 3D que se metía en una sola tarjeta. Así esa página tampoco descarga el 3D. */
+const FLAT=!!shop&&!hero&&!inside;
+const HAS_GL=!!(hero||inside||(shop&&!FLAT));
 /* Velocidad (25/11/2026): three.js solo se descarga y arranca en las páginas con galones 3D (Productos y Catálogo).
    En las demás, NO3D es un objeto vacío que acepta las llamadas 3D sin hacer nada; esas páginas nunca dibujaban en el lienzo. */
 const NO3D=(()=>{let p;p=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==="then"?undefined:p,set:()=>true,apply:()=>p,construct:()=>p});return p})();
@@ -188,7 +190,7 @@ function setFlav(o,fi){if(o.fi!==fi){o.mats[0].map=texs[fi];o.fi=fi}}
 /* Imagen plana de cada galón, hecha con el mismo modelo 3D */
 /* Imagen plana de cada galón. Se genera con el mismo renderizador después de la entrada, para no retrasar la intro */
 const SLUG=["av2000-interior","av2000-brillo-de-seda","av2000-exterior","dekoral-mate","dekoral-satinado","cubremax","pinco-60-mate","pinco-60-satinado","pinco-caucho-mate"];
-const sprites=SLUG.map(x=>"/assets/img/galon-"+x+".webp?v=2");
+const sprites=SLUG.map(x=>"/assets/img/galon-"+x+".webp?v=3");
 const BLANK="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 function makeSprites(){
   const W=Math.round(520*GA),H=520;
@@ -434,7 +436,7 @@ const stormEl=$("#storm"),PCS=[];
 function paintPiece(pc){const c=pc.own?P[cur].col:pc.col;const key=c+pc.shape;if(pc.painted===key)return;pc.painted=key;pc.el.innerHTML=pc.shape?SPLAT(c,PCS.indexOf(pc)):DROP(c,PCS.indexOf(pc))}
 
 /* ---------- Catálogo ---------- */
-const cardsEl=$("#cards"),cards=[];
+const cardsEl=$("#cards"),cards=[];if(FLAT&&cardsEl)cardsEl.classList.add("flat");
 if(cardsEl)P.forEach((p,i)=>{
   const c=document.createElement("div");c.className="card"+(i===cur?" live":"");c.style.setProperty("--c",p.col);c.style.setProperty("--i",i);
   c.innerHTML=`<h3 class="disp">${p.two[0]}<br>${p.two[1]}</h3><div class="pk"><img alt="${p.n}" data-spr="${i}" src="${sprites[i]||BLANK}"></div><button class="add" aria-label="Añadir ${p.n} a tu lista"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></button>`;
@@ -449,7 +451,7 @@ if(cardsEl)P.forEach((p,i)=>{
   c.querySelector(".add").addEventListener("click",e=>{e.stopPropagation();addToList({t:"p",i},[c.querySelector(".pk img")])});
   cardsEl.appendChild(c);cards.push(c);
 });
-function poke(i){const c=cards[i];c.poke=performance.now();if(!c.classList.contains("live")||RM){const im=c.querySelector(".pk img");im.animate([{transform:"scale(1,1)"},{transform:"scale(1.06,.93)",offset:.3},{transform:"scale(.97,1.04)",offset:.6},{transform:"scale(1,1)"}],{duration:500})}}
+function poke(i){const c=cards[i];c.poke=performance.now();if(FLAT||!c.classList.contains("live")||RM){const im=c.querySelector(".pk img");im.animate([{transform:"scale(1,1)"},{transform:"scale(1.06,.93)",offset:.3},{transform:"scale(.97,1.04)",offset:.6},{transform:"scale(1,1)"}],{duration:500})}}
 function pokeScale(i,now){const c=cards[i];if(!c.poke||RM)return[1,1];const q=(now-c.poke)/500;if(q>=1)return[1,1];
   const K=[[0,1,1],[.3,1.06,.93],[.6,.97,1.04],[1,1,1]];for(let k=0;k<3;k++){if(q<=K[k+1][0]){const f=(q-K[k][0])/(K[k+1][0]-K[k][0]);return[lerp(K[k][1],K[k+1][1],f),lerp(K[k][2],K[k+1][2],f)]}}return[1,1]}
 document.body.classList.add("gl");
@@ -776,7 +778,8 @@ function frame(now){
     B={x:b.left+b.width/2,y:b.top+b.height/2+bob,h:b.height,rz:14,ry:flip.a+(RM?0:720*q),rx:0,z:0,op:1,shadow:1};
     S=S?mix(S,B,eio(p1)):B;
   }
-  if(shr&&p3>0&&cards.length){
+  if(FLAT&&shr&&cards.length&&phone()&&!phoneCentered){phoneCentered=true;const c=cards[fi];cardsEl.scrollTo({left:c.offsetLeft-(cardsEl.clientWidth-c.offsetWidth)/2,behavior:"auto"})}
+  if(!FLAT&&shr&&p3>0&&cards.length){
     if(phone()&&!phoneCentered){phoneCentered=true;const c=cards[fi];cardsEl.scrollTo({left:c.offsetLeft-(cardsEl.clientWidth-c.offsetWidth)/2,behavior:RM?"auto":"smooth"})}
     const card=cards[fi],k=card.querySelector(".pk").getBoundingClientRect();
     const C={x:k.left+k.width/2,y:k.top+k.height/2,h:k.height,rz:0,ry:Math.round((B?B.ry:0)/360)*360+card.tx*14,rx:-card.ty*14,z:30,op:1,shadow:.7};
