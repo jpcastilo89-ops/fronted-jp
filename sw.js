@@ -2,7 +2,7 @@
    para que al pasar de una página a otra se abran al instante, sin volver a preguntarle al servidor.
    Las páginas (HTML) siempre se piden nuevas; solo si no hay conexión se muestra la última copia guardada.
    Si cambias un archivo sin «?v=» en su dirección, sube CACHE (montana-2, montana-3...) para que se renueve. */
-const CACHE="montana-1";
+const CACHE="montana-2";
 const GUARDAR=/^\/(assets|vendor)\/|^\/(apple-touch-icon\.png|og-montana\.jpg)$/;
 self.addEventListener("install",e=>{self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("montana-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

@@ -1,5 +1,5 @@
 
-const TEX=["/assets/img/etiqueta-av2000-interior.webp?v=2", "/assets/img/etiqueta-av2000-brillo-de-seda.webp?v=2", "/assets/img/etiqueta-av2000-exterior.webp?v=2", "/assets/img/etiqueta-dekoral-mate.webp?v=2", "/assets/img/etiqueta-dekoral-satinado.webp?v=2", "/assets/img/etiqueta-cubremax.webp?v=2", "/assets/img/etiqueta-pinco-60-mate.webp?v=2", "/assets/img/etiqueta-pinco-60-satinado.webp?v=2", "/assets/img/etiqueta-pinco-caucho-mate.webp?v=2"];
+const TEX=["/assets/img/etiqueta-av2000-interior.webp?v=3", "/assets/img/etiqueta-av2000-brillo-de-seda.webp?v=3", "/assets/img/etiqueta-av2000-exterior.webp?v=3", "/assets/img/etiqueta-dekoral-mate.webp?v=3", "/assets/img/etiqueta-dekoral-satinado.webp?v=3", "/assets/img/etiqueta-cubremax.webp?v=3", "/assets/img/etiqueta-pinco-60-mate.webp?v=3", "/assets/img/etiqueta-pinco-60-satinado.webp?v=3", "/assets/img/etiqueta-pinco-caucho-mate.webp?v=3"];
 const CFG=window.MONTANA_CONFIG||{};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FINE=matchMedia("(pointer: fine)").matches;
@@ -727,7 +727,7 @@ addEventListener("pageshow",e=>{if(e.persisted)syncAll()});
 addEventListener("storage",e=>{if(!e.key||/^montana(Lista|Kit|Colores)$/.test(e.key))syncAll()});
 
 /* ---------- Bucle principal ---------- */
-let entered=false,last=performance.now(),phoneCentered=false;
+let entered=false,last=performance.now(),phoneCentered=false,idle3d=false;
 function frame(now){
   /* mientras la presentación tapa la portada no se dibuja nada: la intro va fluida */
   if(window.MONTANA_INTRO&&!window.MONTANA_INTRO.done()){last=now;requestAnimationFrame(frame);return}
@@ -786,7 +786,9 @@ function frame(now){
   if(!S)S={x:0,y:0,h:1,rz:0,ry:0,op:0,shadow:0};
   setGallon(TR,S);
   updateNav();
-  renderer.render(scene,camera);
+  /* fluidez: si no se ve ningún galón (p. ej. leyendo las fichas), no se vuelve a dibujar el 3D cada fotograma */
+  const vis3d=(hr&&hr.bottom>0&&hr.top<vh)||(sr&&sr.bottom>0&&sr.top<vh)||(shr&&p3>0&&shr.top<vh&&shr.bottom>0)||slide||drag;
+  if(vis3d||!idle3d){renderer.render(scene,camera);idle3d=!vis3d}
   requestAnimationFrame(frame);
 }
 function mix(A,B,t){const o={};for(const k of["x","y","h","rz","ry","rx","z","op","shadow"])o[k]=lerp(A[k]??0,B[k]??0,t);o.sx=1;o.sy=1;return o}
