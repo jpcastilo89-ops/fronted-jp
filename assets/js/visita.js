@@ -35,7 +35,10 @@
     return r;
   }
 
+  var plan = raiz.querySelector(".plan"), primera = true;
   function pinta() {
+    if (!primera && plan) { plan.classList.remove("cambia"); void plan.offsetWidth; plan.classList.add("cambia"); }
+    primera = false;
     var e = estado, comer = e.que !== "dormir", dormir = e.que !== "comer";
     $("[data-personas]").textContent = e.n === 12 ? "12+" : e.n;
     $("[data-personas-txt]").textContent = e.n === 1 ? "persona" : "personas";
@@ -104,5 +107,24 @@
   document.querySelectorAll("[data-enlace]").forEach(function (a) {
     var v = D[a.getAttribute("data-enlace")];
     if (v) a.href = v; else a.hidden = true;
+  });
+})();
+
+/* Mapa diferido: solo se carga Google Maps si la persona lo pide */
+(function () {
+  var caja = document.querySelector("[data-mapa]"), D = window.MADREVIEJA;
+  if (!caja || !D) return;
+  var m = /@(-?[\d.]+),(-?[\d.]+)/.exec(D.maps || "");
+  if (!m) { caja.hidden = true; return; }
+  caja.querySelector("[data-mapa-cargar]").addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.src = "https://www.google.com/maps?q=" + m[1] + "," + m[2] + "&z=16&output=embed";
+    f.title = "Mapa de Posada Madrevieja en Carora";
+    f.loading = "lazy";
+    f.referrerPolicy = "no-referrer-when-downgrade";
+    f.setAttribute("allowfullscreen", "");
+    caja.innerHTML = "";
+    caja.appendChild(f);
+    caja.classList.add("cargado");
   });
 })();

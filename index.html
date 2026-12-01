@@ -12,12 +12,30 @@
   <meta property="og:description" content="Hospitalidad caroreña desde 1969. Reserva tu mesa o quédate a dormir.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_VE">
-  <meta property="og:image" content="assets/img/hero-dia.webp">
+  <meta property="og:image" content="https://posada-madrevieja.onrender.com/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="El jardín de Posada Madrevieja en Carora">
+  <meta property="og:url" content="https://posada-madrevieja.onrender.com/">
+  <meta property="og:site_name" content="Posada Madrevieja">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icono-180.png">
   <link rel="preload" href="assets/fonts/josefin-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/js/vendor/lenis.css">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>document.documentElement.classList.add("js");setTimeout(function(){var h=document.querySelector(".hero");h&&h.classList.add("encendido");document.documentElement.classList.add("abierta")},2500);</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":["Restaurant","LodgingBusiness"],
+   "name":"Posada Madrevieja","url":"https://posada-madrevieja.onrender.com/",
+   "image":"https://posada-madrevieja.onrender.com/assets/img/og.jpg",
+   "telephone":"+58 412 850 4351",
+   "servesCuisine":["Parrilla","Cocina venezolana","Cocina caroreña"],
+   "address":{"@type":"PostalAddress","streetAddress":"Av. Francisco de Miranda con Calle Cristo Rey, sector Santo Domingo","addressLocality":"Carora","addressRegion":"Lara","addressCountry":"VE"},
+   "geo":{"@type":"GeoCoordinates","latitude":10.1671643,"longitude":-70.0768883},
+   "acceptsReservations":true,
+   "sameAs":["https://www.instagram.com/posadamadrevieja","https://www.tiktok.com/@madreviejaposada"]}
+  </script>
 </head>
 <body>
   <div class="telon" aria-hidden="true"></div>
@@ -231,8 +249,8 @@
       <div class="historia__dentro">
         <p class="rotulo brasa__num revela"><span>04</span> Desde 1969</p>
         <h2 class="historia__anio" id="historia-titulo" aria-label="Desde 1969">
-          <span class="historia__cifra historia__cifra--a" data-desliza="-1" aria-hidden="true">19</span>
-          <span class="historia__cifra historia__cifra--b" data-desliza="1" aria-hidden="true">69</span>
+          <span class="historia__cifra historia__cifra--a" data-desliza="-1" data-cifra="19" aria-hidden="true"></span>
+          <span class="historia__cifra historia__cifra--b" data-desliza="1" data-cifra="69" aria-hidden="true"></span>
         </h2>
         <p class="historia__texto revela">Desde 1969, Madrevieja da de comer a Carora y a quien pasa por ella. Recetas que vienen de la familia, una parrilla que no se apaga y un jardín donde la sobremesa <em>no tiene prisa</em>.</p>
         <ul class="historia__datos">
@@ -397,6 +415,12 @@
             <dd class="dato__redes"><a data-enlace="instagram" href="#" target="_blank" rel="noopener">Instagram</a><a data-enlace="tiktok" href="#" target="_blank" rel="noopener">TikTok</a></dd>
           </div>
         </dl>
+        <div class="mapa revela" data-mapa>
+          <button type="button" class="mapa__boton" data-mapa-cargar>
+            <span class="rotulo">Carora · Lara</span>
+            <span class="mapa__txt">Ver el mapa</span>
+          </button>
+        </div>
         <div class="visitanos__acciones revela">
           <a class="btn btn--pri" data-wa="mesa" href="#">Reservar mesa</a>
           <a class="btn btn--sec" data-wa="habitacion" href="#">Reservar habitación</a>
@@ -407,7 +431,7 @@
 
   <footer class="pie">
     <div class="pie__dentro">
-      <a class="pie__marca" href="#inicio" aria-label="Volver al inicio"><span class="wordmark wordmark--grande">Ma<span class="d">d</span>revieja</span></a>
+      <a class="pie__marca" href="#inicio" aria-label="Madrevieja, volver al inicio"><span class="wordmark wordmark--grande">Ma<span class="d">d</span>revieja</span></a>
       <p class="pie__lema">Restaurante y posada · Carora, Lara</p>
       <nav class="pie__nav" aria-label="Pie de página">
         <a href="#carta">La carta</a><a href="#parrilla">La brasa</a><a href="#celebra">Celebraciones</a><a href="#posada">La posada</a><a href="#visita">Arma tu visita</a><a href="#visitanos">Visítanos</a>
