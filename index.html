@@ -119,20 +119,78 @@
   <p class="contenedor mision__texto" data-revela>Más de un siglo reuniendo a las familias de Carora para <i>conversar, celebrar</i> y pensar juntas su ciudad.</p>
 </section>
 
-<!-- Historia: texto + foto en arco -->
-<section class="bloque" id="historia" data-lugar="El zaguán" aria-labelledby="h-historia">
-  <div class="contenedor bloque__grid">
-    <div class="bloque__texto" data-revela>
-      <p class="eyebrow">Historia · El zaguán</p>
-      <h2 id="h-historia" class="h2">Fundado <i>en</i> 1898</h2>
-      <p>El Club Torres nació en 1898, impulsado por familias y vecinos de Carora que buscaban un lugar para reunirse, conversar y pensar juntos en su ciudad.</p>
-      <p>Más de un siglo después sigue siendo una asociación civil sin fines de lucro y uno de los clubes sociales más antiguos de Venezuela: un punto de encuentro de tertulias, celebraciones familiares y vida cultural.</p>
-      <a class="btn-enlace" href="#corredor">Recorre su historia <span aria-hidden="true">→</span></a>
+<!-- La crónica: la historia por capítulos, con el año fijo que cambia al bajar -->
+<section class="cronica" id="historia" data-lugar="La crónica" aria-labelledby="h-cronica">
+  <div class="contenedor cronica__cabeza" data-revela>
+    <p class="eyebrow">01 · La crónica</p>
+    <h2 id="h-cronica" class="h2">Tres siglos <i>en una</i> casa</h2>
+    <p class="cronica__intro">La historia del Club Torres en seis capítulos, contada con lo que recoge la crónica de Carora.</p>
+  </div>
+  <div class="contenedor cronica__cuerpo">
+    <div class="cronica__fijo" aria-hidden="true">
+      <p class="cronica__cap"><span class="cronica__cap-n">Capítulo I</span> · de VI</p>
+      <div class="cronica__ano"><span class="cronica__ano-txt is-actual">1724</span></div>
+      <p class="cronica__pre">hacia el año</p>
+      <ol class="cronica__marcas"><li class="is-on"></li><li></li><li></li><li></li><li></li><li></li></ol>
     </div>
-    <figure class="arco arco--alto" data-arco>
-      <div class="arco__marco"><img src="assets/img/fachada-calle.webp" srcset="assets/img/fachada-calle-800.webp 800w, assets/img/fachada-calle-1200.webp 1200w, assets/img/fachada-calle.webp 1652w" sizes="(max-width:760px) 340px, 520px" width="1652" height="1936" loading="lazy" alt="Fachada amarilla de la casona del Club Torres en una calle empedrada de la Zona Colonial de Carora" data-parallax></div>
-      <figcaption>La fachada sobre la calle empedrada, Zona Colonial de Carora.</figcaption>
-    </figure>
+    <div class="cronica__capitulos">
+      <article class="capitulo" data-ano="1724" data-pre="hacia el año" data-cap="I">
+        <p class="capitulo__ano">c. 1724</p>
+        <p class="capitulo__num">Capítulo I</p>
+        <h3 class="capitulo__titulo">La casa <i>de los</i> Herrera</h3>
+        <p class="capitulo__texto">Hacia 1724 se levanta en el centro de Carora la casona colonial que la tradición conoce como la casa de los Herrera: muros de cal, patio de ladrillo y columnas blancas y almagre. Con los años se convertiría en la cuarta y actual sede del club.</p>
+        <figure class="capitulo__foto" data-ventana><div class="ventana__marco"><img src="assets/img/fachada-calle-1200.webp" width="1200" height="1406" loading="lazy" alt="Fachada amarilla de la casona del Club Torres en una calle empedrada de la Zona Colonial de Carora" data-parallax></div><figcaption>La fachada sobre la calle empedrada.</figcaption></figure>
+      </article>
+      <article class="capitulo" data-ano="1898" data-pre="se funda el club en" data-cap="II">
+        <p class="capitulo__ano">1898</p>
+        <p class="capitulo__num">Capítulo II</p>
+        <h3 class="capitulo__titulo">Una idea <i>que vino de</i> París</h3>
+        <p class="capitulo__texto"><span class="capitular">E</span>l Dr. José María Riera, cirujano formado en París, comprendió que Carora necesitaba «una agrupación para unirse, para departir, para reflexionar». Con médicos, un abogado, farmacéuticos, ganaderos, comerciantes y un periodista de la ciudad funda en 1898 el Club Torres.</p>
+        <figure class="capitulo__foto" data-ventana><div class="ventana__marco"><img src="assets/img/corredor-mecedoras.webp" width="1000" height="748" loading="lazy" alt="Corredor de la casona con mecedoras de madera, cuadros y mesa vestida" data-parallax></div><figcaption>El corredor de las mecedoras.</figcaption></figure>
+      </article>
+      <article class="capitulo" data-ano="1922" data-pre="la exposición regional de" data-cap="III">
+        <p class="capitulo__ano">1922</p>
+        <p class="capitulo__num">Capítulo III</p>
+        <h3 class="capitulo__titulo">Carora <i>se muestra</i></h3>
+        <p class="capitulo__texto">Junto al Diario de Carora y las casas comerciales de la ciudad, el club participa en la organización de la Exposición Regional de 1922, antecedente de las ferias que Carora celebra hasta hoy.</p>
+        <p class="capitulo__dato"><b>1922</b><span>Exposición Regional<br>Carora, estado Lara</span></p>
+      </article>
+      <article class="capitulo" data-ano="XX" data-pre="a lo largo del siglo" data-cap="IV">
+        <p class="capitulo__ano">Siglo XX</p>
+        <p class="capitulo__num">Capítulo IV</p>
+        <h3 class="capitulo__titulo">La bolsa <i>y la</i> tertulia</h3>
+        <blockquote class="capitulo__cita">«La bolsa donde se realiza el comercio, el sitio en el que se planificó la riqueza pecuaria de Carora.»<footer>Cronista Oficial de Carora</footer></blockquote>
+        <p class="capitulo__texto">En sus salones se cierran tratos, llega el periódico de otras latitudes y se presenta el libro nuevo. De sus tertulias nacen iniciativas cívicas como Cantón Carora.</p>
+      </article>
+      <article class="capitulo" data-ano="125" data-pre="años cumplidos en 2023" data-cap="V">
+        <p class="capitulo__ano">2023</p>
+        <p class="capitulo__num">Capítulo V</p>
+        <h3 class="capitulo__titulo">Ciento <i>veinticinco</i> años</h3>
+        <p class="capitulo__texto">En 2023 el club celebra 125 años de vida social caroreña y se confirma como uno de los clubes más antiguos de Venezuela, todavía en manos de una asociación civil sin fines de lucro.</p>
+      </article>
+      <article class="capitulo" data-ano="Hoy" data-pre="la casa sigue abierta" data-cap="VI">
+        <p class="capitulo__ano">Hoy</p>
+        <p class="capitulo__num">Capítulo VI</p>
+        <h3 class="capitulo__titulo">La casa <i>sigue</i> abierta</h3>
+        <p class="capitulo__texto">Del corredor de mecedoras a la piscina y las canchas de pádel y pickleball, el club sigue siendo el punto de encuentro de las familias de Carora: tertulias, celebraciones, cultura y deporte.</p>
+        <figure class="capitulo__foto" data-ventana><div class="ventana__marco"><img src="assets/img/piscina-atardecer-1200.webp" width="1200" height="1200" loading="lazy" alt="La piscina del club al atardecer" data-parallax></div><figcaption>La piscina al atardecer.</figcaption></figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Los fundadores -->
+<section class="fundadores" data-lugar="Los fundadores" aria-labelledby="h-fundadores">
+  <div class="contenedor">
+    <div class="fundadores__cabeza" data-revela>
+      <p class="eyebrow">02 · Los fundadores</p>
+      <h2 id="h-fundadores" class="h2">Quienes <i>abrieron la</i> puerta</h2>
+      <p>Médicos, un abogado, farmacéuticos, ganaderos, comerciantes y un periodista. Estos son los nombres que recoge la crónica de la ciudad.</p>
+    </div>
+    <ul class="fundadores__lista" data-nombres>
+      <li class="es-impulsor">Dr. José María Riera</li><li>Dr. José Luis Andrade</li><li>Dr. Julio Segundo Álvarez</li><li>Dr. Fernando Yépez Peraza</li><li>Dr. Lucio Antonio Zubillaga</li><li>Ramón Pompilio Oropeza</li><li>Jacobo José Curiel Bravo</li><li>Rafael Lozada</li><li>Ramón José Riera</li><li>Pablo Riera</li><li>F. Franco Urrieta</li><li>Andrés Riera Álvarez</li><li>Francisco Manuel Álvarez</li><li>Juan José Montesdeoca</li><li>Nicanor Oropeza</li><li>Gilberto Zubillaga</li><li>Ernesto Álvarez</li><li>Julio Mármol Herrera</li>
+    </ul>
+    <p class="fundadores__fuente">Fuente: Luis Cortés Riera, Cronista Oficial de Carora. Nombres y fechas por confirmar con el archivo del club.</p>
   </div>
 </section>
 
@@ -144,7 +202,7 @@
       <figcaption>El patio central, con su árbol y su fuente.</figcaption>
     </figure>
     <div class="bloque__texto" data-revela>
-      <p class="eyebrow">La casa · El patio</p>
+      <p class="eyebrow">03 · La casa</p>
       <h2 id="h-casa" class="h2">El corazón <i>de la</i> casa</h2>
       <p>La sede del club es una casona colonial del centro histórico de Carora, con referencias de construcción hacia 1724. Sus muros, su patio de ladrillo y sus columnas blancas y almagre guardan casi tres siglos de vida caroreña.</p>
       <p class="bloque__cifra"><b>c.&nbsp;1724</b><span>Año aproximado de la casona</span></p>
@@ -152,32 +210,8 @@
   </div>
 </section>
 
-<!-- El corredor: línea de tiempo -->
-<section class="corredor" id="corredor" data-lugar="El corredor" aria-labelledby="h-corredor">
-  <div class="contenedor">
-    <div class="corredor__cabeza">
-      <div data-revela>
-        <p class="eyebrow">El corredor</p>
-        <h2 id="h-corredor" class="h2">Los años <i>del</i> corredor</h2>
-        <p class="corredor__intro">Bajo esta galería de mecedoras se han conversado más de cien años de historia caroreña.</p>
-      </div>
-      <figure class="corredor__foto" data-arco>
-        <div class="arco__marco"><img src="assets/img/corredor-mecedoras.webp" width="1000" height="748" loading="lazy" alt="Corredor de la casona con mecedoras de madera, cuadros y mesa vestida" data-parallax></div>
-      </figure>
-    </div>
-    <ol class="tiempo" data-tiempo>
-      <li><b>c. 1724</b><p>Se levanta la casona en el centro de Carora.</p></li>
-      <li><b>1898</b><p>Familias y vecinos caroreños fundan el Club Torres.</p></li>
-      <li><b>1922</b><p>El club participa en la organización de la Exposición Regional, antecedente de las ferias de la ciudad.</p></li>
-      <li><b>Siglo XX</b><p>En sus tertulias se impulsan iniciativas cívicas como Cantón Carora.</p></li>
-      <li><b>2023</b><p>El club celebra 125 años.</p></li>
-      <li><b>Hoy</b><p>Tertulias, celebraciones familiares, cultura y deporte.</p></li>
-    </ol>
-  </div>
-</section>
-
 <!-- Cita grande -->
-<section class="cita" data-umbral data-lugar="El corredor" aria-label="Cita sobre el club">
+<section class="cita" data-umbral data-lugar="La tertulia" aria-label="Cita sobre el club">
   <span class="cita__sello" aria-hidden="true"><svg><use href="#mono"/></svg></span>
   <blockquote class="contenedor" data-revela>
     <p>«El centro dispuesto siempre a recoger todo lo que atañe a la cultura, el libro nuevo, el periódico que llega de otras latitudes, la conferencia…»</p>
@@ -189,7 +223,7 @@
 <section class="eventos" id="eventos" data-lugar="Celebrar" aria-labelledby="h-eventos">
   <div class="contenedor">
     <div class="eventos__cabeza" data-revela>
-      <p class="eyebrow">Celebrar</p>
+      <p class="eyebrow">04 · Celebrar</p>
       <h2 id="h-eventos" class="h2">Celebra <i>donde</i> Carora <i>celebra desde</i> 1898</h2>
     </div>
     <ul class="eventos__tipos" data-revela>

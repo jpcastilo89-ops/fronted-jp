@@ -77,7 +77,9 @@
     const pie = document.querySelector('.pie');
     const mostrar = () => {
       const tocaPie = pie && pie.getBoundingClientRect().top < window.innerHeight - 40;
-      brujula.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.6 && !tocaPie);
+      const cr = document.querySelector('.cronica')?.getBoundingClientRect();
+      const enCronica = cr && cr.top < window.innerHeight * 0.6 && cr.bottom > window.innerHeight * 0.4;
+      brujula.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.6 && !tocaPie && !enCronica);
     };
     window.addEventListener('scroll', mostrar, { passive: true });
     mostrar();
@@ -130,6 +132,53 @@
     window.addEventListener('resize', pedir);
     pintar();
   }
+
+  /* ---------- Crónica: el año grande cambia con cada capítulo ---------- */
+  const cronica = document.querySelector('.cronica');
+  if (cronica && 'IntersectionObserver' in window) {
+    const caps = [...cronica.querySelectorAll('.capitulo')];
+    const caja = cronica.querySelector('.cronica__ano');
+    const pre = cronica.querySelector('.cronica__pre');
+    const capN = cronica.querySelector('.cronica__cap-n');
+    const marcas = [...cronica.querySelectorAll('.cronica__marcas li')];
+    let actual = 0;
+    const poner = (i) => {
+      if (i === actual) return;
+      const dir = i > actual ? 1 : -1;
+      actual = i;
+      const c = caps[i];
+      const viejo = caja.querySelector('.is-actual');
+      const nuevo = document.createElement('span');
+      nuevo.className = 'cronica__ano-txt';
+      nuevo.textContent = c.dataset.ano;
+      if (!reduce) {
+        nuevo.style.transform = `translateY(${dir * 100}%)`;
+        caja.append(nuevo);
+        nuevo.getBoundingClientRect();
+        requestAnimationFrame(() => { nuevo.style.transform = ''; });
+        if (viejo) { viejo.classList.remove('is-actual'); viejo.style.transform = `translateY(${-dir * 100}%)`; viejo.style.opacity = '0'; setTimeout(() => viejo.remove(), 1200); }
+      } else { caja.append(nuevo); viejo?.remove(); }
+      nuevo.classList.add('is-actual');
+      pre.classList.add('is-cambio');
+      setTimeout(() => { pre.textContent = c.dataset.pre; capN.textContent = `Capítulo ${c.dataset.cap}`; pre.classList.remove('is-cambio'); }, reduce ? 0 : 300);
+      marcas.forEach((m, k) => m.classList.toggle('is-on', k === i));
+    };
+    const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (en.isIntersecting) poner(caps.indexOf(en.target));
+    }), { rootMargin: '-45% 0px -45% 0px' });
+    caps.forEach((c) => io.observe(c));
+  }
+
+  /* ---------- Revelado de capítulos y de los nombres de los fundadores ---------- */
+  const nombres = document.querySelector('[data-nombres]');
+  nombres?.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', i));
+  const porRevelar = [...document.querySelectorAll('.capitulo'), nombres].filter(Boolean);
+  if ('IntersectionObserver' in window && !reduce) {
+    const io2 = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('is-in'); io2.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -15% 0px', threshold: 0.1 });
+    porRevelar.forEach((el) => io2.observe(el));
+  } else porRevelar.forEach((el) => el.classList.add('is-in'));
 
   /* ---------- Entrada: el sello se abre y deja ver la casa ---------- */
   const entrada = document.querySelector('.entrada');
