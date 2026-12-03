@@ -310,6 +310,8 @@ h1,h2,h3,p,figure{margin:0}
   .nav__brand{font-size:11px;letter-spacing:.12em}
   .nav__brand img{width:30px;height:30px}
   .hero{height:92svh}
+  .slide__img{height:66%;bottom:auto}
+  .slide::after{background:linear-gradient(180deg,rgba(13,14,16,.45) 0%,rgba(13,14,16,0) 16%,rgba(13,14,16,0) 40%,rgba(13,14,16,.75) 56%,var(--black) 66%)}
   .slide__txt{bottom:96px}
   .slide__eyebrow{font-size:14px}
   .slide__btns{flex-direction:column;align-items:stretch;max-width:320px;margin-inline:auto}
@@ -341,3 +343,4 @@ h1,h2,h3,p,figure{margin:0}
   .slide__img{transform:none!important}
 }
 @media (max-width:380px){.nav__brand em{display:none}}
+@media (min-width:641px){.hero__pause{right:calc(var(--gut) + 76px)}}

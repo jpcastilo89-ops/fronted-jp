@@ -21,7 +21,7 @@
   }
   $$('[data-wa]').forEach(bindWa);
   $$('[data-wa-label]').forEach(function (a) { if (C.whatsapp) a.textContent = fmtPhone(C.whatsapp); });
-  $$('[data-cfg-horario]').forEach(function (el) { el.textContent = C.horario || 'Información próximamente'; });
+  $$('[data-cfg-horario]').forEach(function (el) { el.textContent = C.horario || 'Consúltalo por WhatsApp'; });
   $$('[data-cfg-address]').forEach(function (el) { if (C.direccion) el.textContent = C.direccion; else el.remove(); });
   $$('[data-cfg="zona"]').forEach(function (el) { if (C.zona) el.textContent = C.zona; });
   $$('[data-maps]').forEach(function (a) { if (C.mapsUrl) a.href = C.mapsUrl; });
