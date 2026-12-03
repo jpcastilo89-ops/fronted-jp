@@ -33,6 +33,7 @@
   /* Titulares: línea a línea, y letra a letra en los .letras */
   $$(".rv-linea").forEach(function (el) {
     var letras = el.classList.contains("letras"), n = 0;
+    var etiqueta = el.innerHTML.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
     el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(function (p, i) {
       var dentro = p.trim();
       if (letras) dentro = dentro.split(/\s+/).map(function (w) {
@@ -42,7 +43,7 @@
       }).join(" ");
       return '<span class="l"><span style="transition-delay:' + (i * 0.08) + 's">' + dentro + "</span></span>";
     }).join("");
-    if (letras) el.setAttribute("aria-label", el.textContent);
+    if (letras) el.setAttribute("aria-label", etiqueta);
   });
   /* Fotos que se descubren con máscara */
   $$(".tarjeta__foto, .producto__foto, .frio__foto, .mapa-caja").forEach(function (e) { e.classList.add("mascara"); });
