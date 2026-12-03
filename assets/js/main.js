@@ -165,6 +165,9 @@
     .from(".hero__ventana img", { scale: 1.5, duration: 1.6 }, "<")
     .from(".hero__eyebrow, .hero__pie, .hero__scroll, .nav", { opacity: 0, y: 20, duration: .9, stagger: .08 }, "-=.9");
 
+  /* Red de seguridad: si el navegador congela la animación, mostrar todo igual */
+  setTimeout(function () { if (tl.progress() < 1) { tl.progress(1); intro.classList.add("is-fuera"); } }, 4500);
+
   var mm = gsap.matchMedia();
   mm.add("(min-width: 821px)", function () {
     /* Hero: la ventana crece hasta llenar la pantalla y el camión avanza */
