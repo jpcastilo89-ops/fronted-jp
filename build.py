@@ -3,8 +3,10 @@
 import os
 
 BASE = "https://factu-web.onrender.com"
-V = "3"
+V = "4"
 WA_SVG = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5Z"/></svg>'
+ORDEN = ["inicio", "productos", "proceso", "cobertura", "pedido", "contacto"]
+NOMBRE = {"inicio": "Inicio", "productos": "Productos", "proceso": "Proceso", "cobertura": "Cobertura", "pedido": "Pedido", "contacto": "Contacto", "404": "FACTU"}
 NAV = [("productos", "Productos"), ("proceso", "Proceso"), ("cobertura", "Cobertura"), ("pedido", "Pedido"), ("contacto", "Contacto")]
 
 
@@ -30,10 +32,11 @@ def page(slug, title, desc, body, extra_js=""):
 <link rel="icon" href="/assets/img/favicon.png">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/styles.css?v={V}">
-<script>document.documentElement.classList.add("js")</script>
+<script>(function(d){{d.classList.add("js");try{{if(sessionStorage.getItem("factu-cortina")){{d.classList.add("entrando");sessionStorage.removeItem("factu-cortina")}}}}catch(e){{}}}})(document.documentElement)</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"LocalBusiness","name":"FACTU","description":"Distribuidora de carne en canal de vaca, toro y búfalo por lotes.","telephone":"+584125798469","address":{{"@type":"PostalAddress","addressLocality":"Caracas","addressCountry":"VE"}},"areaServed":"VE"}}</script>
 </head>
 <body>
+<div class="cortina" aria-hidden="true"><span class="cortina__logo">FACTU<i>.</i></span><span class="cortina__destino mono">{NOMBRE.get(slug, "FACTU")}</span></div>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cab">
   <div class="cab__barra">
@@ -47,6 +50,7 @@ def page(slug, title, desc, body, extra_js=""):
 </header>
 <main id="contenido">
 {body}
+{siguiente(slug)}
 </main>
 <footer class="pie">
   <div class="pie__grid">
@@ -69,10 +73,23 @@ def page(slug, title, desc, body, extra_js=""):
 </footer>
 <a class="wa-fija" data-wa href="#" aria-label="Escribir a FACTU por WhatsApp">{WA_SVG}</a>
 <script src="/assets/js/config.js?v={V}"></script>
-{extra_js}<script src="/assets/js/main.js?v={V}" defer></script>
+{extra_js}<script src="/vendor/lenis.min.js" defer></script>
+<script src="/assets/js/main.js?v={V}" defer></script>
 </body>
 </html>
 """
+
+
+def siguiente(slug):
+    if slug not in ORDEN:
+        return ""
+    i = ORDEN.index(slug)
+    n = ORDEN[(i + 1) % len(ORDEN)]
+    href = "/" if n == "inicio" else f"/{n}/"
+    return f"""<nav class="siguiente contenedor" aria-label="Página siguiente"><a href="{href}">
+  <span class="mono">Siguiente · {(i + 2 - 1) % len(ORDEN) + 1:02d} / {len(ORDEN):02d}</span>
+  <span class="siguiente__nombre">{NOMBRE[n]}<span class="siguiente__flecha" aria-hidden="true">→</span></span>
+</a></nav>"""
 
 
 def banda(titulo, texto):
@@ -82,8 +99,9 @@ def banda(titulo, texto):
 </div></section>"""
 
 
-def cab(etq, h1, p):
-    return f"""<section class="pag-cab"><p class="mono">{etq}</p><h1 class="rv-linea">{h1}</h1><p class="rv">{p}</p></section>"""
+def cab(etq, h1, p, n=None):
+    num = f'<span class="pag-cab__num mono">{n:02d} / 06</span>' if n else ""
+    return f"""<section class="pag-cab"><div class="pag-cab__fila mono"><span>{etq}</span>{num}</div><h1 class="rv-linea letras">{h1}</h1><p class="rv">{p}</p></section>"""
 
 
 INICIO = f"""
@@ -92,7 +110,7 @@ INICIO = f"""
     <img src="/assets/img/flota.webp" alt="Flota de camiones refrigerados de FACTU" width="1099" height="729" fetchpriority="high">
     <div class="hero__contenido">
       <div>
-        <h1 class="rv-linea">Carne en canal,<br>bajo control total.</h1>
+        <h1 class="rv-linea letras">Carne en canal,<br>bajo control total.</h1>
         <p class="hero__sub rv">Vaca, toro y búfalo por lotes para carnicerías, frigoríficos y negocios. Desde Caracas a toda Venezuela, sin romper el frío.</p>
         <div class="hero__acciones rv">
           <a class="btn btn--rojo" data-wa href="#">{WA_SVG} Consulta pesos y disponibilidad</a>
@@ -119,6 +137,26 @@ INICIO = f"""
     <div class="rv"><strong>3 canales</strong><span>Vaca, toro y búfalo</span></div>
     <div class="rv"><strong>Flota propia</strong><span>Camiones refrigerados</span></div>
     <div class="rv"><strong>Nacional</strong><span>Despacho desde Caracas</span></div>
+  </div>
+</section>
+
+<section class="viaje" data-viaje aria-label="Recorrido de un despacho de Caracas a Maracaibo">
+  <div class="viaje__fijo">
+    <div class="viaje__tarjeta">
+      <div class="viaje__cab mono"><span>Ruta de ejemplo · Caracas → Maracaibo</span><span data-v-km>0 km</span></div>
+      <div class="viaje__temps">
+        <div class="viaje__temp viaje__temp--dentro"><span class="mono">Dentro del camión</span><strong><span data-v-dentro>2</span><small>°C</small></strong><em class="mono">Constante</em></div>
+        <div class="viaje__temp viaje__temp--fuera"><span class="mono">Afuera</span><strong><span data-v-fuera>26</span><small>°C</small></strong><em class="mono" data-v-lugar>Carga en Caracas</em></div>
+      </div>
+      <p class="viaje__frase">Afuera sube el calor.<br><span>Dentro, todo sigue bajo control.</span></p>
+      <div class="viaje__ruta">
+        <div class="viaje__linea"><i data-v-progreso></i></div>
+        <ol class="viaje__paradas mono">
+          <li style="--x:0">Caracas</li><li style="--x:.24">Valencia</li><li style="--x:.5">Barquisimeto</li><li style="--x:1">Maracaibo</li>
+        </ol>
+        <svg class="viaje__camion" data-v-camion viewBox="0 0 96 44" aria-hidden="true"><rect x="2" y="4" width="58" height="30" rx="3" fill="#fff"/><rect x="6" y="9" width="22" height="3" fill="#d3141b"/><path d="M62 12h16l12 12v10H62z" fill="#fff"/><path d="M66 15h10l8 8H66z" fill="#0e0e10" opacity=".75"/><circle cx="18" cy="36" r="6" fill="#0e0e10" stroke="#fff" stroke-width="2"/><circle cx="76" cy="36" r="6" fill="#0e0e10" stroke="#fff" stroke-width="2"/><rect x="50" y="0" width="10" height="5" rx="1" fill="#a3a6ab"/></svg>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -154,7 +192,7 @@ def producto(n, nombre, img, w, h, texto, filas):
   </div>
 </article>"""
 
-PRODUCTOS = cab("Productos · 3 canales", "Un mismo estándar<br>en cada canal.", "Distribuimos carne en canal por lotes para negocios. Consulta pesos y disponibilidad de la semana por WhatsApp.") + f"""
+PRODUCTOS = cab("Productos · 3 canales", "Un mismo estándar<br>en cada canal.", "Distribuimos carne en canal por lotes para negocios. Consulta pesos y disponibilidad de la semana por WhatsApp.", 2) + f"""
 <section>
 {producto("01", "Vaca", "vaca", 556, 1131, "Canal de vaca seleccionada para carnicerías, frigoríficos y producción.", [("Formato", "Canal entera, por lotes"), ("Ideal para", "Carnicerías y frigoríficos"), ("Pesos", "Consultar disponibilidad")])}
 {producto("02", "Toro", "toro", 655, 1261, "Canal de toro con buen rendimiento para tus ventas de temporada.", [("Formato", "Canal entera, por lotes"), ("Ideal para", "Venta al detal y producción"), ("Pesos", "Consultar disponibilidad")])}
@@ -167,7 +205,7 @@ def paso_html(n, titulo, texto, img, w, h):
     return f"""<article class="paso"><img class="paso__foto-movil" src="/assets/img/{img}.webp" alt="" loading="lazy" width="{w}" height="{h}">
       <span class="paso__num">{n}</span><h2>{titulo}</h2><p>{texto}</p></article>"""
 
-PROCESO = cab("Proceso · Bajo control total", "Tres controles<br>antes de llegar a ti.", "Así operamos en FACTU: cada canal se selecciona, se inspecciona y se despacha refrigerada.") + f"""
+PROCESO = cab("Proceso · Bajo control total", "Tres controles<br>antes de llegar a ti.", "Así operamos en FACTU: cada canal se selecciona, se inspecciona y se despacha refrigerada.", 3) + f"""
 <section class="contenedor">
   <div class="pasos">
     <div class="pasos__fotos" aria-hidden="true">
@@ -196,7 +234,7 @@ PROCESO = cab("Proceso · Bajo control total", "Tres controles<br>antes de llega
 {banda("Pide con la<br>tranquilidad del control.", "Escríbenos y te contamos el día de despacho para tu zona.")}
 """
 
-COBERTURA = cab("Cobertura · Nacional", "Salimos de Caracas.<br>Llegamos a toda Venezuela.", "Despachamos a nivel nacional con flota refrigerada. Pregunta por la ruta y el día de entrega para tu ciudad.") + f"""
+COBERTURA = cab("Cobertura · Nacional", "Salimos de Caracas.<br>Llegamos a toda Venezuela.", "Despachamos a nivel nacional con flota refrigerada. Pregunta por la ruta y el día de entrega para tu ciudad.", 4) + f"""
 <section class="contenedor">
   <div class="cobertura">
     <div>
@@ -211,7 +249,7 @@ COBERTURA = cab("Cobertura · Nacional", "Salimos de Caracas.<br>Llegamos a toda
 <div class="bloque">{banda("¿Tu ciudad<br>está en ruta?", "Escríbenos y te decimos el próximo despacho a tu zona.")}</div>
 """
 
-PEDIDO = cab("Pedido · Arma tu lote", "Arma tu lote<br>en 20 segundos.", "Elige el canal, la cantidad y tu ciudad. Se abre WhatsApp con el mensaje ya escrito.") + """
+PEDIDO = cab("Pedido · Arma tu lote", "Arma tu lote<br>en 20 segundos.", "Elige el canal, la cantidad y tu ciudad. Se abre WhatsApp con el mensaje ya escrito.", 5) + """
 <section class="contenedor">
   <div class="pedido">
     <form class="form rv" data-pedido novalidate>
@@ -241,7 +279,7 @@ PEDIDO = cab("Pedido · Arma tu lote", "Arma tu lote<br>en 20 segundos.", "Elige
 </section>
 """
 
-CONTACTO = cab("Contacto", "Tu aliado<br>confiable.", "Escríbenos por WhatsApp para pesos, disponibilidad y rutas de despacho.") + f"""
+CONTACTO = cab("Contacto", "Tu aliado<br>confiable.", "Escríbenos por WhatsApp para pesos, disponibilidad y rutas de despacho.", 6) + f"""
 <section class="contenedor">
   <div class="contacto">
     <a class="contacto__wa rv" data-wa href="#"><span class="mono">Escríbenos por WhatsApp</span><strong data-wa-txt>+58 412 579 8469</strong><span>Respuesta con pesos y disponibilidad →</span></a>

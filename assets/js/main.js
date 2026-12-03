@@ -21,30 +21,122 @@
     var ab = cab.classList.toggle("abierta"); menu.setAttribute("aria-expanded", ab);
   });
 
-  /* Titulares línea a línea y revelados */
+  var html = document.documentElement, entrando = html.classList.contains("entrando");
+
+  /* Scroll suave (Lenis) */
+  var lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+  }
+
+  /* Titulares: línea a línea, y letra a letra en los .letras */
   $$(".rv-linea").forEach(function (el) {
+    var letras = el.classList.contains("letras"), n = 0;
     el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(function (p, i) {
-      return '<span class="l"><span style="transition-delay:' + (i * 0.08) + 's">' + p.trim() + "</span></span>";
+      var dentro = p.trim();
+      if (letras) dentro = dentro.split(/\s+/).map(function (w) {
+        return '<span class="w">' + Array.from(w).map(function (c) {
+          return '<span class="c" style="--d:' + (n++ * 0.022).toFixed(3) + 's">' + c + "</span>";
+        }).join("") + "</span>";
+      }).join(" ");
+      return '<span class="l"><span style="transition-delay:' + (i * 0.08) + 's">' + dentro + "</span></span>";
     }).join("");
+    if (letras) el.setAttribute("aria-label", el.textContent);
   });
+  /* Fotos que se descubren con máscara */
+  $$(".tarjeta__foto, .producto__foto, .frio__foto, .mapa-caja").forEach(function (e) { e.classList.add("mascara"); });
+
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); } });
   }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
-  $$(".rv, .rv-linea").forEach(function (el, i) { io.observe(el); });
-  requestAnimationFrame(function () { document.body.classList.add("listo"); });
+  function arrancar() {
+    $$(".rv:not(.mascara), .rv-linea").forEach(function (el) { io.observe(el); });
+    /* Un elemento recortado con clip-path no cuenta como visible: se observa su contenedor */
+    var im = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        $$(".mascara", e.target).forEach(function (m) { m.classList.add("visto"); });
+        im.unobserve(e.target);
+      });
+    }, { threshold: 0.1 });
+    $$(".mascara").forEach(function (m) { im.observe(m.parentElement); });
+    document.body.classList.add("listo");
+  }
 
-  /* Transición entre páginas si el navegador no tiene View Transitions */
-  if (!reduce && !("onpagereveal" in window)) {
-    var cortina = document.createElement("div"); cortina.className = "cortina"; document.body.appendChild(cortina);
+  /* Telón entre páginas */
+  var cortina = $(".cortina"), destino = $(".cortina__destino");
+  if (entrando) {
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      html.classList.add("revela");
+      setTimeout(arrancar, 380);
+      setTimeout(function () { html.classList.remove("entrando", "revela"); }, 1200);
+    }); });
+  } else requestAnimationFrame(arrancar);
+
+  if (cortina && !reduce) {
     document.addEventListener("click", function (e) {
       var a = e.target.closest("a");
-      if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || a.hasAttribute("download")) return;
+      if (!a || e.defaultPrevented || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || a.hasAttribute("download")) return;
       var u = new URL(a.href, location.href);
-      if (u.origin !== location.origin || u.pathname === location.pathname) return;
-      e.preventDefault(); cortina.classList.add("sale");
-      setTimeout(function () { location.href = a.href; }, 420);
+      if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+      if (u.pathname === location.pathname && u.search === location.search) { e.preventDefault(); return; }
+      e.preventDefault();
+      var nombre = u.pathname.replace(/\//g, "") || "inicio";
+      destino.textContent = nombre === "inicio" ? "Inicio" : nombre.charAt(0).toUpperCase() + nombre.slice(1);
+      cortina.classList.add("sale");
+      if (lenis) lenis.stop();
+      try { sessionStorage.setItem("factu-cortina", "1"); } catch (err) {}
+      setTimeout(function () { location.href = a.href; }, 900);
     });
-    addEventListener("pageshow", function () { cortina.classList.remove("sale"); });
+    addEventListener("pageshow", function (e) {
+      if (e.persisted) { cortina.classList.remove("sale"); html.classList.remove("entrando", "revela"); if (lenis) lenis.start(); }
+    });
+  }
+
+  /* Cursor propio */
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce) {
+    var cur = document.createElement("div"); cur.className = "cursor"; cur.setAttribute("aria-hidden", "true");
+    cur.innerHTML = "<span>Ver</span>"; document.body.appendChild(cur);
+    var mx = -100, my = -100, cx = -100, cy = -100;
+    addEventListener("mousemove", function (e) { mx = e.clientX; my = e.clientY; cur.classList.add("activo"); }, { passive: true });
+    document.addEventListener("mouseleave", function () { cur.classList.remove("activo"); });
+    document.addEventListener("mouseover", function (e) {
+      var t = e.target;
+      var ver = t.closest(".tarjeta, .producto__foto, .frio__foto, .vidrio, .hero__tarjeta>img, .siguiente a");
+      cur.classList.toggle("ver", !!ver);
+      cur.classList.toggle("enlace", !ver && !!t.closest("a, button, label"));
+      cur.classList.toggle("oscuro", !ver && !!t.closest(".pie, .banda, .viaje__tarjeta, .ticket"));
+      $("span", cur).textContent = t.closest(".siguiente a") ? "Ir" : "Ver";
+    });
+    (function mover() {
+      cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2;
+      cur.style.transform = "translate3d(" + cx + "px," + cy + "px,0) translate(-50%,-50%)";
+      requestAnimationFrame(mover);
+    })();
+  }
+
+  /* Recorrido del camión: el scroll lleva el despacho de Caracas a Maracaibo */
+  var viaje = $("[data-viaje]");
+  if (viaje) {
+    var km = $("[data-v-km]"), fuera = $("[data-v-fuera]"), lugar = $("[data-v-lugar]"), paradas = $$(".viaje__paradas li", viaje);
+    var temps = [[0, 27], [0.24, 30], [0.5, 32], [1, 35]];
+    var lugares = [[0.04, "Carga en Caracas"], [0.2, "Autopista Regional del Centro"], [0.3, "Pasando por Valencia"], [0.46, "Rumbo a Barquisimeto"], [0.56, "Pasando por Barquisimeto"], [0.95, "Rumbo al Zulia"], [2, "Entrega en Maracaibo"]];
+    var ultimo = -1;
+    var pintar = function () {
+      var r = viaje.getBoundingClientRect(), total = r.height - innerHeight;
+      var p = Math.min(1, Math.max(0, -r.top / total));
+      if (Math.abs(p - ultimo) < 0.0005) return; ultimo = p;
+      viaje.style.setProperty("--p", p.toFixed(4));
+      km.textContent = Math.round(p * 706) + " km";
+      for (var i = 1; i < temps.length; i++) if (p <= temps[i][0]) {
+        var a = temps[i - 1], b = temps[i];
+        fuera.textContent = Math.round(a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0])); break;
+      }
+      for (var j = 0; j < lugares.length; j++) if (p < lugares[j][0]) { lugar.textContent = lugares[j][1]; break; }
+      paradas.forEach(function (li) { li.classList.toggle("on", p >= parseFloat(li.style.getPropertyValue("--x")) - 0.01); });
+    };
+    (function loop() { pintar(); requestAnimationFrame(loop); })();
   }
 
   /* Proceso: la foto cambia según el paso visible */
