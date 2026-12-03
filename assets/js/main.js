@@ -132,6 +132,28 @@
       '. Me gustaría tenerlo ' + f.get('cuando') + ' y pagarlo ' + f.get('pago') + '. ¿Me pueden asesorar?';
   }
   function renderPreview() { if (bPrev) bPrev.textContent = boardMsg(); }
+  var bStage = bImg ? bImg.parentNode : null, paintTok = 0, bSweep = null;
+  if (bStage) { bSweep = document.createElement('span'); bSweep.className = 'config__sweep'; bSweep.setAttribute('aria-hidden', 'true'); bStage.appendChild(bSweep); }
+  // Cambio de color: la imagen nueva se revela de izquierda a derecha sobre la anterior, con un brillo que la acompaña
+  function paintColor(src, alt) {
+    var tok = ++paintTok;
+    $$('.config__next', bStage).forEach(function (n) { n.remove(); }); bImg.classList.remove('is-under');
+    var next = new Image(); next.className = 'config__next'; next.alt = ''; next.setAttribute('aria-hidden', 'true');
+    next.onload = next.onerror = function () {
+      if (tok !== paintTok) return;
+      bStage.appendChild(next);
+      next.offsetWidth; next.classList.add('is-paint');
+      bSweep.classList.remove('is-on'); bSweep.offsetWidth; bSweep.classList.add('is-on');
+      bImg.classList.add('is-under');
+      setTimeout(function () {
+        if (tok !== paintTok) return;
+        bImg.onload = null; bImg.src = src; bImg.alt = alt;
+        var done = function () { bImg.classList.add('no-t'); bImg.classList.remove('is-under'); next.remove(); bImg.offsetWidth; bImg.classList.remove('no-t'); };
+        if (bImg.complete) done(); else bImg.onload = done;
+      }, 1000);
+    };
+    next.src = src;
+  }
   function renderBoard(animate) {
     var m = board.m;
     $$('button', bModels).forEach(function (b, k) { var on = k === m.i; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
@@ -141,10 +163,12 @@
     $('[data-b-colorname]').textContent = m.colores[board.c][0];
     $('[data-b-name]').textContent = full(m);
     var c = m.colores[board.c], src = IMG + 'cars/' + c[1] + '-1400.webp', alt = full(m) + ' color ' + c[0];
+    if (bStage) bStage.style.setProperty('--tint', c[2]);
     if (!animate || reduce) { bImg.src = src; bImg.alt = alt; }
+    else if (animate === 'color') paintColor(src, alt);
     else {
       var pre = new Image(); pre.src = src; bImg.classList.add('is-swap');
-      setTimeout(function () { var d = function () { bImg.src = src; bImg.alt = alt; requestAnimationFrame(function () { bImg.classList.remove('is-swap'); }); }; if (pre.complete) d(); else pre.onload = pre.onerror = d; }, 250);
+      setTimeout(function () { var d = function () { bImg.src = src; bImg.alt = alt; requestAnimationFrame(function () { bImg.classList.remove('is-swap'); }); }; if (pre.complete) d(); else pre.onload = pre.onerror = d; }, 300);
     }
     renderPreview();
   }
@@ -157,11 +181,11 @@
       var i = (board.m.i + (e.key === 'ArrowRight' ? 1 : -1) + modelos.length) % modelos.length;
       pickModel(modelos[i].id); $$('button', bModels)[i].focus();
     });
-    bColors.addEventListener('click', function (e) { var b = e.target.closest('.swatch'); if (!b) return; board.c = +b.getAttribute('data-i'); renderBoard(true); $$('.swatch', bColors)[board.c].focus(); });
+    bColors.addEventListener('click', function (e) { var b = e.target.closest('.swatch'); if (!b) return; board.c = +b.getAttribute('data-i'); renderBoard('color'); $$('.swatch', bColors)[board.c].focus(); });
     bColors.addEventListener('keydown', function (e) {
       var k = e.key; if (['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].indexOf(k) < 0) return;
       e.preventDefault(); var n = board.m.colores.length;
-      board.c = (board.c + (k === 'ArrowRight' || k === 'ArrowDown' ? 1 : -1) + n) % n; renderBoard(true); $$('.swatch', bColors)[board.c].focus();
+      board.c = (board.c + (k === 'ArrowRight' || k === 'ArrowDown' ? 1 : -1) + n) % n; renderBoard('color'); $$('.swatch', bColors)[board.c].focus();
     });
     bForm.addEventListener('input', renderPreview); bForm.addEventListener('change', renderPreview);
     bForm.addEventListener('submit', function (e) { e.preventDefault(); window.open(waUrl(boardMsg()), '_blank', 'noopener'); });
