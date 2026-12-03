@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>cap</title>
+<style>html,body{margin:0;background:#777}#log{height:300px;overflow:hidden;font:12px monospace;color:#fff;background:#333;white-space:pre-wrap;word-break:break-all}.b{position:relative;overflow:hidden}.b img{display:block}</style></head><body>
+<div id="log">loading</div><div id="w"></div>
+<script>
+const B='https://jacvenezuela.com/wp-content/uploads/';
+const G=[
+['2026/11/BANNER-JAC-MOTORS-7.webp','2026/11/BANNER-JAC-MOTORS-6.webp','2026/11/TITANIO.webp','2026/11/Recurso-18-3.webp'],
+['2026/11/Titanio-Plata-1-1.webp','2026/11/Titanio-Negro-1-1.webp','2026/11/Titanio-Blanco-1-1.webp','2026/11/Titanio-Rojo-1-1.webp'],
+['2026/11/Titanio-Amarillo-1-1.webp','2026/11/Titanio-Gris-Cemento-1-1.webp','2026/11/Titanio-Gris-Plomo-1-1.webp'],
+['2025/10/jac-aventura-pro.png','2026/05/AVENTURA-PRO.png','2026/05/jac-Aventura-pro-1.png','2025/10/jac_aventura_pro_3_ext.png'],
+['2026/07/Miniatura-Aventura-Pro-Verde-1-1.webp','2026/07/Miniatura-Aventura-Pro-Amarillo-1.webp','2026/07/Miniatura-Aventura-Pro-Gris-Cemento-1.webp','2026/07/Miniatura-Aventura-Pro-Negro.webp'],
+['2026/09/venezolana-pro-pal-campo.webp','2026/09/VENEZOLANA-PRO-PAL-CAMPO-4X4-.webp','2026/07/Venezolana-Pro-Pal-Campo-Azul.webp','2026/07/Venezolana-Pro-Pal-Campo-Blanco.webp'],
+['2026/07/Venezolana-Pro-Pal-Campo-Rojo.webp','2026/07/Venezolana-Pro-Pal-Campo-Plata.webp','2026/07/DSC00854-scaled.webp','2026/09/Venezolana-Pro-PalCampo-Frontal-scaled.webp'],
+['2025/06/jac-tepuy-pro.png','2025/06/TEPUY_PRO_Blanca-scaled.png','2026/05/TEPUY-PRO.png','2024/09/Exteriores-de-js6-tepuy-de-jac-motors-venezuela-4.jpg'],
+['2026/06/GX7-1.png','2026/06/GX7.png','2026/06/rojo-01GX7-.png','2026/06/gx7-exteriores-scaled.png'],
+['2026/09/PORTADA-JAC-SABANETA.webp','2025/06/la-venezolana-pro-05.jpg']];
+const g=+(new URLSearchParams(location.search).get('g')||0);const W=document.getElementById('w');const out=[];let y=300;
+Promise.all(G[g].map(p=>new Promise(r=>{const i=new Image();i.onload=()=>r([p,i]);i.onerror=()=>r([p,null]);i.src=B+p}))).then(list=>{
+ for(const [p,i] of list){ if(!i){out.push({p,err:1});continue}
+  let w=i.naturalWidth,h=i.naturalHeight; if(w>1920){h=Math.round(h*1920/w);w=1920}
+  for(const bg of ['#000','#fff']){const d=document.createElement('div');d.className='b';d.style.cssText=`width:${w}px;height:${h}px;background:${bg}`;const c=i.cloneNode();c.width=w;c.height=h;d.appendChild(c);W.appendChild(d)}
+  out.push({p,y,w,h,nw:i.naturalWidth,nh:i.naturalHeight}); y+=2*h }
+ document.getElementById('log').textContent='DATA'+JSON.stringify(out)+'END';document.title='done';});
+</script></body></html>
