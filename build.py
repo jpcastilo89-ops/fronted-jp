@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""Genera las páginas de FACTU con cabecera y pie compartidos. Uso: python3 build.py"""
+import os
+
+BASE = "https://factu-web.onrender.com"
+V = "3"
+WA_SVG = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5Z"/></svg>'
+NAV = [("productos", "Productos"), ("proceso", "Proceso"), ("cobertura", "Cobertura"), ("pedido", "Pedido"), ("contacto", "Contacto")]
+
+
+def page(slug, title, desc, body, extra_js=""):
+    nav = "\n".join(
+        f'<a href="/{s}/"{" aria-current=\"page\"" if s == slug else ""}>{n}</a>' for s, n in NAV)
+    url = BASE + ("/" if slug == "inicio" else f"/{slug}/")
+    return f"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3f3f4">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{BASE}/assets/img/og.jpg">
+<link rel="icon" href="/assets/img/favicon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/styles.css?v={V}">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"LocalBusiness","name":"FACTU","description":"Distribuidora de carne en canal de vaca, toro y búfalo por lotes.","telephone":"+584125798469","address":{{"@type":"PostalAddress","addressLocality":"Caracas","addressCountry":"VE"}},"areaServed":"VE"}}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab">
+  <div class="cab__barra">
+    <a class="cab__logo" href="/" aria-label="FACTU, inicio"><img src="/assets/img/logo.webp" alt="FACTU" width="689" height="202"></a>
+    <nav class="cab__nav" id="menu" aria-label="Principal">
+{nav}
+    </nav>
+    <a class="btn btn--rojo cab__cta" data-wa href="#">Pedir lote <span class="mas" aria-hidden="true">+</span></a>
+    <button class="cab__menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
+  </div>
+</header>
+<main id="contenido">
+{body}
+</main>
+<footer class="pie">
+  <div class="pie__grid">
+    <h2>Carne en canal, bajo control total.</h2>
+    <nav aria-label="Pie">
+      <span class="mono">Páginas</span>
+      <a href="/">Inicio</a>
+{nav}
+    </nav>
+    <div>
+      <span class="mono">Contacto</span>
+      <a data-wa href="#" data-wa-txt>+58 412 579 8469</a>
+      <span>Caracas, Venezuela</span>
+      <span>RIF J407969005</span>
+      <p data-ig hidden><a href="#" target="_blank" rel="noopener"></a></p>
+    </div>
+  </div>
+  <p class="pie__marca" aria-hidden="true">FACTU<span>.</span></p>
+  <div class="pie__legal mono"><span>© <span data-anio></span> FACTU · Distribuidora de carne en canal</span><span>Propuesta de web · versión de muestra</span></div>
+</footer>
+<a class="wa-fija" data-wa href="#" aria-label="Escribir a FACTU por WhatsApp">{WA_SVG}</a>
+<script src="/assets/js/config.js?v={V}"></script>
+{extra_js}<script src="/assets/js/main.js?v={V}" defer></script>
+</body>
+</html>
+"""
+
+
+def banda(titulo, texto):
+    return f"""<section class="contenedor"><div class="banda rv">
+  <div><h2>{titulo}</h2><p>{texto}</p></div>
+  <div class="banda__acc"><a class="btn btn--rojo" data-wa href="#">{WA_SVG} Escribir por WhatsApp</a><a class="btn btn--claro" href="/pedido/">Armar mi lote <span class="mas">+</span></a></div>
+</div></section>"""
+
+
+def cab(etq, h1, p):
+    return f"""<section class="pag-cab"><p class="mono">{etq}</p><h1 class="rv-linea">{h1}</h1><p class="rv">{p}</p></section>"""
+
+
+INICIO = f"""
+<section class="hero">
+  <div class="hero__tarjeta">
+    <img src="/assets/img/flota.webp" alt="Flota de camiones refrigerados de FACTU" width="1099" height="729" fetchpriority="high">
+    <div class="hero__contenido">
+      <div>
+        <h1 class="rv-linea">Carne en canal,<br>bajo control total.</h1>
+        <p class="hero__sub rv">Vaca, toro y búfalo por lotes para carnicerías, frigoríficos y negocios. Desde Caracas a toda Venezuela, sin romper el frío.</p>
+        <div class="hero__acciones rv">
+          <a class="btn btn--rojo" data-wa href="#">{WA_SVG} Consulta pesos y disponibilidad</a>
+          <a class="btn btn--claro" href="/productos/">Ver productos <span class="mas">+</span></a>
+        </div>
+      </div>
+      <a class="vidrio rv" href="/proceso/">
+        <span class="vidrio__cab">Nuestro proceso <span aria-hidden="true">+</span></span>
+        <span class="vidrio__cuerpo"><img src="/assets/img/inspeccion.webp" alt="" width="470" height="338"><span class="mono" style="opacity:.7">Selección · Inspección · Despacho</span><p>Cada canal pasa por tres controles antes de llegar a ti.</p></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="bloque contenedor">
+  <div class="declaracion">
+    <p class="mono etiqueta">Quiénes somos</p>
+    <div>
+      <p class="grande rv">FACTU es tu aliado para abastecer el negocio. <span>Seleccionamos, inspeccionamos y despachamos carne en canal con flota refrigerada propia, para que recibas lo que pediste, cuando lo necesitas.</span></p>
+      <a class="btn btn--tinta rv" href="/proceso/">Así trabajamos <span class="mas">+</span></a>
+    </div>
+  </div>
+  <div class="datos">
+    <div class="rv"><strong>3 canales</strong><span>Vaca, toro y búfalo</span></div>
+    <div class="rv"><strong>Flota propia</strong><span>Camiones refrigerados</span></div>
+    <div class="rv"><strong>Nacional</strong><span>Despacho desde Caracas</span></div>
+  </div>
+</section>
+
+<section class="contenedor">
+  <p class="mono etiqueta">Explora</p>
+  <h2 class="rv-linea" style="font-size:clamp(2.2rem,4.6vw,4.2rem)">Todo lo que necesitas<br>para pedir con confianza.</h2>
+  <div class="tarjetas">
+    <a class="tarjeta rv" href="/productos/"><span class="tarjeta__foto"><img src="/assets/img/seleccion.webp" alt="" loading="lazy" width="470" height="339"></span>
+      <span class="tarjeta__pie"><span><span class="mono rojo">01</span><h3>Productos</h3><p>Canales de vaca, toro y búfalo.</p></span><span class="flecha" aria-hidden="true">→</span></span></a>
+    <a class="tarjeta rv" href="/proceso/"><span class="tarjeta__foto"><img src="/assets/img/inspeccion.webp" alt="" loading="lazy" width="470" height="338"></span>
+      <span class="tarjeta__pie"><span><span class="mono rojo">02</span><h3>Proceso</h3><p>Selección, inspección y despacho.</p></span><span class="flecha" aria-hidden="true">→</span></span></a>
+    <a class="tarjeta rv" href="/cobertura/"><span class="tarjeta__foto"><img src="/assets/img/despacho.webp" alt="" loading="lazy" width="470" height="342"></span>
+      <span class="tarjeta__pie"><span><span class="mono rojo">03</span><h3>Cobertura</h3><p>Rutas desde Caracas al país.</p></span><span class="flecha" aria-hidden="true">→</span></span></a>
+  </div>
+</section>
+
+<div class="bloque">{banda("Arma tu lote<br>en 20 segundos.", "Elige el canal, la cantidad y tu ciudad. Te respondemos por WhatsApp con pesos y disponibilidad.")}</div>
+"""
+
+def producto(n, nombre, img, w, h, texto, filas):
+    lis = "".join(f"<li><span>{a}</span><span>{b}</span></li>" for a, b in filas)
+    return f"""<article class="producto contenedor rv">
+  <div class="producto__foto"><img src="/assets/img/{img}.webp" alt="Canal de {nombre.lower()}" loading="lazy" width="{w}" height="{h}"></div>
+  <div>
+    <span class="mono producto__num">{n} / 03</span>
+    <h2>{nombre}</h2>
+    <p>{texto}</p>
+    <ul>{lis}</ul>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn btn--rojo" data-wa data-msg="Hola FACTU, quiero consultar pesos y disponibilidad de canal de {nombre.upper()}." href="#">Pedir {nombre.lower()} <span class="mas">+</span></a>
+      <a class="btn btn--linea" href="/pedido/?canal={nombre}">Añadir a mi lote</a>
+    </div>
+  </div>
+</article>"""
+
+PRODUCTOS = cab("Productos · 3 canales", "Un mismo estándar<br>en cada canal.", "Distribuimos carne en canal por lotes para negocios. Consulta pesos y disponibilidad de la semana por WhatsApp.") + f"""
+<section>
+{producto("01", "Vaca", "vaca", 556, 1131, "Canal de vaca seleccionada para carnicerías, frigoríficos y producción.", [("Formato", "Canal entera, por lotes"), ("Ideal para", "Carnicerías y frigoríficos"), ("Pesos", "Consultar disponibilidad")])}
+{producto("02", "Toro", "toro", 655, 1261, "Canal de toro con buen rendimiento para tus ventas de temporada.", [("Formato", "Canal entera, por lotes"), ("Ideal para", "Venta al detal y producción"), ("Pesos", "Consultar disponibilidad")])}
+{producto("03", "Búfalo", "bufalo", 520, 1041, "Canal de búfalo por lotes. Pregunta por la disponibilidad de la semana.", [("Formato", "Canal entera, por lotes"), ("Ideal para", "Negocios y producción"), ("Pesos", "Consultar disponibilidad")])}
+</section>
+<div class="bloque">{banda("¿Ya sabes lo<br>que necesitas?", "Arma tu lote y recibe respuesta con pesos y disponibilidad.")}</div>
+"""
+
+def paso_html(n, titulo, texto, img, w, h):
+    return f"""<article class="paso"><img class="paso__foto-movil" src="/assets/img/{img}.webp" alt="" loading="lazy" width="{w}" height="{h}">
+      <span class="paso__num">{n}</span><h2>{titulo}</h2><p>{texto}</p></article>"""
+
+PROCESO = cab("Proceso · Bajo control total", "Tres controles<br>antes de llegar a ti.", "Así operamos en FACTU: cada canal se selecciona, se inspecciona y se despacha refrigerada.") + f"""
+<section class="contenedor">
+  <div class="pasos">
+    <div class="pasos__fotos" aria-hidden="true">
+      <figure class="on"><img src="/assets/img/seleccion.webp" alt="" width="470" height="339"><figcaption class="mono">01 · Selección</figcaption></figure>
+      <figure><img src="/assets/img/inspeccion.webp" alt="" width="470" height="338"><figcaption class="mono">02 · Inspección</figcaption></figure>
+      <figure><img src="/assets/img/despacho.webp" alt="" width="470" height="342"><figcaption class="mono">03 · Despacho</figcaption></figure>
+    </div>
+    <div>
+      {paso_html("01", "Selección", "Elegimos cada canal en cámara antes de armar tu lote.", "seleccion", 470, 339)}
+      {paso_html("02", "Inspección", "Nuestro equipo revisa pieza por pieza antes de cargar.", "inspeccion", 470, 338)}
+      {paso_html("03", "Despacho", "Sale en camión refrigerado directo a tu negocio.", "despacho", 470, 342)}
+    </div>
+  </div>
+</section>
+<section class="bloque contenedor">
+  <div class="frio">
+    <div class="frio__foto rv"><img src="/assets/img/flota.webp" alt="Camiones refrigerados de FACTU" loading="lazy" width="1099" height="729"></div>
+    <div>
+      <p class="mono etiqueta">Flota propia</p>
+      <h2 class="rv-linea">Del frigorífico<br>a tu negocio,<br><span class="rojo">sin romper el frío.</span></h2>
+      <p class="rv">Nuestros camiones refrigerados mantienen la cadena de frío durante todo el trayecto.</p>
+      <div class="termo rv"><div class="termo__fila mono"><span>Cadena de frío</span><span data-termo-txt>Conectando…</span></div><div class="termo__tubo"><i></i></div></div>
+    </div>
+  </div>
+</section>
+{banda("Pide con la<br>tranquilidad del control.", "Escríbenos y te contamos el día de despacho para tu zona.")}
+"""
+
+COBERTURA = cab("Cobertura · Nacional", "Salimos de Caracas.<br>Llegamos a toda Venezuela.", "Despachamos a nivel nacional con flota refrigerada. Pregunta por la ruta y el día de entrega para tu ciudad.") + f"""
+<section class="contenedor">
+  <div class="cobertura">
+    <div>
+      <p class="mono etiqueta">Rutas de despacho</p>
+      <h2 class="rv-linea">Un mismo origen,<br>todo el país.</h2>
+      <ul class="ciudades mono" data-ciudades></ul>
+      <p class="nota">Ciudades de referencia. Confirma tu zona por WhatsApp.</p>
+    </div>
+    <div class="mapa-caja rv"><div class="mapa" data-mapa role="img" aria-label="Mapa de Venezuela con rutas de despacho desde Caracas"></div></div>
+  </div>
+</section>
+<div class="bloque">{banda("¿Tu ciudad<br>está en ruta?", "Escríbenos y te decimos el próximo despacho a tu zona.")}</div>
+"""
+
+PEDIDO = cab("Pedido · Arma tu lote", "Arma tu lote<br>en 20 segundos.", "Elige el canal, la cantidad y tu ciudad. Se abre WhatsApp con el mensaje ya escrito.") + """
+<section class="contenedor">
+  <div class="pedido">
+    <form class="form rv" data-pedido novalidate>
+      <fieldset><legend>¿Qué canal necesitas?</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="animal" value="Vaca" checked><span>Vaca</span></label>
+          <label><input type="checkbox" name="animal" value="Toro"><span>Toro</span></label>
+          <label><input type="checkbox" name="animal" value="Búfalo"><span>Búfalo</span></label>
+        </div></fieldset>
+      <fieldset><legend>¿Cuántas canales, aprox.?</legend>
+        <div class="contador"><button type="button" data-menos aria-label="Menos">−</button><output name="cantidad" data-cantidad>4</output><button type="button" data-mas aria-label="Más">+</button></div></fieldset>
+      <label class="campo"><span>Ciudad de entrega</span><input name="ciudad" placeholder="Ej.: Valencia" autocomplete="address-level2"></label>
+      <label class="campo"><span>Nombre del negocio (opcional)</span><input name="negocio" placeholder="Ej.: Carnicería El Llano" autocomplete="organization"></label>
+    </form>
+    <aside class="ticket rv" aria-live="polite">
+      <div class="ticket__cab mono"><span>Orden de consulta</span><span>FACTU</span></div>
+      <dl>
+        <div><dt class="mono">Canal</dt><dd data-t-animal>Vaca</dd></div>
+        <div><dt class="mono">Cantidad</dt><dd data-t-cant>4 canales</dd></div>
+        <div><dt class="mono">Destino</dt><dd data-t-ciudad>Por definir</dd></div>
+        <div><dt class="mono">Negocio</dt><dd data-t-negocio>—</dd></div>
+      </dl>
+      <a class="btn btn--rojo btn--ancho" data-enviar href="#">Enviar por WhatsApp <span class="mas">+</span></a>
+      <p class="ticket__nota mono">Se abre WhatsApp con el mensaje ya escrito</p>
+    </aside>
+  </div>
+</section>
+"""
+
+CONTACTO = cab("Contacto", "Tu aliado<br>confiable.", "Escríbenos por WhatsApp para pesos, disponibilidad y rutas de despacho.") + f"""
+<section class="contenedor">
+  <div class="contacto">
+    <a class="contacto__wa rv" data-wa href="#"><span class="mono">Escríbenos por WhatsApp</span><strong data-wa-txt>+58 412 579 8469</strong><span>Respuesta con pesos y disponibilidad →</span></a>
+    <div class="contacto__datos rv">
+      <p><span class="mono">Sede</span>Caracas, Venezuela</p>
+      <p><span class="mono">Cobertura</span>Despacho a toda Venezuela</p>
+      <p><span class="mono">RIF</span>J407969005</p>
+      <p data-ig hidden><span class="mono">Instagram</span><a href="#" target="_blank" rel="noopener"></a></p>
+    </div>
+  </div>
+</section>
+"""
+
+PAGES = [
+    ("inicio", "FACTU · Carne en canal bajo control total | Caracas, Venezuela", "FACTU distribuye carne en canal de vaca, toro y búfalo por lotes. Selección, inspección y despacho refrigerado desde Caracas a toda Venezuela.", INICIO, ""),
+    ("productos", "Productos · Canal de vaca, toro y búfalo | FACTU", "Carne en canal de vaca, toro y búfalo por lotes para carnicerías y frigoríficos. Consulta pesos y disponibilidad.", PRODUCTOS, ""),
+    ("proceso", "Proceso · Selección, inspección y despacho | FACTU", "Así operamos en FACTU: selección, inspección y despacho refrigerado con flota propia.", PROCESO, ""),
+    ("cobertura", "Cobertura · Despacho a toda Venezuela | FACTU", "Despacho refrigerado de carne en canal desde Caracas a toda Venezuela.", COBERTURA, '<script src="/assets/js/mapa-data.js"></script>\n'),
+    ("pedido", "Arma tu lote · Pedido por WhatsApp | FACTU", "Arma tu lote de carne en canal y envía la consulta por WhatsApp con el mensaje ya escrito.", PEDIDO, ""),
+    ("contacto", "Contacto · WhatsApp +58 412 579 8469 | FACTU", "Contacta con FACTU por WhatsApp. Sede en Caracas, despacho a toda Venezuela.", CONTACTO, ""),
+]
+
+for slug, title, desc, body, js in PAGES:
+    path = "index.html" if slug == "inicio" else f"{slug}/index.html"
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    open(path, "w", encoding="utf-8").write(page(slug, title, desc, body, js))
+    print("ok", path)
+
+open("404.html", "w", encoding="utf-8").write(page("404", "Página no encontrada | FACTU", "Esta página no existe.",
+    cab("Error 404", "Esta canal<br>no está en cámara.", "La página que buscas no existe.") +
+    '<section class="contenedor"><a class="btn btn--tinta" href="/">Volver al inicio <span class="mas">+</span></a></section>'))
+open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    "".join(f"  <url><loc>{BASE}{'/' if s == 'inicio' else '/' + s + '/'}</loc></url>\n" for s, *_ in PAGES) + "</urlset>\n")
+print("ok 404.html sitemap.xml")
