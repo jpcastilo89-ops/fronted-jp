@@ -95,28 +95,6 @@
     });
   }
 
-  /* Cursor propio */
-  if (matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce) {
-    var cur = document.createElement("div"); cur.className = "cursor"; cur.setAttribute("aria-hidden", "true");
-    cur.innerHTML = "<span>Ver</span>"; document.body.appendChild(cur);
-    var mx = -100, my = -100, cx = -100, cy = -100;
-    addEventListener("mousemove", function (e) { mx = e.clientX; my = e.clientY; cur.classList.add("activo"); }, { passive: true });
-    document.addEventListener("mouseleave", function () { cur.classList.remove("activo"); });
-    document.addEventListener("mouseover", function (e) {
-      var t = e.target;
-      var ver = t.closest(".tarjeta, .producto__foto, .frio__foto, .vidrio, .hero__tarjeta>img, .siguiente a");
-      cur.classList.toggle("ver", !!ver);
-      cur.classList.toggle("enlace", !ver && !!t.closest("a, button, label"));
-      cur.classList.toggle("oscuro", !ver && !!t.closest(".pie, .banda, .viaje__tarjeta, .ticket"));
-      $("span", cur).textContent = t.closest(".siguiente a") ? "Ir" : "Ver";
-    });
-    (function mover() {
-      cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2;
-      cur.style.transform = "translate3d(" + cx + "px," + cy + "px,0) translate(-50%,-50%)";
-      requestAnimationFrame(mover);
-    })();
-  }
-
   /* Recorrido del camión: el scroll lleva el despacho de Caracas a Maracaibo */
   var viaje = $("[data-viaje]");
   if (viaje) {

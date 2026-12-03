@@ -3,7 +3,7 @@
 import os
 
 BASE = "https://factu-web.onrender.com"
-V = "4"
+V = "5"
 WA_SVG = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5Z"/></svg>'
 ORDEN = ["inicio", "productos", "proceso", "cobertura", "pedido", "contacto"]
 NOMBRE = {"inicio": "Inicio", "productos": "Productos", "proceso": "Proceso", "cobertura": "Cobertura", "pedido": "Pedido", "contacto": "Contacto", "404": "FACTU"}
@@ -111,16 +111,11 @@ INICIO = f"""
     <div class="hero__contenido">
       <div>
         <h1 class="rv-linea letras">Carne en canal,<br>bajo control total.</h1>
-        <p class="hero__sub rv">Vaca, toro y búfalo por lotes para carnicerías, frigoríficos y negocios. Desde Caracas a toda Venezuela, sin romper el frío.</p>
+        <p class="hero__sub rv">Vaca, toro y búfalo por lotes. Desde Caracas a toda Venezuela.</p>
         <div class="hero__acciones rv">
           <a class="btn btn--rojo" data-wa href="#">{WA_SVG} Consulta pesos y disponibilidad</a>
-          <a class="btn btn--claro" href="/productos/">Ver productos <span class="mas">+</span></a>
         </div>
       </div>
-      <a class="vidrio rv" href="/proceso/">
-        <span class="vidrio__cab">Nuestro proceso <span aria-hidden="true">+</span></span>
-        <span class="vidrio__cuerpo"><img src="/assets/img/inspeccion.webp" alt="" width="470" height="338"><span class="mono" style="opacity:.7">Selección · Inspección · Despacho</span><p>Cada canal pasa por tres controles antes de llegar a ti.</p></span>
-      </a>
     </div>
   </div>
 </section>
@@ -129,14 +124,9 @@ INICIO = f"""
   <div class="declaracion">
     <p class="mono etiqueta">Quiénes somos</p>
     <div>
-      <p class="grande rv">FACTU es tu aliado para abastecer el negocio. <span>Seleccionamos, inspeccionamos y despachamos carne en canal con flota refrigerada propia, para que recibas lo que pediste, cuando lo necesitas.</span></p>
+      <p class="grande rv">Abastecemos tu negocio con carne en canal. <span>Seleccionada, inspeccionada y despachada en frío.</span></p>
       <a class="btn btn--tinta rv" href="/proceso/">Así trabajamos <span class="mas">+</span></a>
     </div>
-  </div>
-  <div class="datos">
-    <div class="rv"><strong>3 canales</strong><span>Vaca, toro y búfalo</span></div>
-    <div class="rv"><strong>Flota propia</strong><span>Camiones refrigerados</span></div>
-    <div class="rv"><strong>Nacional</strong><span>Despacho desde Caracas</span></div>
   </div>
 </section>
 
@@ -173,7 +163,6 @@ INICIO = f"""
   </div>
 </section>
 
-<div class="bloque">{banda("Arma tu lote<br>en 20 segundos.", "Elige el canal, la cantidad y tu ciudad. Te respondemos por WhatsApp con pesos y disponibilidad.")}</div>
 """
 
 def producto(n, nombre, img, w, h, texto, filas):
