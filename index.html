@@ -52,7 +52,7 @@
     <p class="hero__eyebrow mono" data-reveal-line><span>Distribuidora · Caracas → toda Venezuela</span></p>
     <h1 class="hero__titulo">
       <span class="hero__palabra hero__palabra--a"><span>Carne</span></span>
-      <span class="hero__ventana"><img src="assets/img/flota.webp" alt="Flota de camiones refrigerados de FACTU" width="1099" height="729" fetchpriority="high"></span>
+      <span class="hero__ventana"><span class="hero__fig mono">Fig. 01 — Flota FACTU</span><img src="assets/img/flota.webp" alt="Flota de camiones refrigerados de FACTU" width="1099" height="729" fetchpriority="high"></span>
       <span class="hero__palabra hero__palabra--b"><span>en canal</span></span>
     </h1>
     <div class="hero__pie">
@@ -62,7 +62,8 @@
         <a class="btn btn--linea" href="#productos">Ver productos</a>
       </div>
     </div>
-    <div class="hero__scroll mono" aria-hidden="true"><i></i>Desliza para entrar</div>
+    <ul class="hero__meta mono" aria-label="Datos clave"><li><span>01</span>Vaca · Toro · Búfalo</li><li><span>02</span>Flota refrigerada propia</li><li><span>03</span>Caracas → toda Venezuela</li></ul>
+    <div class="hero__scroll mono" aria-hidden="true"><i></i>Desliza</div>
   </div>
 </section>
 
@@ -74,6 +75,7 @@
   </div>
   <div class="paneles" data-paneles>
     <article class="panel is-open" tabindex="0">
+      <div class="panel__fondo" style="background-image:url(assets/img/vaca.webp)" aria-hidden="true"></div>
       <img src="assets/img/vaca.webp" alt="Canales de vaca colgadas en cámara" loading="lazy" width="556" height="1131">
       <div class="panel__info">
         <span class="panel__num mono">01</span>
@@ -83,6 +85,7 @@
       </div>
     </article>
     <article class="panel" tabindex="0">
+      <div class="panel__fondo" style="background-image:url(assets/img/toro.webp)" aria-hidden="true"></div>
       <img src="assets/img/toro.webp" alt="Canales de toro colgadas" loading="lazy" width="655" height="1261">
       <div class="panel__info">
         <span class="panel__num mono">02</span>
@@ -92,7 +95,8 @@
       </div>
     </article>
     <article class="panel" tabindex="0">
-      <img src="assets/img/bufalo.webp" alt="Canal colgada lista para despacho" loading="lazy" width="277" height="1458">
+      <div class="panel__fondo" style="background-image:url(assets/img/bufalo.webp)" aria-hidden="true"></div>
+      <img src="assets/img/bufalo.webp" alt="Canal colgada lista para despacho" loading="lazy" width="521" height="1042">
       <div class="panel__info">
         <span class="panel__num mono">03</span>
         <h3 class="panel__nombre">Búfalo</h3>
@@ -134,6 +138,7 @@
   <div class="frio__media" data-frio>
     <img src="assets/img/flota.webp" alt="Camiones refrigerados FACTU con equipo de frío" loading="lazy" width="1099" height="729">
     <div class="frio__vaho" aria-hidden="true"></div>
+    <span class="frio__fig mono">Fig. 04 — Unidades refrigeradas</span>
   </div>
   <div class="frio__texto">
     <p class="mono etiqueta etiqueta--hielo">04 · Flota propia</p>

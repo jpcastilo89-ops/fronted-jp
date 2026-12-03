@@ -252,3 +252,67 @@ legend,.campo>span{display:block;font-weight:700;margin-bottom:12px}
   .foto{clip-path:none;opacity:0}.foto.is-activa{opacity:1}
   .frio__vaho{display:none}
 }
+
+/* ===================== Premium v2 ===================== */
+/* Grano de película sutil sobre todo */
+body::after{content:"";position:fixed;inset:0;z-index:140;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{color:#e7eaeb}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em}
+.titulo-xl{font-size:clamp(2.4rem,6vw,6.2rem)}
+.etiqueta{margin-bottom:1.8rem}
+p{font-weight:350}
+
+/* Hero: foto a su tamaño real, enmarcada */
+.hero{background:radial-gradient(90% 70% at 50% 100%,#2a0709 0%,var(--negro) 62%)}
+.hero__pin{grid-template-rows:auto 1fr auto auto;padding-bottom:28px}
+.hero__titulo{font-size:clamp(3.4rem,10.5vw,12rem);font-weight:700}
+.hero__ventana{width:clamp(240px,28vw,500px);aspect-ratio:1099/729;border-radius:6px;background:#111;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.hero__ventana img{transform:none;object-position:50% 50%}
+.hero__fig{position:absolute;left:0;top:calc(100% + 12px);white-space:nowrap;color:var(--gris);font-size:.62rem;z-index:3}
+.hero__palabra--b{color:var(--hielo);-webkit-text-stroke:0}
+.hero__palabra--b>span{background:linear-gradient(180deg,#fff 0%,#ff2a31 0%);-webkit-background-clip:text;background-clip:text;color:transparent;background-image:linear-gradient(180deg,var(--rojo),#b30e15)}
+.hero__meta{list-style:none;margin:26px 0 0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.1);display:grid;grid-template-columns:repeat(3,1fr);gap:16px;color:var(--hielo-2)}
+.hero__meta li{display:flex;gap:12px;align-items:baseline}
+.hero__meta span{color:var(--rojo)}
+.hero__scroll{bottom:auto;top:50%;left:auto;right:var(--pad);transform:none;writing-mode:vertical-rl}
+.hero__scroll i{order:2}
+@media (max-width:820px){
+  .hero__ventana{width:min(86vw,420px);aspect-ratio:1099/729}
+  .hero__fig{display:none}
+  .hero__meta{grid-template-columns:1fr;gap:8px}
+}
+
+/* Productos: foto entera sobre fondo difuminado de sí misma */
+.paneles{height:min(74vh,680px);gap:10px}
+.panel{border-radius:6px;background:#0f0f10;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+.panel.is-open{flex:2.2}
+.panel__fondo{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(40px) saturate(.7) brightness(.35);transform:scale(1.1)}
+.panel img{inset:24px 24px auto 24px;width:calc(100% - 48px);height:calc(100% - 190px);object-fit:contain;object-position:center top;filter:grayscale(1) brightness(.5);transform:none}
+.panel.is-open img{filter:none;transform:none}
+.panel::after{background:linear-gradient(180deg,transparent 55%,rgba(11,11,12,.92))}
+.panel__nombre{font-weight:700}
+@media (max-width:820px){
+  .panel,.panel.is-open{height:72vh}
+  .panel img{filter:none;height:calc(100% - 200px)}
+}
+
+/* Proceso: fotos a escala real */
+.proceso__der{aspect-ratio:470/339;max-width:620px;width:100%;justify-self:end;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.18)}
+.foto img{transform:scale(1.04)}
+.proceso__titulo{font-weight:700}
+.proceso__num{font-weight:700}
+
+/* Frío: panorámica enmarcada, no a pantalla completa */
+.frio{grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(80px,10vw,140px) var(--pad);min-height:auto}
+.frio__media{aspect-ratio:1099/729;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 40px 120px rgba(0,0,0,.5)}
+.frio__texto{padding:0}
+.frio__fig{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(11,11,12,.7);padding:6px 10px;border-radius:4px;font-size:.62rem;color:var(--hielo-2)}
+@media (max-width:820px){.frio{grid-template-columns:1fr}.frio__media{min-height:0}}
+
+/* Detalles finos */
+.btn{font-weight:600;letter-spacing:.01em}
+.cierre__wa{border-radius:6px}
+.ticket{border-radius:6px}
+.cinta__pista{font-weight:700}
+.mapa .p{fill:#2e2f33}

@@ -162,8 +162,8 @@
   }
   tl.from(".hero__palabra>span", { yPercent: 110, duration: 1.2, stagger: .1 }, intro.classList.contains("is-fuera") ? 0 : "-=.6")
     .from(".hero__ventana", { clipPath: "inset(50% 0 50% 0)", duration: 1.3, ease: "expo.inOut" }, "<")
-    .from(".hero__ventana img", { scale: 1.5, duration: 1.6 }, "<")
-    .from(".hero__eyebrow, .hero__pie, .hero__scroll, .nav", { opacity: 0, y: 20, duration: .9, stagger: .08 }, "-=.9");
+    .from(".hero__ventana img", { scale: 1.12, duration: 1.6 }, "<")
+    .from(".hero__eyebrow, .hero__pie, .hero__meta, .hero__scroll, .nav, .hero__fig", { opacity: 0, y: 20, duration: .9, stagger: .08 }, "-=.9");
 
   /* Red de seguridad: si el navegador congela la animación, mostrar todo igual */
   setTimeout(function () { if (tl.progress() < 1) { tl.progress(1); intro.classList.add("is-fuera"); } }, 4500);
@@ -172,12 +172,11 @@
   mm.add("(min-width: 821px)", function () {
     /* Hero: la ventana crece hasta llenar la pantalla y el camión avanza */
     var v = $(".hero__ventana");
-    gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "+=130%", scrub: .8, pin: ".hero__pin", invalidateOnRefresh: true } })
+    gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "+=90%", scrub: .8, pin: ".hero__pin", invalidateOnRefresh: true } })
       .to(".hero__palabra--a", { xPercent: -60, opacity: 0, ease: "none" }, 0)
       .to(".hero__palabra--b", { xPercent: 60, opacity: 0, ease: "none" }, 0)
-      .to(".hero__eyebrow, .hero__pie, .hero__scroll", { opacity: 0, y: -30, ease: "none", duration: .4 }, 0)
-      .to(v, { scale: function () { var r = v.getBoundingClientRect(); return Math.max(innerWidth / r.width, innerHeight / r.height) * 1.02; }, borderRadius: 0, ease: "power2.inOut" }, 0)
-      .to(".hero__ventana img", { scale: 1, xPercent: 8, ease: "none" }, 0);
+      .to(".hero__eyebrow, .hero__pie, .hero__meta, .hero__scroll, .hero__fig", { opacity: 0, y: -30, ease: "none", duration: .4 }, 0)
+      .to(v, { scale: 1.55, ease: "power2.inOut" }, 0);
 
     /* Proceso: escena fija, tres pasos */
     ScrollTrigger.create({ trigger: ".proceso", start: "top top", end: "+=220%", pin: ".proceso__pin", scrub: true,
@@ -187,7 +186,7 @@
     gsap.from(".panel", { y: 80, opacity: 0, duration: 1.1, stagger: .12, ease: "expo.out", scrollTrigger: { trigger: ".paneles", start: "top 80%" } });
   });
   mm.add("(max-width: 820px)", function () {
-    gsap.to(".hero__ventana img", { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(".hero__ventana", { yPercent: 6, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
     var i = 0, id = null;
     ScrollTrigger.create({ trigger: ".proceso", start: "top 60%", end: "bottom 20%",
       onToggle: function (s) { clearInterval(id); if (s.isActive) id = setInterval(function () { i = (i + 1) % 3; paso(i); }, 2600); } });
@@ -196,7 +195,7 @@
 
   /* Frío: la imagen se abre como una persiana */
   gsap.from(".frio__media", { clipPath: "inset(0 100% 0 0)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: ".frio", start: "top 70%" } });
-  gsap.fromTo(".frio__media img", { scale: 1.25 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".frio", start: "top bottom", end: "bottom top", scrub: true } });
+  gsap.fromTo(".frio__media img", { scale: 1.06 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".frio", start: "top bottom", end: "bottom top", scrub: true } });
 
   /* Cinta del cierre se mueve con el scroll */
   gsap.fromTo("[data-cinta]", { xPercent: 0 }, { xPercent: -45, ease: "none", scrollTrigger: { trigger: ".cierre", start: "top bottom", end: "bottom bottom", scrub: .6 } });
