@@ -19,7 +19,6 @@ window.JAC_CONFIG = {
   mapsEmbed: 'https://www.google.com/maps?q=JAC+Express+Sabaneta,+Carora,+Lara,+Venezuela&output=embed',
   rif: 'J-307623934',
   coords: { lat: 10.1722, lon: -70.0811 }, // Carora (para el clima en vivo)
-  cuotaArranque: 999,
 
   modelos: [
     {
