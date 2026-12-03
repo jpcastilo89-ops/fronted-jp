@@ -3,7 +3,7 @@
 import os
 
 BASE = "https://factu-web.onrender.com"
-V = "5"
+V = "6"
 WA_SVG = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5Z"/></svg>'
 ORDEN = ["inicio", "productos", "proceso", "cobertura", "pedido", "contacto"]
 NOMBRE = {"inicio": "Inicio", "productos": "Productos", "proceso": "Proceso", "cobertura": "Cobertura", "pedido": "Pedido", "contacto": "Contacto", "404": "FACTU"}
@@ -95,7 +95,7 @@ def siguiente(slug):
 def banda(titulo, texto):
     return f"""<section class="contenedor"><div class="banda rv">
   <div><h2>{titulo}</h2><p>{texto}</p></div>
-  <div class="banda__acc"><a class="btn btn--rojo" data-wa href="#">{WA_SVG} Escribir por WhatsApp</a><a class="btn btn--claro" href="/pedido/">Armar mi lote <span class="mas">+</span></a></div>
+  <div class="banda__acc"><a class="btn btn--rojo" data-wa href="#">{WA_SVG} Escribir por WhatsApp</a><a class="btn btn--claro" href="/pedido/">Calcular mi lote <span class="mas">+</span></a></div>
 </div></section>"""
 
 
@@ -151,6 +151,14 @@ INICIO = f"""
 </section>
 
 <section class="contenedor">
+  <a class="aviso-plan rv" href="/pedido/">
+    <span class="mono rojo">Planificador de lote</span>
+    <span class="aviso-plan__txt">¿No sabes cuántas canales pedir? <span>Dinos cuánto vendes y te lo calculamos.</span></span>
+    <span class="btn btn--rojo">Calcular mi lote <span class="mas">+</span></span>
+  </a>
+</section>
+
+<section class="bloque contenedor">
   <p class="mono etiqueta">Explora</p>
   <h2 class="rv-linea" style="font-size:clamp(2.2rem,4.6vw,4.2rem)">Todo lo que necesitas<br>para pedir con confianza.</h2>
   <div class="tarjetas">
@@ -176,7 +184,7 @@ def producto(n, nombre, img, w, h, texto, filas):
     <ul>{lis}</ul>
     <div style="display:flex;flex-wrap:wrap;gap:10px">
       <a class="btn btn--rojo" data-wa data-msg="Hola FACTU, quiero consultar pesos y disponibilidad de canal de {nombre.upper()}." href="#">Pedir {nombre.lower()} <span class="mas">+</span></a>
-      <a class="btn btn--linea" href="/pedido/?canal={nombre}">Añadir a mi lote</a>
+      <a class="btn btn--linea" href="/pedido/?canal={nombre}">Calcular mi lote</a>
     </div>
   </div>
 </article>"""
@@ -238,31 +246,51 @@ COBERTURA = cab("Cobertura · Nacional", "Salimos de Caracas.<br>Llegamos a toda
 <div class="bloque">{banda("¿Tu ciudad<br>está en ruta?", "Escríbenos y te decimos el próximo despacho a tu zona.")}</div>
 """
 
-PEDIDO = cab("Pedido · Arma tu lote", "Arma tu lote<br>en 20 segundos.", "Elige el canal, la cantidad y tu ciudad. Se abre WhatsApp con el mensaje ya escrito.", 5) + """
+PEDIDO = cab("Pedido · Planificador de lote", "¿Cuántas canales<br>necesitas?", "Dinos cuánto vendes y te armamos el lote ideal. Luego lo envías por WhatsApp con un toque.", 5) + """
 <section class="contenedor">
-  <div class="pedido">
-    <form class="form rv" data-pedido novalidate>
-      <fieldset><legend>¿Qué canal necesitas?</legend>
+  <div class="plan" data-plan>
+    <form class="form plan__form rv" novalidate onsubmit="return false">
+      <fieldset><legend><span class="mono rojo">01</span> Tu negocio</legend>
+        <div class="chips">
+          <label><input type="radio" name="negocio" value="Carnicería" checked><span>Carnicería</span></label>
+          <label><input type="radio" name="negocio" value="Frigorífico"><span>Frigorífico</span></label>
+          <label><input type="radio" name="negocio" value="Supermercado"><span>Supermercado</span></label>
+          <label><input type="radio" name="negocio" value="Restaurante"><span>Restaurante</span></label>
+        </div></fieldset>
+      <fieldset><legend><span class="mono rojo">02</span> ¿Cuánta carne vendes por semana?</legend>
+        <div class="plan__kg"><output data-p-kg>400</output><span>kg / semana</span></div>
+        <input class="plan__rango" type="range" name="kg" min="50" max="3000" step="50" value="400" aria-label="Kilos de carne que vendes por semana">
+        <div class="plan__marcas mono"><span>50 kg</span><span>3.000 kg</span></div></fieldset>
+      <fieldset><legend><span class="mono rojo">03</span> ¿Qué canales trabajas?</legend>
         <div class="chips">
           <label><input type="checkbox" name="animal" value="Vaca" checked><span>Vaca</span></label>
           <label><input type="checkbox" name="animal" value="Toro"><span>Toro</span></label>
           <label><input type="checkbox" name="animal" value="Búfalo"><span>Búfalo</span></label>
         </div></fieldset>
-      <fieldset><legend>¿Cuántas canales, aprox.?</legend>
-        <div class="contador"><button type="button" data-menos aria-label="Menos">−</button><output name="cantidad" data-cantidad>4</output><button type="button" data-mas aria-label="Más">+</button></div></fieldset>
-      <label class="campo"><span>Ciudad de entrega</span><input name="ciudad" placeholder="Ej.: Valencia" autocomplete="address-level2"></label>
-      <label class="campo"><span>Nombre del negocio (opcional)</span><input name="negocio" placeholder="Ej.: Carnicería El Llano" autocomplete="organization"></label>
+      <fieldset><legend><span class="mono rojo">04</span> ¿Cada cuánto quieres recibir?</legend>
+        <div class="chips">
+          <label><input type="radio" name="frecuencia" value="1" checked><span>Cada semana</span></label>
+          <label><input type="radio" name="frecuencia" value="2"><span>Cada 15 días</span></label>
+        </div></fieldset>
+      <label class="campo"><span><span class="mono rojo">05</span> Ciudad de entrega</span><input name="ciudad" list="ciudades-lista" placeholder="Ej.: Valencia" autocomplete="address-level2"></label>
+      <datalist id="ciudades-lista"><option value="Caracas"><option value="Valencia"><option value="Maracay"><option value="Barquisimeto"><option value="Maracaibo"><option value="Barcelona"><option value="Puerto La Cruz"><option value="Maturín"><option value="Ciudad Guayana"><option value="Mérida"><option value="San Cristóbal"><option value="Barinas"></datalist>
+      <label class="plan__fijo"><input type="checkbox" name="fijo"><span><strong>Quiero un pedido fijo</strong> FACTU me reserva el lote en cada despacho.</span></label>
     </form>
-    <aside class="ticket rv" aria-live="polite">
-      <div class="ticket__cab mono"><span>Orden de consulta</span><span>FACTU</span></div>
-      <dl>
-        <div><dt class="mono">Canal</dt><dd data-t-animal>Vaca</dd></div>
-        <div><dt class="mono">Cantidad</dt><dd data-t-cant>4 canales</dd></div>
-        <div><dt class="mono">Destino</dt><dd data-t-ciudad>Por definir</dd></div>
-        <div><dt class="mono">Negocio</dt><dd data-t-negocio>—</dd></div>
-      </dl>
-      <a class="btn btn--rojo btn--ancho" data-enviar href="#">Enviar por WhatsApp <span class="mas">+</span></a>
-      <p class="ticket__nota mono">Se abre WhatsApp con el mensaje ya escrito</p>
+
+    <aside class="camara" aria-live="polite">
+      <div class="camara__cab mono"><span>Cámara de frío · tu lote</span><span class="camara__temp">2 °C</span></div>
+      <div class="camara__riel" data-p-riel aria-hidden="true"></div>
+      <div class="camara__res">
+        <p class="camara__total"><strong data-p-total>2</strong> <span data-p-total-txt>canales por despacho</span></p>
+        <p class="camara__mix mono" data-p-mix>2 vaca</p>
+        <dl class="camara__datos">
+          <div><dt class="mono">Peso en canal</dt><dd data-p-canal>≈ 460 kg</dd></div>
+          <div><dt class="mono">Carne aprovechable</dt><dd data-p-util>≈ 320 kg</dd></div>
+          <div><dt class="mono">Te cubre</dt><dd data-p-cubre>1 semana</dd></div>
+        </dl>
+        <a class="btn btn--rojo btn--ancho" data-p-enviar href="#">Pedir este lote por WhatsApp <span class="mas">+</span></a>
+        <p class="camara__nota">Cálculo orientativo con pesos de referencia por canal (vaca 230 kg, toro 300 kg, búfalo 260 kg) y un 70 % de carne aprovechable. FACTU te confirma pesos reales y disponibilidad.</p>
+      </div>
     </aside>
   </div>
 </section>
@@ -287,7 +315,7 @@ PAGES = [
     ("productos", "Productos · Canal de vaca, toro y búfalo | FACTU", "Carne en canal de vaca, toro y búfalo por lotes para carnicerías y frigoríficos. Consulta pesos y disponibilidad.", PRODUCTOS, ""),
     ("proceso", "Proceso · Selección, inspección y despacho | FACTU", "Así operamos en FACTU: selección, inspección y despacho refrigerado con flota propia.", PROCESO, ""),
     ("cobertura", "Cobertura · Despacho a toda Venezuela | FACTU", "Despacho refrigerado de carne en canal desde Caracas a toda Venezuela.", COBERTURA, '<script src="/assets/js/mapa-data.js"></script>\n'),
-    ("pedido", "Arma tu lote · Pedido por WhatsApp | FACTU", "Arma tu lote de carne en canal y envía la consulta por WhatsApp con el mensaje ya escrito.", PEDIDO, ""),
+    ("pedido", "Planificador de lote · ¿Cuántas canales necesitas? | FACTU", "Calcula cuántas canales de vaca, toro o búfalo necesita tu negocio según lo que vendes, y pide el lote por WhatsApp.", PEDIDO, ""),
     ("contacto", "Contacto · WhatsApp +58 412 579 8469 | FACTU", "Contacta con FACTU por WhatsApp. Sede en Caracas, despacho a toda Venezuela.", CONTACTO, ""),
 ]
 

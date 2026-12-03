@@ -175,27 +175,70 @@
     }, { threshold: 0.3 }).observe(mapa);
   }
 
-  /* Pedido */
-  var form = $("[data-pedido]");
-  if (form) {
-    var cant = 4, out = $("[data-cantidad]");
-    var flash = function (el, v) { if (el.textContent !== v) { el.textContent = v; el.classList.add("flash"); setTimeout(function () { el.classList.remove("flash"); }, 450); } };
-    var ticket = function () {
-      var an = $$('input[name="animal"]:checked', form).map(function (i) { return i.value; });
-      var animal = an.length ? an.join(" + ") : "Por definir", ciudad = form.ciudad.value.trim(), negocio = form.negocio.value.trim();
-      var txtCant = cant + (cant === 1 ? " canal" : " canales");
-      flash($("[data-t-animal]"), animal); flash($("[data-t-cant]"), txtCant);
-      flash($("[data-t-ciudad]"), ciudad || "Por definir"); flash($("[data-t-negocio]"), negocio || "—");
-      out.textContent = cant;
-      var msg = "Hola FACTU, quiero armar un lote:\n• Canal: " + animal + "\n• Cantidad aprox.: " + txtCant +
-        "\n• Entrega en: " + (ciudad || "por definir") + (negocio ? "\n• Negocio: " + negocio : "") + "\n¿Me pasan pesos y disponibilidad?";
-      var b = $("[data-enviar]"); b.href = wa(msg); b.target = "_blank"; b.rel = "noopener";
+  /* Planificador de lote: consumo semanal → canales recomendadas */
+  var plan = $("[data-plan]");
+  if (plan) {
+    var REF = { "Vaca": 230, "Toro": 300, "Búfalo": 260 }, UTIL = 0.7;
+    var COLOR = { "Vaca": "#e0545a", "Toro": "#a3161c", "Búfalo": "#8c5a5c" };
+    var f = $("form", plan), riel = $("[data-p-riel]"), rango = f.kg, previo = [];
+    var canalSVG = function (c) {
+      return '<svg viewBox="0 0 40 120"><path d="M20 -14V8" stroke="#a3a6ab" stroke-width="2"/><path d="M14 2a6 6 0 0 1 12 0" fill="none" stroke="#a3a6ab" stroke-width="2"/>' +
+        '<path d="M20 9C31 12 35 32 33 52c-1 20-5 40-11 58-1.5 5-6.5 5-8 0C8 92 5 70 7 48 9 28 11 12 20 9Z" fill="' + c + '"/>' +
+        '<path d="M14 24c4 10 4 26 1 40M24 30c-2 14 0 30 3 42" stroke="#f6d3cf" stroke-opacity=".55" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+        '<path d="M20 9C31 12 35 32 33 52" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none"/></svg>';
     };
-    form.addEventListener("input", ticket); form.addEventListener("change", ticket);
-    $("[data-mas]").addEventListener("click", function () { cant = Math.min(99, cant + 1); ticket(); });
-    $("[data-menos]").addEventListener("click", function () { cant = Math.max(1, cant - 1); ticket(); });
+    var calc = function () {
+      var kg = +rango.value, frec = +$('input[name="frecuencia"]:checked', f).value;
+      var an = $$('input[name="animal"]:checked', f).map(function (i) { return i.value; });
+      if (!an.length) { an = ["Vaca"]; $('input[value="Vaca"]', f).checked = true; }
+      var util = kg * frec, canalKg = util / UTIL, cada = canalKg / an.length, lista = [], total = 0, pesoTotal = 0, mix = [];
+      an.forEach(function (a) {
+        var n = Math.max(1, Math.round(cada / REF[a]));
+        total += n; pesoTotal += n * REF[a]; mix.push(n + " " + a.toLowerCase());
+        for (var i = 0; i < n; i++) lista.push(a);
+      });
+      return { kg: kg, frec: frec, an: an, total: total, peso: pesoTotal, util: Math.round(pesoTotal * UTIL), mix: mix, lista: lista,
+        negocio: $('input[name="negocio"]:checked', f).value, ciudad: f.ciudad.value.trim(), fijo: f.fijo.checked };
+    };
+    var fmt = function (n) { return n.toLocaleString("es-VE"); };
+    var pintarRiel = function (lista) {
+      var cabe = Math.max(4, Math.floor((riel.clientWidth - 30) / ((innerWidth <= 900 ? 28 : 34) + 6)));
+      var MAXV = Math.min(14, cabe), vis = lista.slice(0, MAXV), hijos = $$(".canal", riel);
+      vis.forEach(function (a, i) {
+        var el = hijos[i];
+        if (el && el.getAttribute("data-a") === a) { el.classList.remove("leve"); void el.offsetWidth; el.classList.add("leve"); return; }
+        var nuevo = document.createElement("div"); nuevo.className = "canal"; nuevo.setAttribute("data-a", a);
+        nuevo.style.animationDelay = (Math.max(0, i - previo.length) * 0.06) + "s";
+        nuevo.innerHTML = canalSVG(COLOR[a]) + "<small>" + a + "</small>";
+        if (el) riel.replaceChild(nuevo, el); else riel.insertBefore(nuevo, $(".camara__mas", riel));
+      });
+      hijos.slice(vis.length).forEach(function (el) { el.classList.add("sale"); setTimeout(function () { el.remove(); }, 340); });
+      var mas = $(".camara__mas", riel);
+      if (lista.length > MAXV) { if (!mas) { mas = document.createElement("span"); mas.className = "camara__mas"; riel.appendChild(mas); } mas.textContent = "+" + (lista.length - MAXV); }
+      else if (mas) mas.remove();
+      previo = vis;
+    };
+    var actualizar = function () {
+      var r = calc();
+      $("[data-p-kg]").textContent = fmt(r.kg);
+      rango.style.setProperty("--v", ((r.kg - rango.min) / (rango.max - rango.min) * 100) + "%");
+      $("[data-p-total]").textContent = r.total;
+      $("[data-p-total-txt]").textContent = (r.total === 1 ? "canal" : "canales") + " por despacho";
+      $("[data-p-mix]").textContent = r.mix.join(" · ");
+      $("[data-p-canal]").textContent = "≈ " + fmt(r.peso) + " kg";
+      $("[data-p-util]").textContent = "≈ " + fmt(r.util) + " kg";
+      $("[data-p-cubre]").textContent = r.frec === 1 ? "1 semana" : "2 semanas";
+      pintarRiel(r.lista);
+      var msg = "Hola FACTU, usé el planificador de su web:\n• Negocio: " + r.negocio + "\n• Vendo aprox. " + fmt(r.kg) + " kg de carne por semana" +
+        "\n• Lote sugerido: " + r.mix.join(" + ") + " (≈ " + fmt(r.peso) + " kg en canal)" +
+        "\n• Frecuencia: " + (r.frec === 1 ? "cada semana" : "cada 15 días") +
+        "\n• Entrega en: " + (r.ciudad || "por definir") +
+        (r.fijo ? "\n• Me interesa un pedido fijo" : "") + "\n¿Me confirman pesos, precio y disponibilidad?";
+      var b = $("[data-p-enviar]"); b.href = wa(msg); b.target = "_blank"; b.rel = "noopener";
+    };
     var pre = new URLSearchParams(location.search).get("canal");
-    if (pre) $$('input[name="animal"]', form).forEach(function (i) { i.checked = i.value.toLowerCase() === pre.toLowerCase(); });
-    ticket();
+    if (pre) $$('input[name="animal"]', f).forEach(function (i) { i.checked = i.value.toLowerCase() === pre.toLowerCase(); });
+    f.addEventListener("input", actualizar); f.addEventListener("change", actualizar);
+    actualizar();
   }
 })();
