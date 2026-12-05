@@ -12,35 +12,35 @@
 <link rel="apple-touch-icon" href="assets/img/favicon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_VE">
-<meta property="og:title" content="JAC Express Sabaneta · Concesionario oficial JAC en Carora">
+<meta property="og:title" content="JAC Express Sabaneta · Concesionario oficial JAC en Carora, Lara">
 <meta property="og:description" content="La marca número uno de Venezuela, ahora en Carora. Gama 0 km, Compra Directa y taller en la sede.">
 <meta property="og:image" content="https://jac-express-sabaneta.onrender.com/assets/img/og.jpg?v=2">
 <meta property="og:url" content="https://jac-express-sabaneta.onrender.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/scenes/titanio-lago-1920.webp">
-<link rel="stylesheet" href="assets/css/main.css?v=4">
+<link rel="stylesheet" href="assets/css/main.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoDealer","name":"JAC Express Sabaneta","description":"Concesionario autorizado de JAC Motors Venezuela en Carora, estado Lara.","brand":{"@type":"Brand","name":"JAC Motors"},"address":{"@type":"PostalAddress","streetAddress":"Sector Sabaneta","addressLocality":"Carora","addressRegion":"Lara","addressCountry":"VE"},"geo":{"@type":"GeoCoordinates","latitude":10.1722,"longitude":-70.0811},"telephone":"+58 424 595 1236","sameAs":["https://www.instagram.com/jacexpress.sabaneta"],"image":"https://jac-express-sabaneta.onrender.com/assets/img/og.jpg?v=2","url":"https://jac-express-sabaneta.onrender.com/"}
 </script>
-</head>
-<body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<!-- ===== Navegación ===== -->
+</head>
+<body data-page="inicio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="curtain" aria-hidden="true"><img src="assets/img/logo-circulo.png" width="56" height="56" alt=""></div>
 <header class="nav" id="top">
   <div class="nav__in">
-    <a class="nav__brand" href="#inicio" aria-label="JAC Express Sabaneta, inicio">
+    <a class="nav__brand" href="./" aria-label="JAC Express Sabaneta, inicio">
       <img src="assets/img/logo-circulo.png" width="34" height="34" alt="">
       <span>JAC Express <em>Sabaneta</em></span>
     </a>
     <nav class="nav__links" aria-label="Principal">
-      <a href="#modelos">Modelos</a>
-      <a href="#configurador">Configurador</a>
-      <a href="#compra-directa">Compra Directa</a>
-      <a href="#posventa">Posventa</a>
-      <a href="#visitanos">Visítanos</a>
+      <a href="modelos.html">Modelos</a>
+      <a href="configurador.html">Configurador</a>
+      <a href="compra-directa.html">Compra Directa</a>
+      <a href="posventa.html">Posventa</a>
+      <a href="visitanos.html">Visítanos</a>
     </nav>
     <div class="nav__right">
       <span class="nav__weather" data-weather hidden>Carora <b data-temp>--</b>°</span>
@@ -52,12 +52,12 @@
 
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" hidden data-menu>
   <nav class="menu__links" aria-label="Menú móvil">
-    <a href="#modelos" data-close>Modelos</a>
-    <a href="#configurador" data-close>Configurador</a>
-    <a href="#compra-directa" data-close>Compra Directa</a>
-    <a href="#lara" data-close>Hecho para Lara</a>
-    <a href="#posventa" data-close>Posventa</a>
-    <a href="#visitanos" data-close>Visítanos</a>
+    <a href="./" aria-current="page">Inicio</a>
+    <a href="modelos.html">Modelos</a>
+    <a href="configurador.html">Configurador</a>
+    <a href="compra-directa.html">Compra Directa</a>
+        <a href="posventa.html">Posventa</a>
+    <a href="visitanos.html">Visítanos</a>
   </nav>
   <div class="menu__foot">
     <p class="menu__weather" data-weather hidden>Carora ahora · <b data-temp>--</b>°C <span data-weather-text></span></p>
@@ -76,7 +76,7 @@
         <p class="slide__eyebrow">JAC Titanio</p>
         <p class="slide__title">Domina cualquier terreno</p>
         <div class="slide__btns">
-          <a class="btn btn--ghost" href="#modelos" data-show="titanio">Descubrir</a>
+          <a class="btn btn--ghost" href="modelos.html?m=titanio">Descubrir</a>
           <a class="btn btn--ghost" data-wa="Hola JAC Express Sabaneta, quiero agendar una prueba de manejo del JAC Titanio." href="#">Prueba de manejo</a>
         </div>
       </div>
@@ -87,7 +87,7 @@
         <p class="slide__eyebrow">JAC Aventura Pro · Edición Limitada</p>
         <p class="slide__title">Donde termina el asfalto</p>
         <div class="slide__btns">
-          <a class="btn btn--ghost" href="#modelos" data-show="aventura">Descubrir</a>
+          <a class="btn btn--ghost" href="modelos.html?m=aventura">Descubrir</a>
           <a class="btn btn--ghost" data-wa="Hola JAC Express Sabaneta, quiero información del JAC Aventura Pro." href="#">Consultar</a>
         </div>
       </div>
@@ -98,7 +98,7 @@
         <p class="slide__eyebrow">JAC Tepuy Pro</p>
         <p class="slide__title">Confort para cada horizonte</p>
         <div class="slide__btns">
-          <a class="btn btn--ghost" href="#modelos" data-show="tepuy">Descubrir</a>
+          <a class="btn btn--ghost" href="modelos.html?m=tepuy">Descubrir</a>
           <a class="btn btn--ghost" data-wa="Hola JAC Express Sabaneta, quiero información del JAC Tepuy Pro." href="#">Consultar</a>
         </div>
       </div>
@@ -128,172 +128,45 @@
   </div>
 </section>
 
-<!-- ===== 03 MODELOS ===== -->
-<section class="range light" id="modelos" aria-labelledby="range-title">
+<!-- ===== 03 EXPLORA ===== -->
+<section class="explore" aria-labelledby="ex-title">
   <div class="wrap">
-    <div class="range__head">
-      <h2 class="title" id="range-title">La gama</h2>
-      <div class="range__tabs" role="tablist" aria-label="Modelos" data-tabs></div>
+    <div class="explore__head">
+      <p class="eyebrow">Explora</p>
+      <h2 class="title" id="ex-title">Todo JAC, en Carora</h2>
     </div>
-    <div class="range__stage" data-stage aria-live="polite">
-      <p class="range__ghost" aria-hidden="true" data-r-ghost>Titanio</p>
-      <img class="range__car" data-r-img src="assets/img/cars/titanio-gris-plomo-1400.webp" width="1400" height="815" alt="JAC Titanio" loading="lazy">
-      <span class="range__floor" aria-hidden="true"></span>
-      <button class="range__arrow range__arrow--prev" type="button" aria-label="Modelo anterior" data-r-prev></button>
-      <button class="range__arrow range__arrow--next" type="button" aria-label="Modelo siguiente" data-r-next></button>
-    </div>
-    <div class="range__info">
-      <div class="range__name">
-        <p class="eyebrow" data-r-type>SUV · 7 puestos</p>
-        <h3 class="range__title" data-r-name>JAC Titanio</h3>
-        <p class="range__lema" data-r-lema></p>
-      </div>
-      <dl class="specs" data-r-specs></dl>
-      <div class="range__btns">
-        <a class="btn btn--dark" href="#configurador" data-r-config>Configurar</a>
-        <a class="btn btn--line" data-r-wa data-wa="Hola JAC Express Sabaneta, quiero información del JAC Titanio." href="#">Consultar disponibilidad</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 04 HECHO PARA LARA ===== -->
-<section class="scene" id="lara" aria-labelledby="lara-title">
-  <div class="scene__media" data-parallax>
-    <img src="assets/img/scenes/venezolana-campo-1920.webp" srcset="assets/img/scenes/venezolana-campo-960.webp 960w, assets/img/scenes/venezolana-campo-1920.webp 1920w" sizes="(max-width: 640px) 330vw, 100vw" width="1920" height="800" alt="Pickup JAC La Venezolana en un camino de tierra entre sembradíos y cardones" loading="lazy">
-  </div>
-  <div class="scene__txt">
-    <p class="slide__eyebrow">Hecho para Lara</p>
-    <h2 class="slide__title" id="lara-title">Del campo a la ciudad</h2>
-    <p class="scene__lead">El municipio Torres se mueve en JAC. En la sede encuentras también la gama de trabajo y agro de Mundo Bel.</p>
-    <a class="btn btn--ghost" data-wa="Hola JAC Express Sabaneta, quiero saber qué tienen disponible para el campo y el trabajo." href="#">Consultar la gama de trabajo</a>
-  </div>
-</section>
-<section class="strip" aria-label="Gama de trabajo y agro">
-  <ul class="wrap strip__list">
-    <li class="reveal"><span>01</span>Pickups 4x4 a gasolina y diésel</li>
-    <li class="reveal"><span>02</span>Camiones de carga y utilitarios</li>
-    <li class="reveal"><span>03</span>Tractores y cisternas</li>
-    <li class="reveal"><span>04</span>Motos y cuatrimotos</li>
-  </ul>
-</section>
-
-<!-- ===== 05 CONFIGURADOR ===== -->
-<section class="config" id="configurador" aria-labelledby="config-title">
-  <div class="wrap">
-    <div class="config__head">
-      <p class="eyebrow">Configurador</p>
-      <h2 class="title" id="config-title">Hazlo tuyo</h2>
-      <p class="config__intro">Elige modelo y color. Te enviamos la solicitud a un asesor de la sede por WhatsApp, con todo ya escrito.</p>
-    </div>
-    <div class="config__grid">
-      <div class="config__studio">
-        <div class="config__models" role="tablist" aria-label="Modelo" data-b-models></div>
-        <div class="config__stage">
-          <img class="config__img" data-b-img src="assets/img/cars/titanio-gris-plomo-1400.webp" width="1400" height="815" alt="JAC Titanio color Gris Plomo" loading="lazy">
-        </div>
-        <div class="config__colors">
-          <p><span class="eyebrow">Color</span> <b data-b-colorname>Gris Plomo</b></p>
-          <div class="swatches" role="radiogroup" aria-label="Color" data-b-colors></div>
-        </div>
-      </div>
-      <form class="order" data-b-form>
-        <p class="eyebrow">Tu solicitud</p>
-        <p class="order__model" data-b-name>JAC Titanio</p>
-        <label class="field">
-          <span>¿Cuándo quieres tu vehículo?</span>
-          <select name="cuando">
-            <option value="este mes">Este mes</option>
-            <option value="en los próximos 3 meses">En los próximos 3 meses</option>
-            <option value="más adelante, estoy comparando">Más adelante, estoy comparando</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>¿Cómo quieres pagarlo?</span>
-          <select name="pago">
-            <option value="con el programa Compra Directa">Compra Directa, por etapas</option>
-            <option value="de contado">De contado</option>
-            <option value="quiero que me asesoren">Quiero que me asesoren</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>Tu nombre (opcional)</span>
-          <input type="text" name="nombre" autocomplete="given-name" maxlength="40" placeholder="Ej. María">
-        </label>
-        <div class="order__preview" aria-live="polite">
-          <span>Mensaje que se enviará</span>
-          <p data-b-preview></p>
-        </div>
-        <button type="submit" class="btn btn--light btn--block">Enviar solicitud por WhatsApp</button>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 06 COMPRA DIRECTA ===== -->
-<section class="plan light" id="compra-directa" aria-labelledby="plan-title">
-  <div class="wrap">
-    <div class="plan__head">
-      <p class="eyebrow">Programa de JAC Motors Venezuela</p>
-      <h2 class="title" id="plan-title">Compra Directa</h2>
-      <p class="plan__intro reveal">Tu JAC 0 km se paga por etapas, directo de fábrica. Así funciona, paso a paso.</p>
-    </div>
-    <ol class="steps">
-      <li class="reveal"><span class="steps__n">01</span><h3>Firma</h3><p>Eliges tu modelo y firmas tu contrato con una cuota inicial.</p></li>
-      <li class="reveal"><span class="steps__n">02</span><h3>Cinco cuotas</h3><p>Completas el saldo en cinco cuotas mensuales consecutivas.</p></li>
-      <li class="reveal"><span class="steps__n">03</span><h3>Cuota previa</h3><p>Una cuota adicional antes de recibir tu vehículo.</p></li>
-      <li class="reveal"><span class="steps__n">04</span><h3>Entrega</h3><p>Recibes tu JAC en la sede de Sabaneta, con su garantía.</p></li>
-    </ol>
-    <div class="plan__foot reveal">
-      <p>Disponible para toda la gama. Los montos dependen del modelo: un asesor te los confirma.</p>
-      <a class="btn btn--dark" data-wa="Hola JAC Express Sabaneta, quiero conocer los detalles del programa Compra Directa." href="#">Conocer los detalles</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 07 POSVENTA ===== -->
-<section class="care" id="posventa" aria-labelledby="care-title">
-  <figure class="care__media">
-    <img src="assets/img/scenes/venezolana-sede-1920.webp" srcset="assets/img/scenes/venezolana-sede-960.webp 960w, assets/img/scenes/venezolana-sede-1920.webp 1920w" sizes="(min-width: 900px) 50vw, 100vw" width="1920" height="1282" alt="Pickup JAC La Venezolana frente a la sede" loading="lazy">
-  </figure>
-  <div class="care__txt">
-    <p class="eyebrow">Posventa</p>
-    <h2 class="title" id="care-title">El kilómetro 150.000 también es con nosotros</h2>
-    <ul class="care__list">
-      <li class="reveal"><h3>Taller especializado</h3><p>Mantenimiento preventivo y correctivo en la propia sede.</p></li>
-      <li class="reveal"><h3>Repuestos originales</h3><p>Inventario permanente de repuestos y lubricantes con el aliado PROPARTS.</p></li>
-      <li class="reveal"><h3>Garantía de 10 años</h3><p>O 150.000 km, la más amplia del país en su categoría.</p></li>
+    <ul class="explore__grid">
+    <li class="card card--modelos reveal"><a href="modelos.html">
+      <span class="card__media"><img src="assets/img/scenes/gx7-ciudad-2-1920.webp" srcset="assets/img/scenes/gx7-ciudad-2-960.webp 960w, assets/img/scenes/gx7-ciudad-2-1920.webp 1920w" sizes="(min-width: 900px) 50vw, 100vw" alt="" loading="lazy"></span>
+      <span class="card__n">01</span>
+      <span class="card__t">Modelos</span>
+      <span class="card__d">La gama 0 km, modelo por modelo.</span>
+    </a></li>
+    <li class="card card--configurador reveal"><a href="configurador.html">
+      <span class="card__media"><img src="assets/img/scenes/titanio-lago-trasera-1920.webp" srcset="assets/img/scenes/titanio-lago-trasera-960.webp 960w, assets/img/scenes/titanio-lago-trasera-1920.webp 1920w" sizes="(min-width: 900px) 50vw, 100vw" alt="" loading="lazy"></span>
+      <span class="card__n">02</span>
+      <span class="card__t">Configurador</span>
+      <span class="card__d">Elige modelo y color, y pídelo por WhatsApp.</span>
+    </a></li>
+    <li class="card card--compra-directa reveal"><a href="compra-directa.html">
+      <span class="card__media"><img src="assets/img/scenes/titanio-lago-frontal-1920.webp" srcset="assets/img/scenes/titanio-lago-frontal-960.webp 960w, assets/img/scenes/titanio-lago-frontal-1920.webp 1920w" sizes="(min-width: 900px) 50vw, 100vw" alt="" loading="lazy"></span>
+      <span class="card__n">03</span>
+      <span class="card__t">Compra Directa</span>
+      <span class="card__d">Tu 0 km por etapas, directo de fábrica.</span>
+    </a></li>
+    <li class="card card--posventa reveal"><a href="posventa.html">
+      <span class="card__media"><img src="assets/img/scenes/venezolana-sede-1920.webp" srcset="assets/img/scenes/venezolana-sede-960.webp 960w, assets/img/scenes/venezolana-sede-1920.webp 1920w" sizes="(min-width: 900px) 50vw, 100vw" alt="" loading="lazy"></span>
+      <span class="card__n">04</span>
+      <span class="card__t">Posventa</span>
+      <span class="card__d">Taller, repuestos y garantía de 10 años.</span>
+    </a></li>
+    <li class="card card--visitanos reveal"><a href="visitanos.html">
+      <span class="card__media"><img src="assets/img/scenes/paisaje-mesa-1920.webp" srcset="assets/img/scenes/paisaje-mesa-960.webp 960w, assets/img/scenes/paisaje-mesa-1920.webp 1920w" sizes="(min-width: 900px) 50vw, 100vw" alt="" loading="lazy"></span>
+      <span class="card__n">05</span>
+      <span class="card__t">Visítanos</span>
+      <span class="card__d">Dirección, horario y cómo llegar.</span>
+    </a></li>
     </ul>
-    <a class="btn btn--ghost" data-wa="Hola JAC Express Sabaneta, quiero agendar un servicio para mi JAC." href="#">Agendar un servicio</a>
-  </div>
-</section>
-
-<!-- ===== 08 VISÍTANOS ===== -->
-<section class="visit light" id="visitanos" aria-labelledby="visit-title">
-  <div class="wrap">
-    <p class="eyebrow">Visítanos</p>
-    <h2 class="display display--sm" id="visit-title">Sabaneta, Carora</h2>
-    <div class="visit__grid">
-      <figure class="visit__photo reveal">
-        <img src="assets/img/scenes/sede-fachada-1200.webp" width="920" height="513" alt="Fachada de la sede JAC Sabaneta en Carora el día de su inauguración" loading="lazy">
-        <figcaption>Inauguración de la sede · 4 de septiembre de 2026</figcaption>
-      </figure>
-      <div class="visit__info">
-        <dl class="info">
-          <div><dt>Dirección</dt><dd data-cfg="zona">Sector Sabaneta, Carora, estado Lara</dd><dd class="muted" data-cfg-address></dd></div>
-          <div><dt>Horario</dt><dd data-cfg-horario>Consúltalo por WhatsApp</dd></div>
-          <div><dt>WhatsApp</dt><dd><a data-wa="Hola JAC Express Sabaneta, quiero visitarlos. ¿Me dan la dirección y el horario?" href="#" data-wa-label>+58 424 595 1236</a></dd></div>
-          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/jacexpress.sabaneta" target="_blank" rel="noopener">@jacexpress.sabaneta</a></dd></div>
-        </dl>
-        <div class="visit__btns">
-          <a class="btn btn--dark" href="https://www.google.com/maps/search/?api=1&amp;query=JAC+Express+Sabaneta+Carora+Lara" target="_blank" rel="noopener" data-maps>Cómo llegar</a>
-          <a class="btn btn--line" data-wa="Hola JAC Express Sabaneta, quiero agendar una prueba de manejo." href="#">Prueba de manejo</a>
-        </div>
-        <div class="visit__map" data-map>
-          <button class="visit__mapbtn" type="button" data-map-load>Ver el mapa</button>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 </main>
@@ -303,7 +176,7 @@
     <div class="foot__top">
       <img src="assets/img/logo-blanco.png" width="160" height="86" alt="JAC Express Sabaneta">
       <nav class="foot__nav" aria-label="Pie de página">
-        <a href="#modelos">Modelos</a><a href="#configurador">Configurador</a><a href="#compra-directa">Compra Directa</a><a href="#posventa">Posventa</a><a href="#visitanos">Visítanos</a>
+        <a href="modelos.html">Modelos</a><a href="configurador.html">Configurador</a><a href="compra-directa.html">Compra Directa</a><a href="posventa.html">Posventa</a><a href="visitanos.html">Visítanos</a>
         <a href="https://www.instagram.com/jacexpress.sabaneta" target="_blank" rel="noopener">Instagram</a>
       </nav>
     </div>
@@ -315,10 +188,10 @@
   <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.2-.5-.2-.7.1l-1 1.2c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6 0-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.6 5.6 5 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.3Z"/></svg>
 </a>
 
-<script src="assets/js/config.js?v=4"></script>
+<script src="assets/js/config.js?v=5"></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/main.js?v=4" defer></script>
+<script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>

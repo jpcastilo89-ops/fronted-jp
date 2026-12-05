@@ -28,6 +28,7 @@
 
   var modelos = C.modelos || [];
   var byId = {}; modelos.forEach(function (m, i) { byId[m.id] = m; m.i = i; });
+  var qModel = function () { var m = byId[new URLSearchParams(location.search).get('m')]; return m || modelos[0]; };
   var full = function (m) { return 'JAC ' + m.nombre; };
   var short = function (m) { return m.nombre.replace(/^La /, '').replace(/ Pro$/, ''); };
   var specsHtml = function (m) { return m.specs.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join(''); };
@@ -49,7 +50,9 @@
   }
 
   /* ---------- Hero: carrusel ---------- */
-  var hero = $('.hero'), slides = $$('.slide'), dots = $$('[data-dots] button'), cur = 0, timer = null, paused = reduce;
+  var hero = $('.hero');
+  if (hero) (function () {
+  var slides = $$('.slide'), dots = $$('[data-dots] button'), cur = 0, timer = null, paused = reduce;
   var DUR = 7000;
   function go(i) {
     if (i === cur) return;
@@ -75,6 +78,7 @@
   hero.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
   hero.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
   document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else schedule(); });
+  })();
 
   /* ---------- Gama ---------- */
   var tabs = $('[data-tabs]'), rImg = $('[data-r-img]'), rIdx = 0;
@@ -87,6 +91,7 @@
     $('[data-r-lema]').textContent = m.lema;
     $('[data-r-ghost]').textContent = short(m);
     $('[data-r-specs]').innerHTML = specsHtml(m);
+    var cfg = $('[data-r-config]'); if (cfg) cfg.href = 'configurador.html?m=' + m.id;
     var wa = $('[data-r-wa]'); wa.setAttribute('data-wa', 'Hola JAC Express Sabaneta, quiero información del ' + full(m) + '.'); bindWa(wa);
     var src = IMG + 'cars/' + c[1] + '-1400.webp', alt = full(m) + ' color ' + c[0];
     if (!animate || reduce) { rImg.src = src; rImg.alt = alt; return; }
@@ -113,8 +118,7 @@
     var stage = $('[data-stage]'), tx = null;
     stage.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
     stage.addEventListener('touchend', function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) renderRange(rIdx + (dx < 0 ? 1 : -1), true); tx = null; });
-    renderRange(0, false);
-    $('[data-r-config]').addEventListener('click', function (e) { e.preventDefault(); pickModel(modelos[rIdx].id, false); scrollToEl($('#configurador')); });
+    renderRange(qModel().i, false);
   }
   // «Descubrir» desde el hero
   $$('[data-show]').forEach(function (a) {
@@ -122,7 +126,7 @@
   });
 
   /* ---------- Configurador ---------- */
-  var board = { m: modelos[0], c: 0 };
+  var board = { m: qModel(), c: 0 };
   var bModels = $('[data-b-models]'), bColors = $('[data-b-colors]'), bImg = $('[data-b-img]'), bForm = $('[data-b-form]'), bPrev = $('[data-b-preview]');
   function boardMsg() {
     var f = new FormData(bForm);
@@ -198,7 +202,7 @@
   function closeMenu(noFocus) { if (menu.hidden) return; menu.hidden = true; mBtn.setAttribute('aria-expanded', 'false'); $('span', mBtn).textContent = 'Menú'; document.body.style.overflow = ''; if (lenis) lenis.start(); if (!noFocus) mBtn.focus(); }
   mBtn.addEventListener('click', function () { menu.hidden ? openMenu() : closeMenu(); });
   menu.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-close]'); if (!a) return;
+    var a = e.target.closest('a[href^="#"]'); if (!a) return;
     e.preventDefault(); closeMenu(true); scrollToEl($(a.getAttribute('href')));
   });
   document.addEventListener('keydown', function (e) {
@@ -220,15 +224,19 @@
     var t = $(id); if (!t) return; e.preventDefault(); scrollToEl(t);
   });
 
-  // Enlace activo en la barra
-  var navLinks = $$('.nav__links a');
-  if ('IntersectionObserver' in window) {
-    var sio = new IntersectionObserver(function (ents) {
-      ents.forEach(function (en) { if (en.isIntersecting) navLinks.forEach(function (a) { a.classList.toggle('is-current', a.getAttribute('href') === '#' + en.target.id); }); });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    navLinks.forEach(function (a) { var s = $(a.getAttribute('href')); if (s) sio.observe(s); });
-    ['#inicio', '#marca', '#lara'].forEach(function (id) { var s = $(id); if (s) sio.observe(s); });
-  }
+  /* ---------- Transición entre páginas ---------- */
+  var curtain = $('.curtain');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]'); if (!a || !curtain || reduce) return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+    var url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.hash && url.pathname === location.pathname) return;
+    if (!/(\.html|\/)$/.test(url.pathname)) return;
+    e.preventDefault(); closeMenu(true);
+    curtain.classList.add('is-in');
+    setTimeout(function () { location.href = url.href; }, 520);
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && curtain) curtain.classList.remove('is-in'); });
 
   /* ---------- Mapa diferido ---------- */
   var mapBtn = $('[data-map-load]');
@@ -272,20 +280,29 @@
     gsap.to(el, { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
   });
   $$('.title, .eyebrow').forEach(function (el) {
-    if (el.closest('.hero')) return;
+    if (el.closest('.hero, .phead')) return;
     gsap.from(el, { opacity: 0, y: 22, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
   });
   // Escena a sangre: la foto entra con una cortina y paralaje suave
   $$('[data-parallax]').forEach(function (el) {
     gsap.fromTo(el, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: el.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
-  gsap.from('.scene__txt > *', { opacity: 0, y: 30, duration: 1.2, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.scene', start: 'top 45%' } });
+  var has = function (sel) { return !!$(sel); };
+  if (has('.scene')) gsap.from('.scene__txt > *', { opacity: 0, y: 30, duration: 1.2, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.scene', start: 'top 45%' } });
+  if (has('.care')) {
   gsap.fromTo('.care__media img', { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.care', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.fromTo('.care__media', { clipPath: 'inset(12% 0 12% 0)' }, { clipPath: 'inset(0% 0 0% 0)', ease: 'none', scrollTrigger: { trigger: '.care', start: 'top bottom', end: 'top 30%', scrub: true } });
+  }
+  if (has('.range__stage')) {
   gsap.from('.range__car', { opacity: 0, x: 80, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: '.range__stage', start: 'top 80%' }, clearProps: 'transform,opacity' });
   gsap.from('.range__ghost', { opacity: 0, letterSpacing: '.2em', duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: '.range__stage', start: 'top 80%' }, clearProps: 'letterSpacing,opacity' });
+  }
+  // Cabecera de página: la foto se aleja al bajar
+  if (has('.phead')) gsap.to('.phead__media img', { yPercent: 12, scale: 1.04, ease: 'none', scrollTrigger: { trigger: '.phead', start: 'top top', end: 'bottom top', scrub: true } });
+  // Tarjetas del inicio y bloque «siguiente»
+  $$('.next').forEach(function (el) { gsap.from($('.next__media img', el), { scale: 1.15, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom bottom', scrub: true } }); });
   // Salida del hero
-  gsap.to('.hero__slides', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  if (has('.hero')) gsap.to('.hero__slides', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   setTimeout(function () { reveals.forEach(function (el) { if (getComputedStyle(el).opacity === '0' && el.getBoundingClientRect().top < innerHeight * .9) { el.style.opacity = 1; el.style.transform = 'none'; } }); }, 4000);
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
