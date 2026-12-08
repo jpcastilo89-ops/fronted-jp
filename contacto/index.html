@@ -38,7 +38,7 @@ addEventListener("pagereveal",function(){try{var f=navigation.activation&&naviga
 <!-- Si el navegador o el visor del teléfono no ejecuta JavaScript, la página se muestra igual (sin la intro) -->
 <noscript><style>#intro{display:none!important}.ln>span{transform:none!important}.fi{opacity:1;transform:none}</style></noscript>
 <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/montana.css?v=20261201c">
+<link rel="stylesheet" href="/assets/css/montana.css?v=20261208">
 <script src="/assets/js/config.js?v=20261208"></script>
 <script type="importmap">
 {"imports":{"three":"/vendor/three/build/three.slim.min.js","three/addons/":"/vendor/three/examples/jsm/"}}
@@ -157,6 +157,24 @@ m();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(m);addEven
       <h1 class="vt-h disp" id="vtT"><span class="ln"><span>Estamos en Carora.</span></span><span class="ln"><span><span class="y">¡Ven a visitarnos!<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 12C70 4 150 16 220 8S288 8 294 9"/></svg></span></span></span></h1>
       <p class="vt-intro">Tu próximo proyecto de color empieza aquí. Visítanos, conoce nuestros productos y recibe asesoramiento para encontrar la solución perfecta para tus espacios.</p>
     </div>
+
+    <figure class="vt-store" id="vtStore" aria-labelledby="vtStoreT">
+      <div class="vs-media">
+        <picture>
+          <source media="(max-width: 700px)" srcset="/assets/img/tienda-fachada.webp" width="670" height="838">
+          <img src="/assets/img/tienda-fachada-ancha.webp" width="1280" height="720" alt="Fachada de Tiendas Montana, La Pinturería, en la calle Lisboa de Carora" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <span class="vs-shade" aria-hidden="true"></span>
+      <p class="vs-status" id="vsStatus" hidden><i aria-hidden="true"></i><span></span></p>
+      <figcaption class="vs-cap">
+        <span class="vs-k">Nuestra tienda · Carora, Lara</span>
+        <b class="vs-t" id="vtStoreT">Tiendas Montana, La Pinturería</b>
+        <span class="vs-a">Calle Lisboa con Av. Francisco de Miranda y Calle Coromoto</span>
+      </figcaption>
+      <a class="vs-go" id="vsGo" target="_blank" rel="noopener">Cómo llegar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <span class="vs-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </figure>
 
     <div class="vt-grid">
       <ul class="vt-info" data-vt>

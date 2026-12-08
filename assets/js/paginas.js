@@ -155,3 +155,26 @@ else{a.removeAttribute("target");a.href="#visitanos";a.lastChild.textContent="Vi
 (function(){var a=document.getElementById("vRev");if(!a)return;var C=window.MONTANA_CONFIG||{};
 var u=String(C.reviewUrl||C.mapsUrl||"").trim();if(!/^https:\/\/(maps\.app\.goo\.gl|g\.page|(www\.)?google\.[a-z.]+|search\.google\.com)\//i.test(u))return;
 a.href=u;a.hidden=false})();
+/* ===== Contacto: fachada real con estado «Abierto ahora» (hora de Venezuela) ===== */
+(function(){
+  var fig=document.getElementById("vtStore");if(!fig)return;
+  var C=window.MONTANA_CONFIG||{},RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var go=document.getElementById("vsGo");if(go){if(C.mapsUrl)go.href=C.mapsUrl;else go.remove()}
+  /* Horario confirmado por Juanpo: L-V 8:00-18:00, S 8:00-12:00, D cerrado */
+  var H={1:[8,18],2:[8,18],3:[8,18],4:[8,18],5:[8,18],6:[8,12]};
+  function hh(h){return h===12?"12:00 m.":(h>12?(h-12)+":00 p.m.":h+":00 a.m.")}
+  try{
+    var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Caracas",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),o={};
+    p.forEach(function(x){o[x.type]=x.value});
+    var d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday],t=(+o.hour%24)+(+o.minute)/60,r=H[d],txt,open=false;
+    if(r&&t>=r[0]&&t<r[1]){open=true;txt="Abierto ahora · cierra a las "+hh(r[1])}
+    else{var n=d,k=0;if(r&&t<r[0])txt="Cerrado · abre hoy a las "+hh(r[0]);else{do{n=(n+1)%7;k++}while(!H[n]&&k<7);txt="Cerrado · abre "+(k===1?"mañana":["el domingo","el lunes","el martes","el miércoles","el jueves","el viernes","el sábado"][n])+" a las "+hh(H[n][0])}}
+    var s=document.getElementById("vsStatus");s.querySelector("span").textContent=txt;if(!open)s.classList.add("off");s.hidden=false;
+  }catch(e){}
+  if(RM||!("IntersectionObserver" in window))return;
+  fig.classList.add("vs-wait");
+  var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){fig.classList.add("vs-in");fig.classList.remove("vs-wait");io.disconnect()}},{threshold:.2});io.observe(fig);
+  var img=fig.querySelector(".vs-media img"),tk=false;
+  function upd(){tk=false;var b=fig.getBoundingClientRect(),v=innerHeight,q=(v-b.top)/(v+b.height);q=Math.max(0,Math.min(1,q));fig.style.setProperty("--vs",Math.min(1,q*1.6).toFixed(3))}
+  addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();
+})();
