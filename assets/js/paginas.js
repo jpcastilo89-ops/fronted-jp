@@ -4,7 +4,7 @@
   var CFG=window.MONTANA_CONFIG||{},RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
   var lg=sec.querySelector(".nos-ph .lg"),bi=document.querySelector(".brand img");if(lg&&bi)lg.src=bi.src;
   var foto=String(CFG.fotoNosotros||"").trim();
-  if(foto){var fig=document.getElementById("nosPhoto"),im=new Image();im.alt=CFG.fotoNosotrosAlt||"Tiendas Montana, La Pinturería, en Carora";im.loading="lazy";im.decoding="async";
+  if(foto){var fig=document.getElementById("nosPhoto"),im=new Image();im.alt=CFG.fotoNosotrosAlt||"Tiendas Montana, La Pinturería, en Carora";im.decoding="async";
     im.onload=function(){fig.querySelector(".nos-ph").remove();fig.insertBefore(im,fig.firstChild)};im.src=foto}
   var go=document.getElementById("nosGo");
   go.addEventListener("click",function(e){var v=document.getElementById("visitanos");if(!v)return;e.preventDefault();scrollTo({top:v.getBoundingClientRect().top+scrollY,behavior:RM?"auto":"smooth"})});
