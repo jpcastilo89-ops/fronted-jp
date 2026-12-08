@@ -12,7 +12,7 @@ window.MONTANA_CONFIG = {
   reviewUrl: "",   /* enlace para escribir una reseña en Google (Perfil de Empresa > «Pedir reseñas»); vacío = se usa la ficha de mapsUrl */
   mapsEmbedUrl: "https://www.google.com/maps?q=10.1685125,-70.0774844&z=17&output=embed",   /* enlace del mapa para incrustar: Google Maps > Compartir > Insertar un mapa > copia solo el src="..." */
   wazeUrl: "https://waze.com/ul?ll=10.1685125,-70.0774844&navigate=yes",   /* misma ubicación que mapsUrl (Plus Code 5W9F+C22 Carora) */
-  fotoNosotros: "/assets/img/tienda-fachada.webp",  fotoNosotrosAlt: "Fachada de Tiendas Montana, La Pinturería, en Carora",   /* foto real de la tienda para «Sobre nosotros», p. ej. "fotos/tienda.jpg" */
+  fotoNosotros: "/assets/img/tienda-fachada-vertical-1000.webp",  fotoNosotrosAlt: "Fachada de Tiendas Montana, La Pinturería, en Carora",   /* foto real de la tienda para «Sobre nosotros», p. ej. "fotos/tienda.jpg" */
   colorDelMes: "Verde salvia",  /* nombre de un color del simulador para «Color del mes»; vacío ("") lo oculta */
   /* ===== Confianza: la sección «Hecho en Carora» solo aparece cuando hay contenido real aquí ===== */
   fotosTienda: [      /* fotos reales: { src: "img/tienda-fachada.webp", alt: "Fachada de Tiendas Montana", pie: "Nuestra tienda en Carora" } */
