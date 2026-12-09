@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Servicios y cambio de aceite · Monte &amp; Moro Autoservicios</title>
+<meta name="description" content="Cambio de aceite, filtros, baterías, bombas de gasolina y lavado en Carora. Calcula cuándo te toca el próximo cambio y agéndalo por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F5F9">
+<meta property="og:title" content="Servicios y cambio de aceite · Monte & Moro Autoservicios">
+<meta property="og:description" content="Aceite a granel, cambio de aceite y más en Carora. Pide por WhatsApp o paga en cuotas con Cashea.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://monte-moro.onrender.com/assets/img/jarra-900.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A1E63'/%3E%3Cpath d='M16 6c4 6 7 9.5 7 13a7 7 0 0 1-14 0c0-3.5 3-7 7-13z' fill='%23E8962A'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoRepair","name":"Monte & Moro Autoservicios","address":{"@type":"PostalAddress","addressLocality":"Carora","addressRegion":"Lara","addressCountry":"VE","streetAddress":"Av. 14 de Febrero"},"telephone":"+582524220676","sameAs":["https://www.instagram.com/montemoroautoservicios/"]}
+</script>
+</head>
+<body data-page="servicios">
+<a class="skip" href="#principal">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="index.html" aria-label="Monte & Moro Autoservicios, inicio">
+    <span class="logo__mark"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1.5C16.8 9 21 13.6 21 18.6a9 9 0 0 1-18 0C3 13.6 7.2 9 12 1.5z"/></svg></span>
+    <span class="logo__txt">MONTE MORO<small>AUTO SERVICIOS</small></span>
+  </a>
+  <nav class="nav__links" aria-label="Secciones">
+    <a href="index.html">Inicio</a>
+    <a href="aceites.html">Aceites</a>
+    <a href="servicios.html" class="is-active" aria-current="page">Servicios</a>
+    <a href="tienda.html">Tienda</a>
+    <a href="sedes.html">Sedes</a>
+  </nav>
+  <button class="btn btn--dark nav__cta" id="navPedido" aria-label="Abrir mi pedido">Mi pedido <span class="nav__count" id="navCount">0</span></button>
+  <button class="nav__menu" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Menú móvil">
+    <a href="index.html">Inicio</a><a href="aceites.html">Aceites</a><a href="servicios.html" aria-current="page">Servicios</a><a href="tienda.html">Tienda</a><a href="sedes.html">Sedes</a>
+  </nav>
+  <a class="btn btn--amber" data-wa="Hola Monte Moro, quiero hacer una consulta." href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+</div>
+
+<main id="principal">
+
+<!-- 5 · SERVICIOS -->
+<section class="panel panel--first services" id="servicios">
+  <div class="contour" aria-hidden="true"></div>
+  <header class="sec-head" data-in>
+    <div class="sec-head__t"><p class="crumb"><a href="index.html">Inicio</a> / Servicios</p>
+    <h1><b>SERVICIOS</b><span class="serif">elige el tuyo</span></h1></div>
+    <p>Toca un servicio para ver qué incluye y agéndalo por WhatsApp en la sede que te quede mejor.</p>
+  </header>
+  <div class="svc" data-in>
+    <ol class="svc__list" id="svcList"></ol>
+    <article class="card svc__card" aria-live="polite">
+      <p class="kicker kicker--blue" id="svcKicker">Ambas sedes</p>
+      <h3 id="svcName">CAMBIO DE ACEITE</h3>
+      <div class="svc__icon" id="svcIcon" aria-hidden="true"></div>
+      <dl class="svc__data">
+        <div><dt>Ideal si</dt><dd id="svcIdeal"></dd></div>
+        <div><dt>Incluye</dt><dd id="svcIncluye"></dd></div>
+        <div><dt>Pago</dt><dd id="svcPago"></dd></div>
+      </dl>
+      <ul class="svc__steps">
+        <li><span>ESCRÍBENOS</span><span>WhatsApp</span></li>
+        <li><span>LLEGA</span><span>A tu sede</span></li>
+        <li><span>SAL ANDANDO</span><span>Listo y pagado</span></li>
+      </ul>
+      <div class="svc__sede" role="radiogroup" aria-label="Elegir sede" id="svcSede"></div>
+      <a class="btn btn--dark" id="svcWa" href="#" target="_blank" rel="noopener">Agendar por WhatsApp <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13.4M9 2.4 14.6 8 9 13.6"/></svg></a>
+    </article>
+  </div>
+
+  <!-- Calculadora del próximo cambio -->
+  <div class="calc" id="calculadora" data-in>
+    <div class="calc__intro">
+      <p class="kicker kicker--amber">Herramienta</p>
+      <h3><b>¿CUÁNDO TE TOCA</b><span class="serif">el cambio?</span></h3>
+      <p>Pon tus kilómetros y te decimos la fecha aproximada. Guárdala en tu calendario para que no se te pase.</p>
+    </div>
+    <form class="calc__form" id="calcForm" novalidate>
+      <label>Km del último cambio<input inputmode="numeric" id="kmLast" placeholder="85.000" autocomplete="off"></label>
+      <label>Km actuales<input inputmode="numeric" id="kmNow" placeholder="88.200" autocomplete="off"></label>
+      <label>Km que haces al día<input inputmode="numeric" id="kmDay" placeholder="40" autocomplete="off"></label>
+      <label>Cambias cada
+        <select id="kmEvery"><option value="3000">3.000 km</option><option value="5000" selected>5.000 km</option><option value="7500">7.500 km</option><option value="10000">10.000 km</option></select>
+      </label>
+    </form>
+    <div class="calc__out">
+      <div class="gauge" aria-hidden="true"><svg viewBox="0 0 200 110"><path class="gauge__bg" d="M15 100a85 85 0 0 1 170 0"/><path class="gauge__fg" id="gaugeFg" d="M15 100a85 85 0 0 1 170 0"/></svg><span class="gauge__drop" id="gaugeDrop"></span></div>
+      <p class="calc__result" id="calcResult" aria-live="polite">Rellena tus datos</p>
+      <p class="calc__sub" id="calcSub">Te quedan — km</p>
+      <div class="calc__actions">
+        <button class="btn btn--light" id="calcIcs" disabled>Guardar en mi calendario</button>
+        <a class="btn btn--amber" id="calcWa" href="#" target="_blank" rel="noopener">Agendar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · REDES Y SEDES -->
+<section class="social" id="sedes">
+  <div class="social__strip" aria-hidden="true">
+    <figure style="--c:#0A1E63"><img src="assets/img/llegada-480.webp" alt="" loading="lazy" width="480" height="762"></figure>
+    <figure style="--c:#2B64AB"><img src="assets/img/foso-480.webp" alt="" loading="lazy" width="480" height="697"></figure>
+    <figure style="--c:#E8962A"><img src="assets/img/jarra-480.webp" alt="" loading="lazy" width="480" height="779"></figure>
+    <figure style="--c:#2B64AB"><img src="assets/img/tienda-480.webp" alt="" loading="lazy" width="480" height="691"></figure>
+    <figure style="--c:#0A1E63"><img src="assets/img/vertido-480.webp" alt="" loading="lazy" width="480" height="779"></figure>
+  </div>
+  <div class="social__dark">
+    <div class="contour contour--light" aria-hidden="true"></div>
+    <div class="social__cols">
+      <div>
+        <p class="kicker kicker--light">Síguenos</p>
+        <ul class="social__links">
+          <li><a data-href="instagram" href="#" target="_blank" rel="noopener">INSTAGRAM <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></li>
+          <li><a data-href="facebook" href="#" target="_blank" rel="noopener">FACEBOOK <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></li>
+          <li><a data-wa="Hola Monte Moro 👋" href="#" target="_blank" rel="noopener">WHATSAPP <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="kicker kicker--light">Nuestras sedes · Carora</p>
+        <div class="sedes" id="sedesList"></div>
+      </div>
+    </div>
+    <p class="social__giant" aria-hidden="true">SIEMPRE A PUNTO</p>
+    <footer class="foot">
+      <nav aria-label="Pie"><a href="index.html">INICIO</a><a href="aceites.html">ACEITES</a><a href="servicios.html">SERVICIOS</a><a href="tienda.html">TIENDA</a><a href="sedes.html">SEDES</a></nav>
+      <p>© Monte &amp; Moro Autoservicios · Carora, Lara · Propuesta de web</p>
+    </footer>
+  </div>
+</section>
+</main>
+
+<!-- Mi pedido -->
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle">
+  <div class="drawer__scrim" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <header><h2 id="drawerTitle"><b>MI PEDIDO</b></h2><button class="round round--light" data-close aria-label="Cerrar"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button></header>
+    <ul class="drawer__list" id="cartList"></ul>
+    <p class="drawer__empty" id="cartEmpty">Aún no has añadido nada. Elige un aceite, un repuesto o un servicio.</p>
+    <div class="drawer__foot">
+      <fieldset class="drawer__sede"><legend>Sede para recoger</legend><div id="cartSede"></div></fieldset>
+      <label class="drawer__note">Tu vehículo (opcional)<input id="cartCar" placeholder="Ej.: Toyota 4Runner 2008" autocomplete="off"></label>
+      <label class="drawer__pay"><input type="checkbox" id="cartCashea"> Quiero pagar con Cashea</label>
+      <a class="btn btn--wa" id="cartSend" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    </div>
+  </div>
+</aside>
+
+<!-- Vídeo del proceso -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Vídeo del proceso">
+  <button class="round round--light lightbox__close" data-close aria-label="Cerrar vídeo"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+  <video id="lbVideo" muted playsinline controls preload="none"></video>
+</div>
+
+<a class="wa-float" data-wa="Hola Monte Moro, quiero hacer una consulta." href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.2 21.8l4.8-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.8a8 8 0 1 1-4.1 14.9l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 0 1 12 4zm-3.2 4.2c-.2 0-.5 0-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.7.1l-.8 1c-.1.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.5-1.8-.1-.3 0-.4.1-.5l.4-.5.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5z"/></svg>
+</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/drum.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

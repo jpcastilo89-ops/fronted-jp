@@ -67,7 +67,7 @@
       if (!reduce && l.animate) l.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 1100, delay: 120 + i * 110, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
     });
     var hm = $(".hero__media");
-    if (!reduce && hm.animate) hm.animate([{ opacity: 0, transform: "translateY(40px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 1300, delay: 150, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+    if (hm && !reduce && hm.animate) hm.animate([{ opacity: 0, transform: "translateY(40px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 1300, delay: 150, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
     countUp();
   }
   function countUp() {
@@ -79,8 +79,7 @@
   }
 
   /* ---------- Navegación ---------- */
-  var nav = $("#nav"), links = $$(".nav__links a");
-  var secs = ["inicio", "aceites", "servicios", "tienda", "sedes"].map(function (id) { return document.getElementById(id); });
+  var nav = $("#nav");
   var menuBtn = $("#menuBtn"), menu = $("#menu");
   function setMenu(open) {
     menu.classList.toggle("is-open", open); menuBtn.setAttribute("aria-expanded", open); menu.setAttribute("aria-hidden", !open);
@@ -91,7 +90,7 @@
 
   /* ---------- Vídeos: solo cuando se ven ---------- */
   var heroVideo = $("#heroVideo");
-  var vids = [heroVideo].concat($$("video[data-autoplay]"));
+  var vids = (heroVideo ? [heroVideo] : []).concat($$("video[data-autoplay]"));
   if ("IntersectionObserver" in window) {
     var vio = new IntersectionObserver(function (en) {
       en.forEach(function (e) {
@@ -105,7 +104,7 @@
 
   /* ---------- Parallax del hero ---------- */
   var depthEls = $$(".hero [data-depth]"), mx = 0, my = 0, cx = 0, cy = 0, raf = 0;
-  if (finePointer && !reduce) {
+  if (finePointer && !reduce && $(".hero")) {
     $(".hero").addEventListener("pointermove", function (e) {
       mx = (e.clientX / innerWidth - .5); my = (e.clientY / innerHeight - .5);
       if (!raf) raf = requestAnimationFrame(tick);
@@ -123,10 +122,7 @@
     ticking = false;
     var y = window.scrollY;
     nav.classList.toggle("is-solid", y > 20);
-    // sección activa
-    var cur = 0; secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
-    links.forEach(function (a, i) { a.classList.toggle("is-active", i === cur); });
-    if (reduce) return;
+    if (reduce || !msg) return;
     var r = msg.getBoundingClientRect(), total = msg.offsetHeight - innerHeight;
     if (r.top < innerHeight && r.bottom > 0) {
       var p = Math.min(1, Math.max(0, -r.top / total));
@@ -142,15 +138,19 @@
   window.addEventListener("resize", onScroll);
 
   /* ---------- Lightbox del proceso ---------- */
+  var closeLb = function () {};
   var lb = $("#lightbox"), lbv = $("#lbVideo"), seq = ["assets/video/jarra.mp4", "assets/video/embudo.mp4", "assets/video/tambor.mp4"], si = 0;
+  if ($("#playBtn")) (function () {
   function playSeq() { lbv.src = seq[si]; var p = lbv.play(); p && p.catch(function () {}); }
   lbv.addEventListener("ended", function () { si = (si + 1) % seq.length; playSeq(); });
   $("#playBtn").addEventListener("click", function () { si = 0; lb.classList.add("is-open"); lb.setAttribute("aria-hidden", "false"); document.body.classList.add("no-scroll"); playSeq(); $(".lightbox__close").focus(); });
-  function closeLb() { lb.classList.remove("is-open"); lb.setAttribute("aria-hidden", "true"); lbv.pause(); document.body.classList.remove("no-scroll"); }
+  closeLb = function () { lb.classList.remove("is-open"); lb.setAttribute("aria-hidden", "true"); lbv.pause(); document.body.classList.remove("no-scroll"); };
   $$("[data-close]", lb).forEach(function (b) { b.addEventListener("click", closeLb); });
   lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+  })();
 
   /* ---------- ACEITES ---------- */
+  if ($("#oilCanvas")) (function () {
   var OILS = C.aceites, oilIdx = 0, vehSel = null, drumCache = {};
   function drumCanvas(o) { if (!drumCache[o.id]) drumCache[o.id] = window.MMDrum(o); return drumCache[o.id]; }
   var oilCanvas = $("#oilCanvas"), octx = oilCanvas.getContext("2d");
@@ -225,26 +225,30 @@
     stage.addEventListener("pointerleave", function () { oilCanvas.style.transform = ""; });
   }
   $("#oilAdd").addEventListener("click", function () { var o = OILS[oilIdx]; addToCart("oil-" + o.id, "Aceite " + oilLabel(o) + " " + o.tipo.toLowerCase(), "a granel", 4, "L"); });
+  var go = function () { paintDrums(); selectOil(0, true); };
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("900 40px Shoulders"), document.fonts.load("600 20px 'Inter Tight'")]).then(go, go); else go();
+  })();
 
   /* ---------- SERVICIOS ---------- */
   var svcList = $("#svcList"), svcIdx = 0, sede = C.sedes[0].id;
-  C.servicios.forEach(function (s, i) {
+  try { sede = localStorage.getItem("mm-sede") || sede; } catch (e) {}
+  if (svcList) C.servicios.forEach(function (s, i) {
     var li = document.createElement("li");
     li.innerHTML = '<button role="tab" aria-selected="false"><span><b>' + s.nombre + "</b><small>" + s.sub + "</small></span><i></i></button>";
     li.firstChild.addEventListener("click", function () { selectSvc(i); });
     svcList.appendChild(li);
   });
-  svcList.setAttribute("role", "tablist");
+  if (svcList) svcList.setAttribute("role", "tablist");
   function sedeChips(box, onPick) {
     box.innerHTML = "";
     C.sedes.forEach(function (s) {
       var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = s.nombre; b.setAttribute("aria-pressed", s.id === sede);
-      b.addEventListener("click", function () { sede = s.id; $$(".chip", box).forEach(function (c) { c.setAttribute("aria-pressed", c === b); }); onPick && onPick(); });
+      b.addEventListener("click", function () { sede = s.id; try { localStorage.setItem("mm-sede", sede); } catch (e) {} $$(".chip", box).forEach(function (c) { c.setAttribute("aria-pressed", c === b); }); onPick && onPick(); });
       box.appendChild(b);
     });
   }
   function sedeName() { for (var i = 0; i < C.sedes.length; i++) if (C.sedes[i].id === sede) return C.sedes[i].nombre; return ""; }
-  function svcWa() { var s = C.servicios[svcIdx]; $("#svcWa").href = WA("Hola Monte Moro, quiero agendar: " + s.nombre.toLowerCase() + " en la sede " + sedeName() + ". ¿Qué día tienen disponible?"); }
+  function svcWa() { if (!$("#svcWa")) return; var s = C.servicios[svcIdx]; $("#svcWa").href = WA("Hola Monte Moro, quiero agendar: " + s.nombre.toLowerCase() + " en la sede " + sedeName() + ". ¿Qué día tienen disponible?"); }
   function selectSvc(i) {
     svcIdx = i; var s = C.servicios[i];
     $$("button", svcList).forEach(function (b, j) { b.setAttribute("aria-selected", j === i); });
@@ -253,10 +257,10 @@
     $("#svcIdeal").textContent = s.ideal; $("#svcIncluye").textContent = s.incluye; $("#svcPago").textContent = s.pago;
     drawIcon($("#svcIcon"), s.icono); svcWa();
   }
-  sedeChips($("#svcSede"), svcWa);
-  selectSvc(0);
+  if (svcList) { sedeChips($("#svcSede"), svcWa); selectSvc(0); }
 
   /* ---------- Calculadora ---------- */
+  if ($("#calcForm")) (function () {
   var nextDate = null;
   function num(id) { var v = ($(id).value || "").replace(/[^\d]/g, ""); return v ? +v : NaN; }
   function fmt(n) { return n.toLocaleString("es-VE"); }
@@ -295,34 +299,46 @@
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "cambio-de-aceite.ics";
     document.body.appendChild(a); a.click(); a.remove(); toast("Recordatorio descargado");
   });
+  })();
 
   /* ---------- Tienda ---------- */
   var prodBox = $("#products");
-  C.productos.forEach(function (p) {
+  if (prodBox) C.productos.forEach(function (p) {
     var art = document.createElement("article"); art.className = "prod"; art.setAttribute("data-in", "");
     art.innerHTML = '<span class="tag tag--soft">' + p.tag + '</span><div class="prod__icon" aria-hidden="true">' + (ICON[p.icono] || "") + "</div><h3>" + p.nombre + "</h3><p>" + p.detalle + '</p><button class="round" aria-label="Añadir ' + p.nombre + ' a mi pedido"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></button>';
     art.querySelector(".round").addEventListener("click", function () { addToCart(p.id, p.nombre, p.detalle, 1, "u"); });
     prodBox.appendChild(art);
   });
   // litros a granel
+  if ($(".qty")) (function () {
   var liters = 4, qOut = $(".qty output");
   $$(".qty [data-q]").forEach(function (b) { b.addEventListener("click", function () { liters = Math.max(1, Math.min(208, liters + +b.getAttribute("data-q"))); qOut.textContent = liters + " L"; }); });
   $(".qty__add").addEventListener("click", function () { addToCart("granel", "Aceite a granel", "Oilven o LMV", liters, "L"); });
+  })();
   // Cashea
   function cashea() {
     var amt = +$("#csAmount").value, ini = +$("#csInit").value / 100, today = amt * ini, q = (amt - today) / 3;
     $("#csAmountOut").textContent = "$" + amt; $("#csInitOut").textContent = Math.round(ini * 100) + " %";
     $("#csToday").textContent = "$" + today.toFixed(today % 1 ? 2 : 0); $("#csQuota").textContent = "$" + q.toFixed(q % 1 ? 2 : 0);
   }
-  $("#csAmount").addEventListener("input", cashea); $("#csInit").addEventListener("input", cashea); cashea();
+  if ($("#csAmount")) { $("#csAmount").addEventListener("input", cashea); $("#csInit").addEventListener("input", cashea); cashea(); }
 
   /* ---------- Marcas ---------- */
   var track = $("#brandTrack"), html = C.marcas.map(function (m) { return "<span>" + m + "</span>"; }).join("");
-  track.innerHTML = html + html;
+  if (track) track.innerHTML = html + html;
 
   /* ---------- Sedes ---------- */
   $("#sedesList").innerHTML = C.sedes.map(function (s) {
     return '<article class="sede"><h3>' + s.nombre + "</h3><p>" + s.direccion + "</p><p>" + s.telefono + (s.horario ? " · " + s.horario : " · Horario próximamente") + '</p><a class="btn btn--light" href="' + s.maps + '" target="_blank" rel="noopener">Cómo llegar</a></article>';
+  }).join("");
+
+  var locs = $("#locsGrid");
+  if (locs) locs.innerHTML = C.sedes.map(function (s, i) {
+    var q = encodeURIComponent("Monte Moro Autoservicios " + s.direccion);
+    return '<article class="loc" data-in><div class="loc__map"><iframe title="Mapa de la sede ' + s.nombre + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=' + q + '&output=embed"></iframe></div>' +
+      '<div class="loc__info"><span class="loc__n">0' + (i + 1) + '</span><h2>' + s.nombre + '</h2><p>' + s.direccion + '</p>' +
+      '<dl><div><dt>Teléfono</dt><dd><a href="tel:' + s.telefono.replace(/\s/g, "") + '">' + s.telefono + '</a></dd></div><div><dt>Horario</dt><dd>' + (s.horario || "Próximamente") + '</dd></div></dl>' +
+      '<div class="loc__actions"><a class="btn btn--dark" href="' + s.maps + '" target="_blank" rel="noopener">Cómo llegar</a><a class="btn btn--ghost" href="' + WA("Hola Monte Moro, voy a la sede " + s.nombre + ". ¿Están abiertos?") + '" target="_blank" rel="noopener">Escribir</a></div></div></article>';
   }).join("");
 
   /* ---------- Mi pedido ---------- */
@@ -339,7 +355,7 @@
   }
   function renderCart() {
     var n = count();
-    $("#navCount").textContent = n; $("#storeCount").textContent = n + (n === 1 ? " ARTÍCULO" : " ARTÍCULOS");
+    $("#navCount").textContent = n; if ($("#storeCount")) $("#storeCount").textContent = n + (n === 1 ? " ARTÍCULO" : " ARTÍCULOS");
     $("#cartEmpty").style.display = n ? "none" : "block";
     $("#cartList").innerHTML = cart.map(function (c, i) {
       return '<li><b>' + c.name + "</b><small>" + c.det + '</small><div class="ctl"><button data-i="' + i + '" data-d="-1" aria-label="Quitar uno">−</button><span>' + c.qty + (c.unit === "L" ? " L" : "") + '</span><button data-i="' + i + '" data-d="1" aria-label="Añadir uno">+</button></div></li>';
@@ -360,14 +376,26 @@
   sedeChips($("#cartSede"), function () { renderCart(); svcWa(); sedeChips($("#svcSede"), svcWa); });
   function openDrawer() { lastFocus = document.activeElement; drawer.classList.add("is-open"); drawer.setAttribute("aria-hidden", "false"); document.body.classList.add("no-scroll"); setTimeout(function () { $(".drawer [data-close].round").focus(); }, 50); }
   function closeDrawer() { drawer.classList.remove("is-open"); drawer.setAttribute("aria-hidden", "true"); document.body.classList.remove("no-scroll"); lastFocus && lastFocus.focus(); }
-  $("#navPedido").addEventListener("click", openDrawer); $("#storeOpen").addEventListener("click", openDrawer);
+  $("#navPedido").addEventListener("click", openDrawer); if ($("#storeOpen")) $("#storeOpen").addEventListener("click", openDrawer);
   $$("[data-close]", drawer).forEach(function (b) { b.addEventListener("click", closeDrawer); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeDrawer(); closeLb(); setMenu(false); } });
   renderCart();
 
+  /* ---------- Cambio de página suave ---------- */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href]");
+    if (!a || reduce || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
+    var href = a.getAttribute("href");
+    if (!/^[\w-]+\.html(#.*)?$/.test(href)) return;
+    var here = location.pathname.split("/").pop() || "index.html";
+    if (href.split("#")[0] === here && href.indexOf("#") > -1) return;
+    e.preventDefault(); setMenu(false);
+    document.body.classList.add("is-leaving");
+    setTimeout(function () { location.href = href; }, 420);
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) document.body.classList.remove("is-leaving"); });
+
   /* ---------- Arranque ---------- */
   observeIn(document);
-  var go = function () { paintDrums(); selectOil(0, true); };
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("900 40px Shoulders"), document.fonts.load("600 20px 'Inter Tight'")]).then(go, go); else go();
   onScroll();
 })();
