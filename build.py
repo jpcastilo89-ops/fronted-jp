@@ -10,10 +10,42 @@ NOMBRE = {"inicio": "Inicio", "productos": "Productos", "proceso": "Proceso", "c
 NAV = [("productos", "Productos"), ("proceso", "Proceso"), ("cobertura", "Cobertura"), ("pedido", "Pedido"), ("contacto", "Contacto")]
 
 
+# Cabecera de Inicio (Fase 01). El resto de páginas conserva la suya hasta la Fase 04.
+CAB_INICIO = """<header class="cab cab--riel">
+  <div class="cab__barra">
+    <a class="cab__logo" href="/" aria-label="FACTU, inicio" aria-current="page"><img src="/assets/img/portada/logo.webp" alt="" width="689" height="202"></a>
+    <nav class="cab__nav" id="menu" aria-label="Principal">
+      <a href="/productos/">Productos</a>
+      <a href="/proceso/">Proceso</a>
+      <a href="/cobertura/">Cobertura</a>
+      <a href="/contacto/">Contacto</a>
+    </nav>
+    <a class="cab__pedido" href="/pedido/">Solicitar pedido</a>
+    <button class="cab__menu" aria-expanded="false" aria-controls="menu" aria-label="Menú"><span></span><span></span></button>
+  </div>
+</header>"""
+V_PORTADA = "1"
+HEAD_INICIO = f"""<link rel="preload" as="image" href="/assets/img/portada/canal-1920.webp" imagesrcset="/assets/img/portada/canal-1280.webp 1280w, /assets/img/portada/canal-1920.webp 1920w, /assets/img/portada/canal-2880.webp 2880w" imagesizes="max(100vw, 178vh - 128px)" media="(min-width:601px) and (min-aspect-ratio:1001/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/portada/canal-movil-1080.webp" imagesrcset="/assets/img/portada/canal-movil-780.webp 780w, /assets/img/portada/canal-movil-1080.webp 1080w, /assets/img/portada/canal-movil-1600.webp 1600w" imagesizes="100vw" media="(max-width:600px), (max-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/portada.css?v={V_PORTADA}">
+"""
+
+
 def page(slug, title, desc, body, extra_js=""):
+    inicio = slug == "inicio"
     nav = "\n".join(
         f'<a href="/{s}/"{" aria-current=\"page\"" if s == slug else ""}>{n}</a>' for s, n in NAV)
     url = BASE + ("/" if slug == "inicio" else f"/{slug}/")
+    cabecera = CAB_INICIO if inicio else f"""<header class="cab">
+  <div class="cab__barra">
+    <a class="cab__logo" href="/" aria-label="FACTU, inicio"><img src="/assets/img/logo.webp" alt="FACTU" width="689" height="202"></a>
+    <nav class="cab__nav" id="menu" aria-label="Principal">
+{nav}
+    </nav>
+    <a class="btn btn--rojo cab__cta" data-wa href="#">Pedir lote <span class="mas" aria-hidden="true">+</span></a>
+    <button class="cab__menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
+  </div>
+</header>"""
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -22,7 +54,7 @@ def page(slug, title, desc, body, extra_js=""):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f3f3f4">
+<meta name="theme-color" content="{'#171717' if inicio else '#f3f3f4'}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
@@ -32,22 +64,13 @@ def page(slug, title, desc, body, extra_js=""):
 <link rel="icon" href="/assets/img/favicon.png">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/styles.css?v={V}">
-<script>(function(d){{d.classList.add("js");try{{if(sessionStorage.getItem("factu-cortina")){{d.classList.add("entrando");sessionStorage.removeItem("factu-cortina")}}}}catch(e){{}}}})(document.documentElement)</script>
+{HEAD_INICIO if inicio else ""}<script>(function(d){{d.classList.add("js");try{{if(sessionStorage.getItem("factu-cortina")){{d.classList.add("entrando");sessionStorage.removeItem("factu-cortina")}}}}catch(e){{}}}})(document.documentElement)</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"LocalBusiness","name":"FACTU","description":"Distribuidora de carne en canal de vaca, toro y búfalo por lotes.","telephone":"+584125798469","address":{{"@type":"PostalAddress","addressLocality":"Caracas","addressCountry":"VE"}},"areaServed":"VE"}}</script>
 </head>
 <body>
 <div class="cortina" aria-hidden="true"><span class="cortina__logo">FACTU<i>.</i></span><span class="cortina__destino mono">{NOMBRE.get(slug, "FACTU")}</span></div>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cab">
-  <div class="cab__barra">
-    <a class="cab__logo" href="/" aria-label="FACTU, inicio"><img src="/assets/img/logo.webp" alt="FACTU" width="689" height="202"></a>
-    <nav class="cab__nav" id="menu" aria-label="Principal">
-{nav}
-    </nav>
-    <a class="btn btn--rojo cab__cta" data-wa href="#">Pedir lote <span class="mas" aria-hidden="true">+</span></a>
-    <button class="cab__menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
-  </div>
-</header>
+{cabecera}
 <main id="contenido">
 {body}
 {siguiente(slug)}
@@ -105,22 +128,35 @@ def cab(etq, h1, p, n=None):
 
 
 INICIO = f"""
-<section class="hero">
-  <div class="hero__tarjeta">
-    <img src="/assets/img/flota.webp" alt="Flota de camiones refrigerados de FACTU" width="1099" height="729" fetchpriority="high">
-    <div class="hero__contenido">
-      <div>
-        <h1 class="rv-linea letras">Carne en canal,<br>bajo control total.</h1>
-        <p class="hero__sub rv">Vaca, toro y búfalo por lotes. Desde Caracas a toda Venezuela.</p>
-        <div class="hero__acciones rv">
-          <a class="btn btn--rojo" data-wa href="#">{WA_SVG} Consulta pesos y disponibilidad</a>
-        </div>
-      </div>
+<section class="portada" aria-labelledby="titular">
+  <div class="portada__escena">
+    <picture class="portada__foto">
+      <source media="(max-width:600px), (max-aspect-ratio:1/1)" sizes="100vw" width="1600" height="2000"
+        srcset="/assets/img/portada/canal-movil-780.webp 780w, /assets/img/portada/canal-movil-1080.webp 1080w, /assets/img/portada/canal-movil-1600.webp 1600w">
+      <img src="/assets/img/portada/canal-1920.webp" sizes="max(100vw, 178vh - 128px)" width="1920" height="1080" fetchpriority="high"
+        srcset="/assets/img/portada/canal-1280.webp 1280w, /assets/img/portada/canal-1920.webp 1920w, /assets/img/portada/canal-2880.webp 2880w"
+        alt="Canal de res colgada de un riel de acero inoxidable, frente a una pared de paneles de acero">
+    </picture>
+  </div>
+  <h1 class="portada__titular" id="titular">
+    <span class="portada__frase portada__frase--a"><span class="linea"><span>El control</span></span> <span class="linea"><span>de la carne.</span></span></span>
+    <span class="portada__frase portada__frase--b"><span class="linea"><span>De principio</span></span> <span class="linea"><span>a fin.</span></span></span>
+  </h1>
+  <img class="portada__recorte" src="/assets/img/portada/canal-recorte.webp" alt="" width="393" height="1043">
+  <div class="portada__texto">
+    <p>Carne en canal. Selección, inspección y distribución refrigerada para negocios que necesitan un suministro fiable.</p>
+    <div class="portada__acciones">
+      <a class="accion accion--roja" href="/pedido/"><span>Solicitar pedido</span></a>
+      <a class="accion accion--linea" href="#factu" data-baja><span>Descubrir FACTU</span></a>
     </div>
   </div>
+  <ol class="portada__etapas" aria-label="Proceso de FACTU">
+    <li>01 / Selección</li><li>02 / Inspección</li><li>03 / Despacho</li>
+  </ol>
+  <p class="portada__credito">Imagen conceptual</p>
 </section>
 
-<section class="bloque contenedor">
+<section class="bloque contenedor" id="factu">
   <div class="declaracion">
     <p class="mono etiqueta">Quiénes somos</p>
     <div>
@@ -311,7 +347,7 @@ CONTACTO = cab("Contacto", "Tu aliado<br>confiable.", "Escríbenos por WhatsApp 
 """
 
 PAGES = [
-    ("inicio", "FACTU · Carne en canal bajo control total | Caracas, Venezuela", "FACTU distribuye carne en canal de vaca, toro y búfalo por lotes. Selección, inspección y despacho refrigerado desde Caracas a toda Venezuela.", INICIO, ""),
+    ("inicio", "FACTU · Carne en canal bajo control total | Caracas, Venezuela", "FACTU distribuye carne en canal de vaca, toro y búfalo por lotes. Selección, inspección y despacho refrigerado desdesde Caracas a toda Venezuela.", INICIO, f'<script src="/assets/js/portada.js?v={V_PORTADA}" defer></script>\n'),
     ("productos", "Productos · Canal de vaca, toro y búfalo | FACTU", "Carne en canal de vaca, toro y búfalo por lotes para carnicerías y frigoríficos. Consulta pesos y disponibilidad.", PRODUCTOS, ""),
     ("proceso", "Proceso · Selección, inspección y despacho | FACTU", "Así operamos en FACTU: selección, inspección y despacho refrigerado con flota propia.", PROCESO, ""),
     ("cobertura", "Cobertura · Despacho a toda Venezuela | FACTU", "Despacho refrigerado de carne en canal desde Caracas a toda Venezuela.", COBERTURA, '<script src="/assets/js/mapa-data.js"></script>\n'),
