@@ -347,7 +347,7 @@ CONTACTO = cab("Contacto", "Tu aliado<br>confiable.", "Escríbenos por WhatsApp 
 """
 
 PAGES = [
-    ("inicio", "FACTU · Carne en canal bajo control total | Caracas, Venezuela", "FACTU distribuye carne en canal de vaca, toro y búfalo por lotes. Selección, inspección y despacho refrigerado desdesde Caracas a toda Venezuela.", INICIO, f'<script src="/assets/js/portada.js?v={V_PORTADA}" defer></script>\n'),
+    ("inicio", "FACTU · Carne en canal bajo control total | Caracas, Venezuela", "FACTU distribuye carne en canal de vaca, toro y búfalo por lotes. Selección, inspección y despacho refrigerado desde Caracas a toda Venezuela.", INICIO, f'<script src="/assets/js/portada.js?v={V_PORTADA}" defer></script>\n'),
     ("productos", "Productos · Canal de vaca, toro y búfalo | FACTU", "Carne en canal de vaca, toro y búfalo por lotes para carnicerías y frigoríficos. Consulta pesos y disponibilidad.", PRODUCTOS, ""),
     ("proceso", "Proceso · Selección, inspección y despacho | FACTU", "Así operamos en FACTU: selección, inspección y despacho refrigerado con flota propia.", PROCESO, ""),
     ("cobertura", "Cobertura · Despacho a toda Venezuela | FACTU", "Despacho refrigerado de carne en canal desde Caracas a toda Venezuela.", COBERTURA, '<script src="/assets/js/mapa-data.js"></script>\n'),
