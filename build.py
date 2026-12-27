@@ -19,14 +19,21 @@ CAB_INICIO = """<header class="cab cab--riel">
       <a href="/proceso/">Proceso</a>
       <a href="/cobertura/">Cobertura</a>
       <a href="/contacto/">Contacto</a>
+      <a class="cab__nav-pedido" href="/pedido/">Solicitar pedido</a>
     </nav>
     <a class="cab__pedido" href="/pedido/">Solicitar pedido</a>
     <button class="cab__menu" aria-expanded="false" aria-controls="menu" aria-label="Menú"><span></span><span></span></button>
   </div>
 </header>"""
-V_PORTADA = "1"
-HEAD_INICIO = f"""<link rel="preload" as="image" href="/assets/img/portada/canal-1920.webp" imagesrcset="/assets/img/portada/canal-1280.webp 1280w, /assets/img/portada/canal-1920.webp 1920w, /assets/img/portada/canal-2880.webp 2880w" imagesizes="max(100vw, 178vh - 128px)" media="(min-width:601px) and (min-aspect-ratio:1001/1000)" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/img/portada/canal-movil-1080.webp" imagesrcset="/assets/img/portada/canal-movil-780.webp 780w, /assets/img/portada/canal-movil-1080.webp 1080w, /assets/img/portada/canal-movil-1600.webp 1600w" imagesizes="100vw" media="(max-width:600px), (max-aspect-ratio:1/1)" fetchpriority="high">
+V_PORTADA = "2"
+FOTO = "/assets/img/portada/riel"
+FOTO_SET = f"{FOTO}-1280.webp 1280w, {FOTO}-1920.webp 1920w, {FOTO}-2720.webp 2720w"
+FOTO_MOVIL = f"{FOTO}-movil-640.webp 640w, {FOTO}-movil-900.webp 900w, {FOTO}-movil-1339.webp 1339w"
+FOTO_SIZES = "max(100vw, 178vh - 128px)"
+MQ_MOVIL = "(max-width:760px), (max-aspect-ratio:1/1)"
+HEAD_INICIO = f"""<link rel="preload" as="image" href="{FOTO}-1920.webp" imagesrcset="{FOTO_SET}" imagesizes="{FOTO_SIZES}" media="(min-width:761px) and (min-aspect-ratio:1001/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="{FOTO}-movil-900.webp" imagesrcset="{FOTO_MOVIL}" imagesizes="100vw" media="{MQ_MOVIL}" fetchpriority="high">
+<link rel="preload" href="/assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/portada.css?v={V_PORTADA}">
 """
 
@@ -54,7 +61,7 @@ def page(slug, title, desc, body, extra_js=""):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="{'#171717' if inicio else '#f3f3f4'}">
+<meta name="theme-color" content="{'#F5F3EF' if inicio else '#f3f3f4'}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
@@ -131,28 +138,32 @@ INICIO = f"""
 <section class="portada" aria-labelledby="titular">
   <div class="portada__escena">
     <picture class="portada__foto">
-      <source media="(max-width:600px), (max-aspect-ratio:1/1)" sizes="100vw" width="1600" height="2000"
-        srcset="/assets/img/portada/canal-movil-780.webp 780w, /assets/img/portada/canal-movil-1080.webp 1080w, /assets/img/portada/canal-movil-1600.webp 1600w">
-      <img src="/assets/img/portada/canal-1920.webp" sizes="max(100vw, 178vh - 128px)" width="1920" height="1080" fetchpriority="high"
-        srcset="/assets/img/portada/canal-1280.webp 1280w, /assets/img/portada/canal-1920.webp 1920w, /assets/img/portada/canal-2880.webp 2880w"
-        alt="Canal de res colgada de un riel de acero inoxidable, frente a una pared de paneles de acero">
+      <source media="{MQ_MOVIL}" sizes="100vw" width="1339" height="1530" srcset="{FOTO_MOVIL}">
+      <img src="{FOTO}-1920.webp" sizes="{FOTO_SIZES}" width="1920" height="1080" fetchpriority="high" srcset="{FOTO_SET}"
+        alt="Media canal de res colgada de un riel de acero, delante de una pared de paneles metálicos">
     </picture>
   </div>
-  <h1 class="portada__titular" id="titular">
-    <span class="portada__frase portada__frase--a"><span class="linea"><span>El control</span></span> <span class="linea"><span>de la carne.</span></span></span>
-    <span class="portada__frase portada__frase--b"><span class="linea"><span>De principio</span></span> <span class="linea"><span>a fin.</span></span></span>
-  </h1>
-  <img class="portada__recorte" src="/assets/img/portada/canal-recorte.webp" alt="" width="393" height="1043">
-  <div class="portada__texto">
-    <p>Carne en canal. Selección, inspección y distribución refrigerada para negocios que necesitan un suministro fiable.</p>
-    <div class="portada__acciones">
-      <a class="accion accion--roja" href="/pedido/"><span>Solicitar pedido</span></a>
-      <a class="accion accion--linea" href="#factu" data-baja><span>Descubrir FACTU</span></a>
+  <h1 class="portada__titular" id="titular"><span class="linea"><span>Carne</span></span> <span class="linea"><span>en canal</span></span></h1>
+  <p class="portada__texto">Vaca, toro y búfalo por lotes para negocios<span class="largo">. Seleccionada, inspeccionada y despachada en camiones refrigerados propios</span>, desde Caracas a toda Venezuela.</p>
+  <form class="ficha" action="/pedido/" method="get" data-ficha>
+    <span class="ficha__hilo" aria-hidden="true"></span>
+    <h2 class="ficha__titulo">Tu lote</h2>
+    <fieldset class="ficha__tipos">
+      <legend>¿Qué necesita tu negocio?</legend>
+      <label><input type="radio" name="canal" value="Vaca" checked><span>Vaca</span></label>
+      <label><input type="radio" name="canal" value="Toro"><span>Toro</span></label>
+      <label><input type="radio" name="canal" value="Búfalo"><span>Búfalo</span></label>
+    </fieldset>
+    <div class="ficha__campos">
+      <label for="f-cantidad">Cantidad de canales</label>
+      <input id="f-cantidad" name="cantidad" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Por ejemplo, 4" aria-describedby="f-error">
+      <p class="ficha__error" id="f-error" role="alert"></p>
+      <label for="f-ciudad">Ciudad de entrega</label>
+      <input id="f-ciudad" name="ciudad" type="text" autocomplete="address-level2" maxlength="60" placeholder="Escribe tu ciudad">
     </div>
-  </div>
-  <ol class="portada__etapas" aria-label="Proceso de FACTU">
-    <li>01 / Selección</li><li>02 / Inspección</li><li>03 / Despacho</li>
-  </ol>
+    <button class="ficha__boton" type="submit">Solicitar pedido</button>
+    <p class="ficha__nota">Lo envías por WhatsApp.</p>
+  </form>
   <p class="portada__credito">Imagen conceptual</p>
 </section>
 
