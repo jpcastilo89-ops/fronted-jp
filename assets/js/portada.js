@@ -1,18 +1,7 @@
-/* FACTU · Portada (Fase 01): menú accesible, ficha de pedido por WhatsApp y botón fijo */
+/* FACTU · Portada (Fase 01): ficha de pedido por WhatsApp y botón fijo */
 (function () {
   "use strict";
-  var cab = document.querySelector(".cab--riel"), boton = cab.querySelector(".cab__menu"), C = window.FACTU;
-
-  /* main.js abre y cierra el menú; aquí se añade Escape y cerrar al salir de él */
-  function cerrar(foco) {
-    if (!cab.classList.contains("abierta")) return;
-    cab.classList.remove("abierta");
-    boton.setAttribute("aria-expanded", "false");
-    if (foco) boton.focus();
-  }
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrar(true); });
-  cab.addEventListener("focusout", function (e) { if (e.relatedTarget && !cab.contains(e.relatedTarget)) cerrar(false); });
-  window.matchMedia("(min-width:901px)").addEventListener("change", function () { cerrar(false); });
+  var C = window.FACTU;
 
   /* La ficha termina en un mensaje de WhatsApp con lo que el comprador haya rellenado.
      Cantidad y ciudad son opcionales. Sin JavaScript, el formulario lleva a /pedido/. */

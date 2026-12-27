@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="flecha" viewBox="0 0 24 24"><path d="M2 12h18M13 4.5l7.5 7.5-7.5 7.5"/></symbol>
+<symbol id="mas" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+<symbol id="menos" viewBox="0 0 24 24"><path d="M3 12h18"/></symbol>
+<symbol id="cerrar" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="correcto" viewBox="0 0 24 24"><path d="M3 12.5l6 6L21 6"/></symbol>
+<symbol id="aviso" viewBox="0 0 24 24"><path d="M12 3L1.8 21h20.4zM12 9.5v5.5M12 16.8v2"/></symbol>
+<symbol id="gancho" viewBox="0 0 24 24"><path d="M2 3h20M12 3v7c5 1 6 4 6 6a6 6 0 0 1-12 0"/></symbol>
+<symbol id="canal" viewBox="0 0 24 24"><path d="M12 1v4M10.5 5h3l.8 4c2.4 2.500 3.700 4.700 3.700 7.200l-1 5.800-7.500 1-2.500-4.500c1-4.500 2-8.500 2.700-13.500zM10.500 14.500h5M9.500 18h7"/></symbol>
+<symbol id="ficha" viewBox="0 0 24 24"><path d="M12 1v5M4 6h16v16H4zM8 13h8M8 17h5"/></symbol>
+<symbol id="camion" viewBox="0 0 24 24"><path d="M1 5h13v12H1zM14 9h5l4 4v4h-9M4 8.500h5"/><circle cx="6" cy="18.500" r="2.500" fill="none"/><circle cx="18" cy="18.500" r="2.500" fill="none"/></symbol>
+<symbol id="frio" viewBox="0 0 24 24"><path d="M9 13.500V3h5v10.500a5 5 0 1 1-5 0zM11.500 8v9M17 4h4M17 8h4"/></symbol>
+<symbol id="documento" viewBox="0 0 24 24"><path d="M4 2h11l5 5v15H4zM14.500 2v5.500H20M8 12h8M8 16.500h8"/></symbol>
+<symbol id="lugar" viewBox="0 0 24 24"><path d="M12 22.500L5 13a8.200 8.200 0 1 1 14 0z"/><circle cx="12" cy="9" r="2.500" fill="none"/></symbol>
+<symbol id="calendario" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5"/></symbol>
+</svg>

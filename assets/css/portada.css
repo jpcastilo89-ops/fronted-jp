@@ -1,30 +1,8 @@
-/* FACTU · Portada «El riel y la ficha» (Fase 01). Solo se carga en Inicio.
+/* FACTU · Portada «El riel y la ficha» (Fase 01). Solo se carga en Inicio, sobre sistema.css.
    La escena se mide con --iw (ancho de la foto): titular, canal y ficha encajan
    igual en cualquier pantalla apaisada. */
-@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--carbon:#171717;--papel:#F5F3EF;--gris-txt:#5E5D58;--senal:#D94B3D;--boton:#C23A2D;--boton-h:#A32E23;--sans:"Instrument Sans",Arial,sans-serif;--cab:72px}
-@media (max-width:900px){:root{--cab:60px}}
-
-/* ---------- Cabecera ---------- */
-.cab--riel{padding:0;background:var(--papel);color:var(--carbon);font-family:var(--sans);border-bottom:3px solid var(--carbon)}
-.cab--riel .cab__barra{max-width:none;height:calc(var(--cab) - 3px);padding:0;gap:0;background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;align-items:stretch}
-.cab--riel .cab__logo{display:grid;place-items:center;padding:0 16px 0 clamp(20px,2.8vw,56px)}
-.cab--riel .cab__logo img{height:44px;width:auto}
-.cab--riel .cab__nav{margin-left:auto;gap:0}
-.cab--riel .cab__nav a{display:flex;align-items:center;padding:0 clamp(12px,1.25vw,24px);font-size:clamp(1rem,1.1vw,1.1875rem);font-weight:500;color:var(--carbon)}
-/* Al señalar una página baja una pieza roja, como colgada del riel */
-.cab--riel .cab__nav a::after{left:50%;right:auto;top:0;bottom:auto;width:3px;height:16px;margin-left:-1.5px;background:var(--senal);transform:scaleY(0);transform-origin:top}
-.cab--riel .cab__nav a:hover::after,.cab--riel .cab__nav a:focus-visible::after{transform:scaleY(1);transform-origin:top}
-.cab--riel .cab__nav .cab__nav-pedido{display:none}
-.cab--riel .cab__pedido{display:flex;align-items:center;margin-left:clamp(8px,1.4vw,28px);padding:0 clamp(20px,2.2vw,44px);font-size:clamp(1rem,1.1vw,1.1875rem);font-weight:600;color:#fff;background:var(--boton);text-decoration:none;transition:background-color .2s}
-.cab--riel .cab__pedido:hover{background:var(--boton-h)}
-.cab--riel :focus-visible{outline:3px solid var(--carbon);outline-offset:-6px}
-.cab--riel .cab__pedido:focus-visible{outline-color:#fff}
-.cab--riel .cab__menu{width:60px;height:auto;border-radius:0}
-.cab--riel .cab__menu span{width:24px;height:3px;margin:6px auto;background:var(--carbon)}
-
 /* ---------- Portada: pantallas apaisadas ---------- */
-.portada{--hh:clamp(560px,calc(100vh - var(--cab)),72vw);container-type:inline-size;position:relative;height:var(--hh);overflow:hidden;background:#b9bbbb;color:var(--carbon);font-family:var(--sans)}
+.portada{--hh:clamp(560px,calc(100vh - var(--cab)),72vw);container-type:inline-size;position:relative;height:var(--hh);overflow:hidden;background:#b9bbbb;color:var(--carbon)}
 @supports (height:1svh){.portada{--hh:clamp(560px,calc(100svh - var(--cab)),72vw)}}
 .portada>*{--pad-p:clamp(20px,2.8cqw,56px);--iw:max(100cqw,calc(var(--hh) * 16 / 9));
   --x0:calc(66cqw - .66 * var(--iw));                       /* la foto se ancla en el gancho */
@@ -34,37 +12,15 @@
 /* Luz tras el texto: sube el contraste sobre el acero, que oscurece hacia abajo */
 .portada__escena::after{content:"";position:absolute;left:0;bottom:0;width:58%;height:46%;background:radial-gradient(ellipse at 22% 78%,rgba(245,243,239,.5),rgba(245,243,239,0) 70%)}
 .portada__foto img{position:absolute;top:0;left:var(--x0);width:var(--iw);max-width:none;height:calc(var(--iw) * 9 / 16)}
-.portada__titular{position:absolute;left:calc(var(--pad-p) - .015em);top:calc(.0745 * var(--iw));font-family:var(--f);font-size:var(--t);font-stretch:62%;font-weight:700;line-height:.85;letter-spacing:-.005em;word-spacing:.07em;text-transform:uppercase}
+.portada__titular{position:absolute;left:calc(var(--pad-p) - .015em);top:calc(.0745 * var(--iw));font-size:var(--t);line-height:.85}
 .linea{display:block;overflow:hidden;overflow:clip;white-space:nowrap}
 .linea>span{display:block}
 .portada__texto{position:absolute;left:var(--pad-p);bottom:clamp(20px,2.8cqw,56px);width:min(calc(var(--izq) * .74),38em);font-size:clamp(1.0625rem,1.53cqw,1.75rem);line-height:1.4;text-wrap:pretty}
-.portada__credito{position:absolute;z-index:1;right:var(--pad-p);bottom:16px;padding:3px 8px;border-radius:3px;background:var(--papel);font-size:.8125rem;line-height:1.3}
+.portada__credito{position:absolute;z-index:1;right:var(--pad-p);bottom:16px}
 
-/* ---------- Ficha colgada del riel ---------- */
-.ficha{--fw:clamp(250px,17.7cqw,360px);position:absolute;z-index:2;right:var(--pad-p);top:min(calc(.086 * var(--iw)),calc(var(--hh) - 460px));width:var(--fw);padding:44px 22px 16px;border-radius:8px;background:var(--papel);box-shadow:0 14px 30px rgba(23,23,23,.18);transform-origin:50% calc(-.05 * var(--iw))}
-.ficha__hilo{position:absolute;left:50%;bottom:calc(100% - 24px);width:2px;margin-left:-1px;height:calc(.0585 * var(--iw) + 24px);background:var(--carbon)}
-.ficha__hilo::after{content:"";position:absolute;left:50%;bottom:-10px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#B9BBB9;box-shadow:inset 0 0 0 3px var(--carbon)}
-.ficha__titulo{font-family:var(--f);font-stretch:62%;font-weight:700;font-size:2.125rem;line-height:1;letter-spacing:-.005em;text-transform:uppercase}
-.ficha__tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 0;padding:0;border:0;min-width:0}
+/* ---------- La ficha cuelga del riel de la foto ---------- */
+.portada .ficha{--fw:clamp(250px,17.7cqw,360px);--hilo:calc(.0585 * var(--iw));position:absolute;z-index:2;right:var(--pad-p);top:min(calc(.086 * var(--iw)),calc(var(--hh) - 460px));width:var(--fw);padding-bottom:16px;transform-origin:50% calc(-.05 * var(--iw))}
 .ficha__tipos legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.ficha__tipos label{position:relative;cursor:pointer}
-.ficha__tipos input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.ficha__tipos span{display:grid;place-items:center;min-height:46px;border:1.5px solid var(--carbon);font-size:1rem;font-weight:600;transition:background-color .15s,color .15s}
-.ficha__tipos label:hover span{background:#E2DFD8}
-.ficha__tipos input:checked+span{background:var(--carbon);color:var(--papel)}
-.ficha__tipos input:focus-visible+span{outline:3px solid var(--boton);outline-offset:2px}
-.ficha__campos label{display:block;margin-top:12px;font-size:.875rem;line-height:1.4;color:var(--gris-txt)}
-.ficha__campos input{display:block;width:100%;height:46px;padding:0;border:0;border-bottom:2px solid var(--carbon);border-radius:0;background:transparent;color:var(--carbon);font:500 1.0625rem/1.2 var(--sans)}
-.ficha__campos input::placeholder{color:var(--gris-txt);opacity:1;font-weight:400}
-.ficha__campos input:focus{outline:0;border-bottom-color:var(--boton);box-shadow:0 2px 0 var(--boton)}
-.ficha__campos input[aria-invalid=true]{border-bottom-color:var(--boton)}
-.ficha__error{font-size:.875rem;line-height:1.3;color:var(--boton-h)}
-.ficha__error:not(:empty){margin-top:6px}
-.ficha__boton{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:18px;padding:0 16px;border:0;border-radius:0;background:var(--boton);color:#fff;font:600 1.0625rem/1.2 var(--sans);cursor:pointer;transition:background-color .2s}
-.ficha__boton:hover{background:var(--boton-h)}
-.ficha__boton:active{transform:translateY(1px)}
-.ficha__boton:focus-visible{outline:3px solid var(--carbon);outline-offset:3px}
-.ficha__nota{margin-top:10px;font-size:.8125rem;line-height:1.3;text-align:center;color:var(--gris-txt)}
 
 /* ---------- Portada: móvil y tableta vertical ----------
    Titular sobre papel, canal al centro y la ficha montada sobre la foto. */
@@ -78,10 +34,10 @@
   .portada__texto{position:relative;left:auto;bottom:auto;grid-area:2/1;align-self:start;width:min(41cqw,17em);margin:clamp(62px,18cqw,170px) 0 0 var(--pad-p);font-size:clamp(1rem,4.2cqw,1.375rem);line-height:1.35}
   .portada__texto .largo{display:none}
   .portada__credito{right:auto;bottom:auto;position:relative;grid-area:2/1;align-self:end;justify-self:start;margin:0 0 24px var(--pad-p)}
-  .ficha{position:relative;grid-area:3/1;right:auto;top:auto;width:auto;margin:-18px var(--pad-p) 16px;padding:16px 16px 12px;box-shadow:0 10px 24px rgba(23,23,23,.16)}
-  .ficha__hilo,.ficha__titulo,.ficha__campos{display:none}
+  .portada .ficha{position:relative;grid-area:3/1;right:auto;top:auto;width:auto;margin:-18px var(--pad-p) 16px;padding:16px 16px 12px;box-shadow:0 10px 24px rgba(23,23,23,.16)}
+  .ficha__hilo,.ficha__titulo,.ficha .campo{display:none}
   .ficha__tipos{margin:0}
-  .ficha__tipos legend{position:static;width:auto;height:auto;clip-path:none;margin-bottom:8px;padding:0;font-size:.9375rem;color:var(--gris-txt)}
+  .ficha__tipos legend{position:static;width:auto;height:auto;clip-path:none;white-space:normal;margin-bottom:8px;padding:0;font-size:.9375rem;color:var(--gris)}
   .ficha__boton{margin-top:10px}
   .ficha__nota{margin-top:8px}
 }
@@ -91,24 +47,6 @@
   .portada__texto{margin-top:46px;font-size:.9375rem;line-height:1.3}
   .portada__credito{align-self:start;justify-self:end;margin:8px 8px 0 0}
   .ficha__tipos legend{margin-bottom:6px}
-}
-
-/* Menú móvil a pantalla completa */
-@media (max-width:900px){
-  .cab--riel .cab__logo{padding:0 12px 0 clamp(16px,4.1vw,40px)}
-  .cab--riel .cab__logo img{height:36px}
-  .cab--riel .cab__pedido{margin-left:auto}
-  .cab--riel .cab__nav{inset:var(--cab) 0 0;padding:16px clamp(16px,4.1vw,40px);background:var(--papel);border-radius:0;box-shadow:none;overflow:auto;visibility:hidden;opacity:1;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path .4s var(--ease),visibility 0s .4s}
-  .cab--riel.abierta .cab__nav{visibility:visible;clip-path:inset(0);transition:clip-path .5s var(--ease),visibility 0s}
-  .cab--riel .cab__nav a{font-family:var(--f);font-stretch:62%;text-transform:uppercase;font-size:clamp(3rem,16vw,5.5rem);font-weight:700;line-height:.9;letter-spacing:-.005em;padding:.13em 0;border-color:#C9C6BF}
-  .cab--riel .cab__menu span:first-child{transform:none}
-  .cab--riel.abierta .cab__menu span:first-child{transform:translateY(4.5px) rotate(45deg)}
-  .cab--riel.abierta .cab__menu span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
-}
-@media (max-width:600px){
-  .cab--riel .cab__pedido{display:none}
-  .cab--riel .cab__menu{margin-left:auto}
-  .cab--riel .cab__nav .cab__nav-pedido{display:flex;color:var(--boton)}
 }
 
 /* El botón fijo de WhatsApp espera a que la portada salga de pantalla */

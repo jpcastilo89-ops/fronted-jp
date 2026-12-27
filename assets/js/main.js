@@ -17,9 +17,17 @@
 
   /* Menú móvil */
   var cab = $(".cab"), menu = $(".cab__menu");
-  if (menu) menu.addEventListener("click", function () {
-    var ab = cab.classList.toggle("abierta"); menu.setAttribute("aria-expanded", ab);
+  function cerrarMenu(foco) {
+    if (!cab.classList.contains("abierta")) return;
+    cab.classList.remove("abierta"); menu.setAttribute("aria-expanded", "false");
+    if (foco) menu.focus();
+  }
+  menu.addEventListener("click", function () {
+    menu.setAttribute("aria-expanded", cab.classList.toggle("abierta"));
   });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarMenu(true); });
+  cab.addEventListener("focusout", function (e) { if (e.relatedTarget && !cab.contains(e.relatedTarget)) cerrarMenu(false); });
+  window.matchMedia("(min-width:901px)").addEventListener("change", function () { cerrarMenu(false); });
 
   var html = document.documentElement, entrando = html.classList.contains("entrando");
 
@@ -179,10 +187,10 @@
   var plan = $("[data-plan]");
   if (plan) {
     var REF = { "Vaca": 230, "Toro": 300, "Búfalo": 260 }, UTIL = 0.7;
-    var COLOR = { "Vaca": "#e0545a", "Toro": "#a3161c", "Búfalo": "#8c5a5c" };
+    var COLOR = { "Vaca": "#D94B3D", "Toro": "#A32E23", "Búfalo": "#92918D" };
     var f = $("form", plan), riel = $("[data-p-riel]"), rango = f.kg, previo = [];
     var canalSVG = function (c) {
-      return '<svg viewBox="0 0 40 120"><path d="M20 -14V8" stroke="#a3a6ab" stroke-width="2"/><path d="M14 2a6 6 0 0 1 12 0" fill="none" stroke="#a3a6ab" stroke-width="2"/>' +
+      return '<svg viewBox="0 0 40 120"><path d="M20 -14V8" stroke="#92918D" stroke-width="2"/><path d="M14 2a6 6 0 0 1 12 0" fill="none" stroke="#92918D" stroke-width="2"/>' +
         '<path d="M20 9C31 12 35 32 33 52c-1 20-5 40-11 58-1.5 5-6.5 5-8 0C8 92 5 70 7 48 9 28 11 12 20 9Z" fill="' + c + '"/>' +
         '<path d="M14 24c4 10 4 26 1 40M24 30c-2 14 0 30 3 42" stroke="#f6d3cf" stroke-opacity=".55" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
         '<path d="M20 9C31 12 35 32 33 52" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none"/></svg>';
