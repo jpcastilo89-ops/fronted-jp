@@ -3,7 +3,7 @@
 import os
 
 BASE = "https://factu-web.onrender.com"
-V = "7"
+V = "8"
 WA_SVG = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5Z"/></svg>'
 ORDEN = ["inicio", "productos", "proceso", "cobertura", "pedido", "contacto"]
 NOMBRE = {"inicio": "Inicio", "productos": "Productos", "proceso": "Proceso", "cobertura": "Cobertura", "pedido": "Pedido", "contacto": "Contacto", "404": "FACTU"}
@@ -339,7 +339,7 @@ PEDIDO = cab("Pedido · Planificador de lote", "¿Cuántas canales<br>necesitas?
           <div><dt class="mono">Te cubre</dt><dd data-p-cubre>1 semana</dd></div>
         </dl>
         <a class="btn btn--rojo btn--ancho" data-p-enviar href="#">Pedir este lote por WhatsApp</a>
-        <p class="camara__nota">Cálculo orientativo con pesos de referencia por canal (vaca 230 kg, toro 300 kg, búfalo 260 kg) y un 70 % de carne aprovechable. FACTU te confirma pesos reales y disponibilidad.</p>
+        <p class="camara__nota">Cálculo orientativo con pesos de referencia por canal (vaca 230 kg, toro 300 kg, búfalo 260 kg) y un 70 % de carne aprovechable. FACTU te confirma pesos reales y disponibilidad. Las fotos son de referencia.</p>
       </div>
     </aside>
   </div>

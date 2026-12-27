@@ -192,10 +192,10 @@ html.lenis,html.lenis body{height:auto}
 .camara__cab{display:flex;justify-content:space-between;padding:20px 24px;color:var(--gris-claro);border-bottom:1px solid var(--linea-osc)}
 .camara__temp{color:var(--papel);display:flex;align-items:center;gap:8px}
 .camara__temp::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--papel)}
-.camara__riel{position:relative;height:190px;margin:0 24px;display:flex;justify-content:center;gap:6px;padding-top:18px;border-top:3px solid var(--linea-osc);margin-top:26px}
+.camara__riel{--alto:clamp(160px,24vh,230px);box-sizing:content-box;position:relative;height:calc(var(--alto) + 40px);margin:0 24px;display:flex;justify-content:center;gap:8px;border-top:3px solid var(--linea-osc);margin-top:26px}
 .camara__riel::before{content:"";position:absolute;left:-24px;right:-24px;top:-3px;height:3px;background:linear-gradient(90deg,transparent,var(--metal),transparent)}
-.canal{width:34px;flex:none;transform-origin:50% -14px;animation:cuelga .9s cubic-bezier(.3,1.6,.5,1) both}
-.canal svg{width:100%;height:auto;display:block;overflow:visible}
+.canal{min-width:44px;flex:none;transform-origin:50% 0;animation:cuelga .9s cubic-bezier(.3,1.6,.5,1) both}
+.canal img{height:var(--alto);width:auto;max-width:none;display:block;margin:0 auto}
 .canal small{display:block;text-align:center;font-family:var(--sans);font-size:.8125rem;color:var(--gris-claro);margin-top:6px}
 .canal.sale{animation:descuelga .35s ease-in both}
 .canal.leve{animation:balanceo 1.2s ease-in-out}
@@ -213,7 +213,7 @@ html.lenis,html.lenis body{height:auto}
 .camara__datos dt{color:var(--gris-claro);align-self:center}
 .camara__datos dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
 .camara__nota{color:var(--gris-claro);font-size:.875rem;line-height:1.45;margin-top:14px}
-@media (max-width:900px){.plan{grid-template-columns:1fr}.camara{position:relative;top:0}.camara__riel{height:170px}.canal{width:28px}}
+@media (max-width:900px){.plan{grid-template-columns:1fr}.camara{position:relative;top:0}}
 .aviso-plan{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center;text-decoration:none;border-top:3px solid var(--carbon);border-bottom:1px solid var(--linea);padding:clamp(20px,3vw,36px) 0;margin-top:clamp(48px,7vw,96px)}
 .aviso-plan .mono{grid-column:1/-1}
 .aviso-plan__txt{font-size:clamp(1.4rem,2.6vw,2.2rem);font-weight:500;letter-spacing:-.02em;line-height:1.15}
