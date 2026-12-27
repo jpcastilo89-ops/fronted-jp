@@ -3,29 +3,37 @@
 import os
 
 BASE = "https://factu-web.onrender.com"
-V = "6"
+V = "8"
 WA_SVG = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5Z"/></svg>'
 ORDEN = ["inicio", "productos", "proceso", "cobertura", "pedido", "contacto"]
 NOMBRE = {"inicio": "Inicio", "productos": "Productos", "proceso": "Proceso", "cobertura": "Cobertura", "pedido": "Pedido", "contacto": "Contacto", "404": "FACTU"}
 NAV = [("productos", "Productos"), ("proceso", "Proceso"), ("cobertura", "Cobertura"), ("pedido", "Pedido"), ("contacto", "Contacto")]
 
 
-# Cabecera de Inicio (Fase 01). El resto de páginas conserva la suya hasta la Fase 04.
-CAB_INICIO = """<header class="cab cab--riel">
+def icono(n, clase=""):
+    return f'<svg class="{("icono " + clase).strip()}" aria-hidden="true"><use href="/assets/img/iconos.svg?v={V}#{n}"></use></svg>'
+
+
+GANCHO = '<svg class="cab__gancho" aria-hidden="true" viewBox="0 0 14 26"><path d="M7 0v11c5 1 6 4 6 7a6 6 0 0 1-12 0"/></svg>'
+
+
+def cabecera(slug):
+    act = lambda s: ' aria-current="page"' if s == slug else ""
+    enlaces = "\n".join(f'      <a href="/{s}/"{act(s)}>{n}{GANCHO if s == slug else ""}</a>' for s, n in NAV if s != "pedido")
+    return f"""<header class="cab">
   <div class="cab__barra">
-    <a class="cab__logo" href="/" aria-label="FACTU, inicio" aria-current="page"><img src="/assets/img/portada/logo.webp" alt="" width="689" height="202"></a>
+    <a class="cab__logo" href="/" aria-label="FACTU, inicio"{act("inicio")}><img src="/assets/img/portada/logo.webp" alt="" width="689" height="202"></a>
     <nav class="cab__nav" id="menu" aria-label="Principal">
-      <a href="/productos/">Productos</a>
-      <a href="/proceso/">Proceso</a>
-      <a href="/cobertura/">Cobertura</a>
-      <a href="/contacto/">Contacto</a>
-      <a class="cab__nav-pedido" href="/pedido/">Solicitar pedido</a>
+{enlaces}
+      <a class="cab__nav-pedido" href="/pedido/"{act("pedido")}>Solicitar pedido</a>
     </nav>
-    <a class="cab__pedido" href="/pedido/">Solicitar pedido</a>
+    <a class="cab__pedido" href="/pedido/"{act("pedido")}>Solicitar pedido</a>
     <button class="cab__menu" aria-expanded="false" aria-controls="menu" aria-label="Menú"><span></span><span></span></button>
   </div>
 </header>"""
-V_PORTADA = "2"
+
+
+V_PORTADA = "3"
 FOTO = "/assets/img/portada/riel"
 FOTO_SET = f"{FOTO}-1280.webp 1280w, {FOTO}-1920.webp 1920w, {FOTO}-2720.webp 2720w"
 FOTO_MOVIL = f"{FOTO}-movil-640.webp 640w, {FOTO}-movil-900.webp 900w, {FOTO}-movil-1339.webp 1339w"
@@ -33,7 +41,6 @@ FOTO_SIZES = "max(100vw, 178vh - 128px)"
 MQ_MOVIL = "(max-width:760px), (max-aspect-ratio:1/1)"
 HEAD_INICIO = f"""<link rel="preload" as="image" href="{FOTO}-1920.webp" imagesrcset="{FOTO_SET}" imagesizes="{FOTO_SIZES}" media="(min-width:761px) and (min-aspect-ratio:1001/1000)" fetchpriority="high">
 <link rel="preload" as="image" href="{FOTO}-movil-900.webp" imagesrcset="{FOTO_MOVIL}" imagesizes="100vw" media="{MQ_MOVIL}" fetchpriority="high">
-<link rel="preload" href="/assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/portada.css?v={V_PORTADA}">
 """
 
@@ -43,16 +50,6 @@ def page(slug, title, desc, body, extra_js=""):
     nav = "\n".join(
         f'<a href="/{s}/"{" aria-current=\"page\"" if s == slug else ""}>{n}</a>' for s, n in NAV)
     url = BASE + ("/" if slug == "inicio" else f"/{slug}/")
-    cabecera = CAB_INICIO if inicio else f"""<header class="cab">
-  <div class="cab__barra">
-    <a class="cab__logo" href="/" aria-label="FACTU, inicio"><img src="/assets/img/logo.webp" alt="FACTU" width="689" height="202"></a>
-    <nav class="cab__nav" id="menu" aria-label="Principal">
-{nav}
-    </nav>
-    <a class="btn btn--rojo cab__cta" data-wa href="#">Pedir lote <span class="mas" aria-hidden="true">+</span></a>
-    <button class="cab__menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
-  </div>
-</header>"""
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -61,7 +58,7 @@ def page(slug, title, desc, body, extra_js=""):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="{'#F5F3EF' if inicio else '#f3f3f4'}">
+<meta name="theme-color" content="#F5F3EF">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
@@ -70,6 +67,8 @@ def page(slug, title, desc, body, extra_js=""):
 <meta property="og:image" content="{BASE}/assets/img/og.jpg">
 <link rel="icon" href="/assets/img/favicon.png">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/sistema.css?v={V}">
 <link rel="stylesheet" href="/assets/css/styles.css?v={V}">
 {HEAD_INICIO if inicio else ""}<script>(function(d){{d.classList.add("js");try{{if(sessionStorage.getItem("factu-cortina")){{d.classList.add("entrando");sessionStorage.removeItem("factu-cortina")}}}}catch(e){{}}}})(document.documentElement)</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"LocalBusiness","name":"FACTU","description":"Distribuidora de carne en canal de vaca, toro y búfalo por lotes.","telephone":"+584125798469","address":{{"@type":"PostalAddress","addressLocality":"Caracas","addressCountry":"VE"}},"areaServed":"VE"}}</script>
@@ -77,7 +76,7 @@ def page(slug, title, desc, body, extra_js=""):
 <body>
 <div class="cortina" aria-hidden="true"><span class="cortina__logo">FACTU<i>.</i></span><span class="cortina__destino mono">{NOMBRE.get(slug, "FACTU")}</span></div>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-{cabecera}
+{cabecera(slug)}
 <main id="contenido">
 {body}
 {siguiente(slug)}
@@ -118,14 +117,14 @@ def siguiente(slug):
     href = "/" if n == "inicio" else f"/{n}/"
     return f"""<nav class="siguiente contenedor" aria-label="Página siguiente"><a href="{href}">
   <span class="mono">Siguiente · {(i + 2 - 1) % len(ORDEN) + 1:02d} / {len(ORDEN):02d}</span>
-  <span class="siguiente__nombre">{NOMBRE[n]}<span class="siguiente__flecha" aria-hidden="true">→</span></span>
+  <span class="siguiente__nombre">{NOMBRE[n]}<span class="siguiente__flecha">{icono("flecha")}</span></span>
 </a></nav>"""
 
 
 def banda(titulo, texto):
     return f"""<section class="contenedor"><div class="banda rv">
   <div><h2>{titulo}</h2><p>{texto}</p></div>
-  <div class="banda__acc"><a class="btn btn--rojo" data-wa href="#">{WA_SVG} Escribir por WhatsApp</a><a class="btn btn--claro" href="/pedido/">Calcular mi lote <span class="mas">+</span></a></div>
+  <div class="banda__acc"><a class="btn btn--rojo" data-wa href="#">{WA_SVG} Escribir por WhatsApp</a><a class="btn btn--claro" href="/pedido/">Calcular mi lote</a></div>
 </div></section>"""
 
 
@@ -150,21 +149,25 @@ INICIO = f"""
     <h2 class="ficha__titulo">Tu lote</h2>
     <fieldset class="ficha__tipos">
       <legend>¿Qué necesita tu negocio?</legend>
-      <label><input type="radio" name="canal" value="Vaca" checked><span>Vaca</span></label>
-      <label><input type="radio" name="canal" value="Toro"><span>Toro</span></label>
-      <label><input type="radio" name="canal" value="Búfalo"><span>Búfalo</span></label>
+      <div class="chips chips--iguales">
+        <label><input type="radio" name="canal" value="Vaca" checked><span>Vaca</span></label>
+        <label><input type="radio" name="canal" value="Toro"><span>Toro</span></label>
+        <label><input type="radio" name="canal" value="Búfalo"><span>Búfalo</span></label>
+      </div>
     </fieldset>
-    <div class="ficha__campos">
-      <label for="f-cantidad">Cantidad de canales</label>
+    <div class="campo">
+      <label class="campo__rotulo" for="f-cantidad">Cantidad de canales</label>
       <input id="f-cantidad" name="cantidad" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Por ejemplo, 4" aria-describedby="f-error">
-      <p class="ficha__error" id="f-error" role="alert"></p>
-      <label for="f-ciudad">Ciudad de entrega</label>
+      <p class="campo__error" id="f-error" role="alert"></p>
+    </div>
+    <div class="campo">
+      <label class="campo__rotulo" for="f-ciudad">Ciudad de entrega</label>
       <input id="f-ciudad" name="ciudad" type="text" autocomplete="address-level2" maxlength="60" placeholder="Escribe tu ciudad">
     </div>
-    <button class="ficha__boton" type="submit">Solicitar pedido</button>
+    <button class="btn btn--rojo btn--ancho ficha__boton" type="submit">Solicitar pedido</button>
     <p class="ficha__nota">Lo envías por WhatsApp.</p>
   </form>
-  <p class="portada__credito">Imagen conceptual</p>
+  <p class="credito portada__credito">Imagen conceptual</p>
 </section>
 
 <section class="bloque contenedor" id="factu">
@@ -172,7 +175,7 @@ INICIO = f"""
     <p class="mono etiqueta">Quiénes somos</p>
     <div>
       <p class="grande rv">Abastecemos tu negocio con carne en canal. <span>Seleccionada, inspeccionada y despachada en frío.</span></p>
-      <a class="btn btn--tinta rv" href="/proceso/">Así trabajamos <span class="mas">+</span></a>
+      <a class="btn btn--tinta rv" href="/proceso/">Así trabajamos</a>
     </div>
   </div>
 </section>
@@ -191,7 +194,7 @@ INICIO = f"""
         <ol class="viaje__paradas mono">
           <li style="--x:0">Caracas</li><li style="--x:.24">Valencia</li><li style="--x:.5">Barquisimeto</li><li style="--x:1">Maracaibo</li>
         </ol>
-        <svg class="viaje__camion" data-v-camion viewBox="0 0 96 44" aria-hidden="true"><rect x="2" y="4" width="58" height="30" rx="3" fill="#fff"/><rect x="6" y="9" width="22" height="3" fill="#d3141b"/><path d="M62 12h16l12 12v10H62z" fill="#fff"/><path d="M66 15h10l8 8H66z" fill="#0e0e10" opacity=".75"/><circle cx="18" cy="36" r="6" fill="#0e0e10" stroke="#fff" stroke-width="2"/><circle cx="76" cy="36" r="6" fill="#0e0e10" stroke="#fff" stroke-width="2"/><rect x="50" y="0" width="10" height="5" rx="1" fill="#a3a6ab"/></svg>
+        <svg class="viaje__camion" data-v-camion viewBox="0 0 96 44" aria-hidden="true"><rect x="2" y="4" width="58" height="30" rx="3" fill="#fff"/><rect x="6" y="9" width="22" height="3" fill="#D94B3D"/><path d="M62 12h16l12 12v10H62z" fill="#fff"/><path d="M66 15h10l8 8H66z" fill="#171717" opacity=".75"/><circle cx="18" cy="36" r="6" fill="#171717" stroke="#fff" stroke-width="2"/><circle cx="76" cy="36" r="6" fill="#171717" stroke="#fff" stroke-width="2"/><rect x="50" y="0" width="10" height="5" rx="1" fill="#92918D"/></svg>
       </div>
     </div>
   </div>
@@ -201,20 +204,20 @@ INICIO = f"""
   <a class="aviso-plan rv" href="/pedido/">
     <span class="mono rojo">Planificador de lote</span>
     <span class="aviso-plan__txt">¿No sabes cuántas canales pedir? <span>Dinos cuánto vendes y te lo calculamos.</span></span>
-    <span class="btn btn--rojo">Calcular mi lote <span class="mas">+</span></span>
+    <span class="btn btn--rojo">Calcular mi lote</span>
   </a>
 </section>
 
 <section class="bloque contenedor">
   <p class="mono etiqueta">Explora</p>
-  <h2 class="rv-linea" style="font-size:clamp(2.2rem,4.6vw,4.2rem)">Todo lo que necesitas<br>para pedir con confianza.</h2>
+  <h2 class="rv-linea">Todo lo que necesitas<br>para pedir con confianza.</h2>
   <div class="tarjetas">
     <a class="tarjeta rv" href="/productos/"><span class="tarjeta__foto"><img src="/assets/img/seleccion.webp" alt="" loading="lazy" width="470" height="339"></span>
-      <span class="tarjeta__pie"><span><span class="mono rojo">01</span><h3>Productos</h3><p>Canales de vaca, toro y búfalo.</p></span><span class="flecha" aria-hidden="true">→</span></span></a>
+      <span class="tarjeta__pie"><span><span class="mono rojo">01</span><h3>Productos</h3><p>Canales de vaca, toro y búfalo.</p></span><span class="flecha">{icono("flecha", "icono--g")}</span></span></a>
     <a class="tarjeta rv" href="/proceso/"><span class="tarjeta__foto"><img src="/assets/img/inspeccion.webp" alt="" loading="lazy" width="470" height="338"></span>
-      <span class="tarjeta__pie"><span><span class="mono rojo">02</span><h3>Proceso</h3><p>Selección, inspección y despacho.</p></span><span class="flecha" aria-hidden="true">→</span></span></a>
+      <span class="tarjeta__pie"><span><span class="mono rojo">02</span><h3>Proceso</h3><p>Selección, inspección y despacho.</p></span><span class="flecha">{icono("flecha", "icono--g")}</span></span></a>
     <a class="tarjeta rv" href="/cobertura/"><span class="tarjeta__foto"><img src="/assets/img/despacho.webp" alt="" loading="lazy" width="470" height="342"></span>
-      <span class="tarjeta__pie"><span><span class="mono rojo">03</span><h3>Cobertura</h3><p>Rutas desde Caracas al país.</p></span><span class="flecha" aria-hidden="true">→</span></span></a>
+      <span class="tarjeta__pie"><span><span class="mono rojo">03</span><h3>Cobertura</h3><p>Rutas desde Caracas al país.</p></span><span class="flecha">{icono("flecha", "icono--g")}</span></span></a>
   </div>
 </section>
 
@@ -230,7 +233,7 @@ def producto(n, nombre, img, w, h, texto, filas):
     <p>{texto}</p>
     <ul>{lis}</ul>
     <div style="display:flex;flex-wrap:wrap;gap:10px">
-      <a class="btn btn--rojo" data-wa data-msg="Hola FACTU, quiero consultar pesos y disponibilidad de canal de {nombre.upper()}." href="#">Pedir {nombre.lower()} <span class="mas">+</span></a>
+      <a class="btn btn--rojo" data-wa data-msg="Hola FACTU, quiero consultar pesos y disponibilidad de canal de {nombre.upper()}." href="#">Pedir {nombre.lower()}</a>
       <a class="btn btn--linea" href="/pedido/?canal={nombre}">Calcular mi lote</a>
     </div>
   </div>
@@ -335,8 +338,8 @@ PEDIDO = cab("Pedido · Planificador de lote", "¿Cuántas canales<br>necesitas?
           <div><dt class="mono">Carne aprovechable</dt><dd data-p-util>≈ 320 kg</dd></div>
           <div><dt class="mono">Te cubre</dt><dd data-p-cubre>1 semana</dd></div>
         </dl>
-        <a class="btn btn--rojo btn--ancho" data-p-enviar href="#">Pedir este lote por WhatsApp <span class="mas">+</span></a>
-        <p class="camara__nota">Cálculo orientativo con pesos de referencia por canal (vaca 230 kg, toro 300 kg, búfalo 260 kg) y un 70 % de carne aprovechable. FACTU te confirma pesos reales y disponibilidad.</p>
+        <a class="btn btn--rojo btn--ancho" data-p-enviar href="#">Pedir este lote por WhatsApp</a>
+        <p class="camara__nota">Cálculo orientativo con pesos de referencia por canal (vaca 230 kg, toro 300 kg, búfalo 260 kg) y un 70 % de carne aprovechable. FACTU te confirma pesos reales y disponibilidad. Las fotos son de referencia.</p>
       </div>
     </aside>
   </div>
@@ -346,7 +349,7 @@ PEDIDO = cab("Pedido · Planificador de lote", "¿Cuántas canales<br>necesitas?
 CONTACTO = cab("Contacto", "Tu aliado<br>confiable.", "Escríbenos por WhatsApp para pesos, disponibilidad y rutas de despacho.", 6) + f"""
 <section class="contenedor">
   <div class="contacto">
-    <a class="contacto__wa rv" data-wa href="#"><span class="mono">Escríbenos por WhatsApp</span><strong data-wa-txt>+58 412 579 8469</strong><span>Respuesta con pesos y disponibilidad →</span></a>
+    <a class="contacto__wa rv" data-wa href="#"><span class="mono">Escríbenos por WhatsApp</span><strong data-wa-txt>+58 412 579 8469</strong><span>Respuesta con pesos y disponibilidad</span></a>
     <div class="contacto__datos rv">
       <p><span class="mono">Sede</span>Caracas, Venezuela</p>
       <p><span class="mono">Cobertura</span>Despacho a toda Venezuela</p>
@@ -374,7 +377,7 @@ for slug, title, desc, body, js in PAGES:
 
 open("404.html", "w", encoding="utf-8").write(page("404", "Página no encontrada | FACTU", "Esta página no existe.",
     cab("Error 404", "Esta canal<br>no está en cámara.", "La página que buscas no existe.") +
-    '<section class="contenedor"><a class="btn btn--tinta" href="/">Volver al inicio <span class="mas">+</span></a></section>'))
+    '<section class="contenedor"><a class="btn btn--tinta" href="/">Volver al inicio</a></section>'))
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{BASE}{'/' if s == 'inicio' else '/' + s + '/'}</loc></url>\n" for s, *_ in PAGES) + "</urlset>\n")
 print("ok 404.html sitemap.xml")

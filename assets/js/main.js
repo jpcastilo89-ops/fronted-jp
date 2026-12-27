@@ -17,9 +17,17 @@
 
   /* Menú móvil */
   var cab = $(".cab"), menu = $(".cab__menu");
-  if (menu) menu.addEventListener("click", function () {
-    var ab = cab.classList.toggle("abierta"); menu.setAttribute("aria-expanded", ab);
+  function cerrarMenu(foco) {
+    if (!cab.classList.contains("abierta")) return;
+    cab.classList.remove("abierta"); menu.setAttribute("aria-expanded", "false");
+    if (foco) menu.focus();
+  }
+  menu.addEventListener("click", function () {
+    menu.setAttribute("aria-expanded", cab.classList.toggle("abierta"));
   });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarMenu(true); });
+  cab.addEventListener("focusout", function (e) { if (e.relatedTarget && !cab.contains(e.relatedTarget)) cerrarMenu(false); });
+  window.matchMedia("(min-width:901px)").addEventListener("change", function () { cerrarMenu(false); });
 
   var html = document.documentElement, entrando = html.classList.contains("entrando");
 
@@ -179,13 +187,12 @@
   var plan = $("[data-plan]");
   if (plan) {
     var REF = { "Vaca": 230, "Toro": 300, "Búfalo": 260 }, UTIL = 0.7;
-    var COLOR = { "Vaca": "#e0545a", "Toro": "#a3161c", "Búfalo": "#8c5a5c" };
+    /* Fotos recortadas del material de FACTU: archivo, ancho y alto */
+    var FOTO = { "Vaca": ["canal-vaca", 115, 520], "Toro": ["canal-toro", 71, 520], "Búfalo": ["canal-bufalo", 164, 520] };
     var f = $("form", plan), riel = $("[data-p-riel]"), rango = f.kg, previo = [];
-    var canalSVG = function (c) {
-      return '<svg viewBox="0 0 40 120"><path d="M20 -14V8" stroke="#a3a6ab" stroke-width="2"/><path d="M14 2a6 6 0 0 1 12 0" fill="none" stroke="#a3a6ab" stroke-width="2"/>' +
-        '<path d="M20 9C31 12 35 32 33 52c-1 20-5 40-11 58-1.5 5-6.5 5-8 0C8 92 5 70 7 48 9 28 11 12 20 9Z" fill="' + c + '"/>' +
-        '<path d="M14 24c4 10 4 26 1 40M24 30c-2 14 0 30 3 42" stroke="#f6d3cf" stroke-opacity=".55" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-        '<path d="M20 9C31 12 35 32 33 52" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none"/></svg>';
+    var canalFoto = function (a) {
+      var d = FOTO[a];
+      return '<img src="../assets/img/' + d[0] + '.webp" width="' + d[1] + '" height="' + d[2] + '" alt="" decoding="async">';
     };
     var calc = function () {
       var kg = +rango.value, frec = +$('input[name="frecuencia"]:checked', f).value;
@@ -202,19 +209,30 @@
     };
     var fmt = function (n) { return n.toLocaleString("es-VE"); };
     var pintarRiel = function (lista) {
-      var cabe = Math.max(4, Math.floor((riel.clientWidth - 30) / ((innerWidth <= 900 ? 28 : 34) + 6)));
-      var MAXV = Math.min(14, cabe), vis = lista.slice(0, MAXV), hijos = $$(".canal", riel);
+      var total = lista.length;
+      var alto = riel.clientHeight - 40, libre = riel.clientWidth, MAXV = 0;
+      var ancho = function (a) { return Math.max(44, alto * FOTO[a][1] / FOTO[a][2]) + 8; };
+      var ocupa = lista.reduce(function (t, a) { return t + ancho(a); }, 0);
+      /* Si no caben todas, se reparte el sitio para que se vea cada tipo elegido */
+      if (ocupa > libre || lista.length > 14) {
+        libre -= 44;
+        var cola = lista.map(function (a, k) { return { k: k, turno: k - lista.indexOf(a) }; });
+        cola.sort(function (x, y) { return x.turno - y.turno || x.k - y.k; });
+        while (MAXV < 14 && (libre -= ancho(lista[cola[MAXV].k])) >= -8) MAXV++;
+        lista = cola.slice(0, MAXV).sort(function (x, y) { return x.k - y.k; }).map(function (c) { return lista[c.k]; });
+      }
+      var sobran = total - lista.length, vis = lista, hijos = $$(".canal", riel);
       vis.forEach(function (a, i) {
         var el = hijos[i];
         if (el && el.getAttribute("data-a") === a) { el.classList.remove("leve"); void el.offsetWidth; el.classList.add("leve"); return; }
         var nuevo = document.createElement("div"); nuevo.className = "canal"; nuevo.setAttribute("data-a", a);
         nuevo.style.animationDelay = (Math.max(0, i - previo.length) * 0.06) + "s";
-        nuevo.innerHTML = canalSVG(COLOR[a]) + "<small>" + a + "</small>";
+        nuevo.innerHTML = canalFoto(a) + "<small>" + a + "</small>";
         if (el) riel.replaceChild(nuevo, el); else riel.insertBefore(nuevo, $(".camara__mas", riel));
       });
       hijos.slice(vis.length).forEach(function (el) { el.classList.add("sale"); setTimeout(function () { el.remove(); }, 340); });
       var mas = $(".camara__mas", riel);
-      if (lista.length > MAXV) { if (!mas) { mas = document.createElement("span"); mas.className = "camara__mas"; riel.appendChild(mas); } mas.textContent = "+" + (lista.length - MAXV); }
+      if (sobran) { if (!mas) { mas = document.createElement("span"); mas.className = "camara__mas"; riel.appendChild(mas); } mas.textContent = "+" + sobran; }
       else if (mas) mas.remove();
       previo = vis;
     };
